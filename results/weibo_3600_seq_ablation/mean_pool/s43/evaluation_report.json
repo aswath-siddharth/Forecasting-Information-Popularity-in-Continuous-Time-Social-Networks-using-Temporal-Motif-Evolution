@@ -1,0 +1,20 @@
+{
+  "model": "mean_pool",
+  "seed": 43,
+  "dataset": "Sina Weibo (3600s / 1h -> 24h)",
+  "metrics": {
+    "MSLE_log2": 2.1043622906126074,
+    "MSLE_ln": 1.0110472049006372,
+    "RMSLE_log2": 1.4506420270392717,
+    "MAE_count": 76.53488248627026,
+    "RMSE_count": 660.0369449685634,
+    "MedAE_count": 11.685877312258878,
+    "R2_log2": 0.6015122677754631,
+    "PCC_log2": 0.7756592213340285,
+    "n_samples": 6328,
+    "best_val_MSLE_log2": 2.2158578646303426,
+    "best_epoch": 31,
+    "params": 3167,
+    "train_time_sec": 295.34
+  }
+}
