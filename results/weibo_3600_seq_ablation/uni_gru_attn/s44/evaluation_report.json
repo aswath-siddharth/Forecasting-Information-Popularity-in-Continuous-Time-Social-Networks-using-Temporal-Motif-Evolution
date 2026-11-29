@@ -1,0 +1,20 @@
+{
+  "model": "uni_gru_attn",
+  "seed": 44,
+  "dataset": "Sina Weibo (3600s / 1h -> 24h)",
+  "metrics": {
+    "MSLE_log2": 1.9516720533515484,
+    "MSLE_ln": 0.9376867202126762,
+    "RMSLE_log2": 1.39702256723059,
+    "MAE_count": 74.85959919678967,
+    "RMSE_count": 662.3274439859907,
+    "MedAE_count": 11.566088183633402,
+    "R2_log2": 0.6304261038817323,
+    "PCC_log2": 0.7943757866785178,
+    "n_samples": 6328,
+    "best_val_MSLE_log2": 1.9776088348542802,
+    "best_epoch": 27,
+    "params": 26080,
+    "train_time_sec": 371.57
+  }
+}
