@@ -111,6 +111,51 @@ class BiGRULastHiddenRegressor(nn.Module):
         return self.head(context)
 
 
+class BiGRUPoolRegressor(nn.Module):
+    """BiGRU(64 -> 128) followed by masked mean or max pooling over valid timesteps."""
+
+    def __init__(
+        self,
+        mode: str,
+        input_dim: int = 15,
+        hidden_size: int = 64,
+        num_layers: int = 1,
+        dropout: float = 0.3,
+    ) -> None:
+        super().__init__()
+        if mode not in {"mean", "max"}:
+            raise ValueError(f"Unsupported pooling mode: {mode}")
+        self.mode = mode
+        self.input_norm = nn.LayerNorm(input_dim)
+        self.gru = nn.GRU(
+            input_size=input_dim,
+            hidden_size=hidden_size,
+            num_layers=num_layers,
+            batch_first=True,
+            bidirectional=True,
+            dropout=dropout if num_layers > 1 else 0.0,
+        )
+        self.head = BottleneckHead(hidden_size * 2, dropout)
+
+    def init_target_bias(self, mean_log_target: float) -> None:
+        last = self.head.layers[-1]
+        if isinstance(last, nn.Linear) and last.bias is not None:
+            nn.init.constant_(last.bias, float(mean_log_target))
+
+    def forward(self, x: torch.Tensor, padding_mask: torch.Tensor) -> torch.Tensor:
+        x = self.input_norm(x)
+        lengths = (~padding_mask).sum(dim=1).clamp_min(1).detach().cpu()
+        packed = pack_padded_sequence(x, lengths, batch_first=True, enforce_sorted=False)
+        packed_out, _ = self.gru(packed)
+        hidden, _ = pad_packed_sequence(packed_out, batch_first=True, total_length=x.shape[1])
+        valid = (~padding_mask).unsqueeze(-1)
+        if self.mode == "mean":
+            context = (hidden * valid).sum(dim=1) / valid.sum(dim=1).clamp_min(1)
+        else:
+            context = torch.nan_to_num(hidden.masked_fill(~valid, -torch.inf).amax(dim=1), neginf=0.0)
+        return self.head(context)
+
+
 def build_ablation_model(
     name: str,
     input_dim: int,
@@ -125,6 +170,10 @@ def build_ablation_model(
         return UniGRUAttentionRegressor(input_dim, hidden_size, num_layers, attention_dim, dropout)
     if name == "bigru_last":
         return BiGRULastHiddenRegressor(input_dim, hidden_size, num_layers, dropout)
+    if name == "bigru_mean":
+        return BiGRUPoolRegressor("mean", input_dim, hidden_size, num_layers, dropout)
+    if name == "bigru_max":
+        return BiGRUPoolRegressor("max", input_dim, hidden_size, num_layers, dropout)
     if name == "mean_pool":
         return PoolingRegressor("mean", input_dim, dropout)
     if name == "max_pool":

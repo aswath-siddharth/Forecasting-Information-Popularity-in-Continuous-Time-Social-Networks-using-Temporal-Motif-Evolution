@@ -1,0 +1,20 @@
+{
+  "model": "bigru_max",
+  "seed": 44,
+  "dataset": "Sina Weibo (3600s / 1h -> 24h)",
+  "metrics": {
+    "MSLE_log2": 1.976385823122617,
+    "MSLE_ln": 0.9495605253844667,
+    "RMSLE_log2": 1.4058398995343022,
+    "MAE_count": 76.80573535804095,
+    "RMSE_count": 666.9975243085978,
+    "MedAE_count": 11.360592002611593,
+    "R2_log2": 0.625746237627369,
+    "PCC_log2": 0.7929124364193912,
+    "n_samples": 6328,
+    "best_val_MSLE_log2": 2.0534311292147396,
+    "best_epoch": 13,
+    "params": 41503,
+    "train_time_sec": 218.55
+  }
+}
