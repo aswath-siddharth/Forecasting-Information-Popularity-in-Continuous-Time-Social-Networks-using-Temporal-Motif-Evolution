@@ -1,0 +1,298 @@
+[
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "DeepCas_Li_2017_WWW.pdf",
+    "title": "DeepCas (Li et al., WWW 2017)",
+    "url": "https://arxiv.org/pdf/1611.05373.pdf",
+    "ok": true,
+    "note": "downloaded (1,882,784 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "TopoLSTM_Wang_2017_ICDM.pdf",
+    "title": "Topo-LSTM (Wang et al., ICDM 2017)",
+    "url": "https://arxiv.org/pdf/1711.10162.pdf",
+    "ok": true,
+    "note": "downloaded (513,492 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "CasSeqGCN_Wang_2022.pdf",
+    "title": "CasSeqGCN (Wang et al., 2022)",
+    "url": "https://arxiv.org/pdf/2110.06836.pdf",
+    "ok": true,
+    "note": "downloaded (2,751,598 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "CTCP_Lu_2023_IJCAI.pdf",
+    "title": "CTCP (Lu et al., IJCAI 2023)",
+    "url": "https://arxiv.org/pdf/2306.03756.pdf",
+    "ok": true,
+    "note": "downloaded (2,510,753 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "HierCas_2023.pdf",
+    "title": "HierCas (2023)",
+    "url": "https://arxiv.org/pdf/2310.13219.pdf",
+    "ok": true,
+    "note": "downloaded (781,074 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "CasSubTS_Wang_2025_SciRep.pdf",
+    "title": "CasSubTS (Wang et al., Scientific Reports 2025)",
+    "url": "https://www.nature.com/articles/s41598-025-91752-z.pdf",
+    "ok": false,
+    "note": "not a PDF (starts with b'<!DOCTYPE html>\\n<html lang=\"en')"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "SEISMIC_Zhao_2015_KDD.pdf",
+    "title": "SEISMIC (Zhao et al., KDD 2015)",
+    "url": "https://arxiv.org/pdf/1506.02594.pdf",
+    "ok": true,
+    "note": "downloaded (1,044,798 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "Can_Cascades_Be_Predicted_Cheng_2014_WWW.pdf",
+    "title": "Can Cascades be Predicted? (Cheng et al., WWW 2014)",
+    "url": "https://arxiv.org/pdf/1403.4608.pdf",
+    "ok": true,
+    "note": "downloaded (1,115,188 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "Reinforced_Poisson_Processes_APS_Shen_2014_AAAI.pdf",
+    "title": "RPP & APS Dataset (Shen et al., AAAI 2014)",
+    "url": "https://arxiv.org/pdf/1401.0778.pdf",
+    "ok": true,
+    "note": "downloaded (450,321 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "Predicting_Popularity_Szabo_Huberman_2010_CACM.pdf",
+    "title": "Predicting Online Popularity (Szabo & Huberman, CACM 2010)",
+    "url": "https://arxiv.org/pdf/0811.0405.pdf",
+    "ok": true,
+    "note": "downloaded (1,801,906 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "Virality_Community_Structure_Twitter_Weng_2013_SciRep.pdf",
+    "title": "Twitter Virality & Community Structure (Weng et al., SciRep 2013)",
+    "url": "https://arxiv.org/pdf/1306.0158.pdf",
+    "ok": true,
+    "note": "downloaded (1,744,383 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "Survey_Info_Cascade_Analysis_Zhou_2021.pdf",
+    "title": "Survey of Information Cascade Analysis (Zhou et al., 2021)",
+    "url": "https://arxiv.org/pdf/2005.11041.pdf",
+    "ok": true,
+    "note": "downloaded (4,679,199 bytes)"
+  },
+  {
+    "folder": "02_Temporal_Motifs",
+    "file": "Temporal_Motifs_Kovanen_2011_JSTAT.pdf",
+    "title": "Temporal Motifs (Kovanen et al., JSTAT 2011)",
+    "url": "https://arxiv.org/pdf/1107.5646.pdf",
+    "ok": true,
+    "note": "downloaded (812,898 bytes)"
+  },
+  {
+    "folder": "02_Temporal_Motifs",
+    "file": "Higher_Order_Networks_Benson_2016_Science.pdf",
+    "title": "Higher-Order Organization (Benson et al., Science 2016)",
+    "url": "https://arxiv.org/pdf/1612.08447.pdf",
+    "ok": true,
+    "note": "downloaded (8,457,189 bytes)"
+  },
+  {
+    "folder": "02_Temporal_Motifs",
+    "file": "Motifs_in_Temporal_Networks_Paranjape_2017_WSDM.pdf",
+    "title": "Motifs in Temporal Networks (Paranjape et al., WSDM 2017)",
+    "url": "https://arxiv.org/pdf/1612.09259.pdf",
+    "ok": true,
+    "note": "downloaded (693,394 bytes)"
+  },
+  {
+    "folder": "02_Temporal_Motifs",
+    "file": "Temporal_Network_Motifs_Survey_Liu_2021.pdf",
+    "title": "Temporal Network Motifs Survey (Liu et al., 2021)",
+    "url": "https://arxiv.org/pdf/2005.11817.pdf",
+    "ok": true,
+    "note": "downloaded (4,304,397 bytes)"
+  },
+  {
+    "folder": "03_Temporal_Graph_Networks",
+    "file": "Dynamic_Graphs_Survey_Kazemi_2020_JMLR.pdf",
+    "title": "Dynamic Graphs Survey (Kazemi et al., JMLR 2020)",
+    "url": "https://arxiv.org/pdf/1905.11485.pdf",
+    "ok": true,
+    "note": "downloaded (1,483,806 bytes)"
+  },
+  {
+    "folder": "03_Temporal_Graph_Networks",
+    "file": "DyRep_Trivedi_2019_ICLR.pdf",
+    "title": "DyRep (Trivedi et al., ICLR 2019)",
+    "url": "https://arxiv.org/pdf/1803.04051.pdf",
+    "ok": true,
+    "note": "downloaded (1,895,123 bytes)"
+  },
+  {
+    "folder": "03_Temporal_Graph_Networks",
+    "file": "JODIE_Kumar_2019_KDD.pdf",
+    "title": "JODIE (Kumar et al., KDD 2019)",
+    "url": "https://arxiv.org/pdf/1908.01207.pdf",
+    "ok": true,
+    "note": "downloaded (3,227,019 bytes)"
+  },
+  {
+    "folder": "03_Temporal_Graph_Networks",
+    "file": "TGAT_Xu_2020_ICLR.pdf",
+    "title": "TGAT (Xu et al., ICLR 2020)",
+    "url": "https://arxiv.org/pdf/2002.07962.pdf",
+    "ok": true,
+    "note": "downloaded (1,698,245 bytes)"
+  },
+  {
+    "folder": "03_Temporal_Graph_Networks",
+    "file": "TGN_Rossi_2020_ICMLW.pdf",
+    "title": "TGN (Rossi et al., ICML-W 2020)",
+    "url": "https://arxiv.org/pdf/2006.10637.pdf",
+    "ok": true,
+    "note": "downloaded (770,389 bytes)"
+  },
+  {
+    "folder": "04_WCOJ_and_Neural_Blocks",
+    "file": "AGM_Bound_Atserias_2013_SICOMP.pdf",
+    "title": "AGM Bound (Atserias et al., 2008/2013)",
+    "url": "https://arxiv.org/pdf/1711.03860.pdf",
+    "ok": true,
+    "note": "downloaded (305,953 bytes)"
+  },
+  {
+    "folder": "04_WCOJ_and_Neural_Blocks",
+    "file": "Worst_Case_Optimal_Joins_Ngo_2012_PODS.pdf",
+    "title": "NPRR WCOJ (Ngo et al., PODS 2012)",
+    "url": "https://arxiv.org/pdf/1203.1952.pdf",
+    "ok": true,
+    "note": "downloaded (443,405 bytes)"
+  },
+  {
+    "folder": "04_WCOJ_and_Neural_Blocks",
+    "file": "Leapfrog_Triejoin_Veldhuizen_2014_ICDT.pdf",
+    "title": "Leapfrog Triejoin (Veldhuizen, ICDT 2014)",
+    "url": "https://arxiv.org/pdf/1210.0481.pdf",
+    "ok": true,
+    "note": "downloaded (311,414 bytes)"
+  },
+  {
+    "folder": "04_WCOJ_and_Neural_Blocks",
+    "file": "GraphWave_Donnat_2018_KDD.pdf",
+    "title": "GraphWave (Donnat et al., KDD 2018)",
+    "url": "https://arxiv.org/pdf/1710.10321.pdf",
+    "ok": true,
+    "note": "downloaded (1,745,902 bytes)"
+  },
+  {
+    "folder": "04_WCOJ_and_Neural_Blocks",
+    "file": "GRU_Cho_2014_EMNLP.pdf",
+    "title": "GRU (Cho et al., EMNLP 2014)",
+    "url": "https://arxiv.org/pdf/1406.1078.pdf",
+    "ok": true,
+    "note": "downloaded (1,142,296 bytes)"
+  },
+  {
+    "folder": "04_WCOJ_and_Neural_Blocks",
+    "file": "Additive_Attention_Bahdanau_2015_ICLR.pdf",
+    "title": "Additive Attention (Bahdanau et al., ICLR 2015)",
+    "url": "https://arxiv.org/pdf/1409.0473.pdf",
+    "ok": true,
+    "note": "downloaded (444,482 bytes)"
+  },
+  {
+    "folder": "04_WCOJ_and_Neural_Blocks",
+    "file": "Layer_Normalization_Ba_2016.pdf",
+    "title": "Layer Normalization (Ba et al., 2016)",
+    "url": "https://arxiv.org/pdf/1607.06450.pdf",
+    "ok": true,
+    "note": "downloaded (612,446 bytes)"
+  },
+  {
+    "folder": "04_WCOJ_and_Neural_Blocks",
+    "file": "Focal_Loss_Lin_2017_ICCV.pdf",
+    "title": "Focal Loss (Lin et al., ICCV 2017)",
+    "url": "https://arxiv.org/pdf/1708.02002.pdf",
+    "ok": true,
+    "note": "downloaded (1,297,358 bytes)"
+  },
+  {
+    "folder": "04_WCOJ_and_Neural_Blocks",
+    "file": "AdamW_Loshchilov_2019_ICLR.pdf",
+    "title": "AdamW (Loshchilov & Hutter, ICLR 2019)",
+    "url": "https://arxiv.org/pdf/1711.05101.pdf",
+    "ok": true,
+    "note": "downloaded (6,063,896 bytes)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "DeepHawkes_Cao_2017_CIKM.pdf",
+    "title": "DeepHawkes: Bridging the Gap between Prediction and Understanding of Information Cascades",
+    "url": "",
+    "ok": false,
+    "note": "No open-access PDF on Semantic Scholar (DOI: 10.1145/3132847.3132973)"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "CasCN_Chen_2019_ICDE.pdf",
+    "title": "Information Diffusion Prediction via Recurrent Cascades Convolution",
+    "url": "",
+    "ok": false,
+    "note": "S2 lookup failed (HTTP Error 429: )"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "CasFlow_Xu_2021_TKDE.pdf",
+    "title": "CasFlow: Exploring Hierarchical Structures and Propagation Uncertainty for Cascade Prediction",
+    "url": "",
+    "ok": false,
+    "note": "S2 lookup failed (HTTP Error 429: )"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "VaCas_Zhou_2020_INFOCOM.pdf",
+    "title": "Variational Information Diffusion Prediction for Web Content Popularity",
+    "url": "",
+    "ok": false,
+    "note": "S2 lookup failed (HTTP Error 429: )"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "MUCas_Chen_2022.pdf",
+    "title": "Multi-scale graph capsule with influence attention for information cascades prediction",
+    "url": "",
+    "ok": false,
+    "note": "S2 lookup failed (HTTP Error 429: )"
+  },
+  {
+    "folder": "01_Cascade_Prediction",
+    "file": "CasHAN_2023.pdf",
+    "title": "CasHAN information cascade prediction",
+    "url": "",
+    "ok": false,
+    "note": "S2 lookup failed (HTTP Error 429: )"
+  },
+  {
+    "folder": "02_Temporal_Motifs",
+    "file": "Network_Motifs_Milo_2002_Science.pdf",
+    "title": "Network Motifs: Simple Building Blocks of Complex Networks",
+    "url": "",
+    "ok": false,
+    "note": "S2 lookup failed (HTTP Error 429: )"
+  }
+]

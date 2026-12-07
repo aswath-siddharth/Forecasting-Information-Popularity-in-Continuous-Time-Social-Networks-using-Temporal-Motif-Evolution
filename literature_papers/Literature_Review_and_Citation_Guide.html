@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CasMotif Literature Review & Citation Mapping Guide</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.48;
+    font-size: 9.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    border-bottom: 2.5px solid #1d4ed8;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 17pt;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 8.5pt;
+    color: #475569;
+    display: flex;
+    justify-content: space-between;
+  }
+  .card {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 9px 12px;
+    margin: 10px 0 14px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 9pt;
+  }
+  .warn-card {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    padding: 9px 12px;
+    margin: 10px 0 14px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 8.8pt;
+  }
+  h2 {
+    font-size: 12.5pt;
+    color: #1e3a8a;
+    margin: 16px 0 6px 0;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 3px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    color: #334155;
+    margin: 12px 0 5px 0;
+    page-break-after: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 8.3pt;
+  }
+  th, td {
+    padding: 5px 7px;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #1e293b;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  code {
+    font-family: Consolas, Menlo, Monaco, monospace;
+    font-size: 8pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  ul {
+    margin: 4px 0 10px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="meta">
+    <span><strong>Research Paper Preparation Guide</strong> | Forecasting Motif Evolution in Social Networks</span>
+    <span><strong>Date:</strong> December 7, 2026</span>
+  </div>
+  <h1>Literature Review &amp; Section-by-Section Citation Guide</h1>
+  <div class="meta">
+    <span><strong>Target Architecture:</strong> CasMotif (Causal Temporal Motifs + Streaming CSR/WCOJ + Attentive Bi-GRU)</span>
+    <span><strong>Corpus:</strong> 36+ Curated References (29 Downloaded PDFs + 8 DOI Links)</span>
+  </div>
+</div>
+
+<div class="card">
+  <strong>Core Paper Narrative Grounded in Repository Branches:</strong><br>
+  Existing cascade popularity predictors suffer from two critical bottlenecks: <strong>(1) Transductive Cold-Start Vulnerability</strong> (allocating massive user embedding tables that fail on unseen test users) and <strong>(2) The "GNN Tax"</strong> (heavy GPU neighborhood sampling, subgraph extraction, or dense Laplacian precomputations). <strong>CasMotif</strong> resolves both via streaming CPU causal motif extraction on pre-insertion graphs <em>G<sub>t&minus;</sub></em> paired with a lightweight attentive Bi-GRU (49,824 parameters), achieving Rank 1 on <strong>7 of 8 benchmark tracks</strong> across Sina Weibo, Twitter, APS Citations, and <strong>our novel self-collected Multi-Subreddit Reddit dataset</strong> while training <strong>3.7&times; to 6.4&times; faster</strong> on Reddit.
+</div>
+
+<h2>1. Quick-Reference: Which Paper to Quote for Which Section</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Paper Section &amp; Topic</th>
+      <th style="width: 34%;">Exact Citations (BibTeX Keys)</th>
+      <th style="width: 44%;">Core Claim &amp; Justification Angle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Introduction:</strong><br>Early Predictability</td>
+      <td>Szabo &amp; Huberman (2010) <code>szabo2010predicting</code>;<br>Cheng et al. (2014) <code>cheng2014can</code>;<br>Weng et al. (2013) <code>weng2013virality</code></td>
+      <td>Early cascade trajectories carry strong predictive signal; structural breadth (stars) and cross-community spread forecast eventual popularity.</td>
+    </tr>
+    <tr>
+      <td><strong>1. Introduction:</strong><br>GNN Tax &amp; Cold-Start Gap</td>
+      <td>DeepCas <code>li2017deepcas</code>; DeepHawkes <code>cao2017deephawkes</code>; CasCN <code>chen2019cascn</code>; CasFlow <code>xu2021casflow</code>; CasSubTS <code>wang2025cassubts</code></td>
+      <td>Prior models rely on transductive IDs (failing on up to 73.1% unseen tokens in Reddit test) or costly GPU graph convolutions / dense Laplacians.</td>
+    </tr>
+    <tr>
+      <td><strong>2.1 Related Work:</strong><br>Point-Process Models</td>
+      <td>Shen et al. (2014) <code>shen2014modeling</code>;<br>Zhao et al. (2015) <code>zhao2015seismic</code></td>
+      <td>Reinforced Poisson &amp; SEISMIC Hawkes models provide analytical interpretability but rely on parametric kernels and ignore higher-order graph motifs.</td>
+    </tr>
+    <tr>
+      <td><strong>2.1 Related Work:</strong><br>Deep Cascade Evolution</td>
+      <td>DeepCas (2017); DeepHawkes (2017); Topo-LSTM <code>wang2017topolstm</code>; CasCN (2019); VaCas <code>zhou2020vacas</code>; CasFlow (2021); MUCas <code>chen2022mucas</code>; CasSeqGCN <code>wang2022casseqgcn</code>; CTCP <code>lu2023ctcp</code>; HierCas <code>hiercas2023</code>; CasSubTS (2025)</td>
+      <td>Traces the architectural evolution from random-walk RNNs &rarr; snapshot GCN-LSTMs &rarr; normalizing flows &rarr; continuous-time graphs &rarr; 2025 multi-head GAT subgraph sampling (CasSubTS).</td>
+    </tr>
+    <tr>
+      <td><strong>2.2 Related Work:</strong><br>Temporal Motifs</td>
+      <td>Milo et al. (2002) <code>milo2002network</code>; Kovanen et al. (2011) <code>kovanen2011temporal</code>; Benson et al. (2016) <code>benson2016higher</code>; Paranjape et al. (2017) <code>paranjape2017motifs</code>; Liu et al. (2021) <code>liu2021temporal</code></td>
+      <td>Static motifs lose causal order; &delta;-temporal motifs (stars, chains, ping-pong dyads, triads) capture domain-specific diffusion signatures directly motivating CasMotif's 5 motif classes.</td>
+    </tr>
+    <tr>
+      <td><strong>2.3 Related Work:</strong><br>Continuous-Time TGNs</td>
+      <td>Kazemi et al. (2020) <code>kazemi2020representation</code>; DyRep <code>trivedi2019dyrep</code>; JODIE <code>kumar2019jodie</code>; TGAT <code>xu2020tgat</code>; TGN <code>rossi2020tgn</code></td>
+      <td>Positions CasMotif against full GPU CTDG memory architectures: CasMotif achieves inductive continuous-time modeling without GPU node-memory tables or neighbor sampling.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Methodology:</strong><br>Streaming CSR &amp; WCOJ</td>
+      <td>AGM <code>atserias2013size</code>; NPRR <code>ngo2012worst</code>; Leapfrog Triejoin <code>veldhuizen2014leapfrog</code></td>
+      <td>Formalizes why <code>pipeline_a/wcoj_engine.py</code> achieves worst-case optimal time <em>O(|E|<sup>&rho;*</sup>)</em> for pre-insertion causal motif queries on CSR arrays.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Methodology:</strong><br>Sequence Learner &amp; Training</td>
+      <td>GRU <code>cho2014gru</code>; Additive Attention <code>bahdanau2015neural</code>; LayerNorm <code>ba2016layer</code>; AdamW <code>loshchilov2019adamw</code>; Focal Loss <code>lin2017focal</code></td>
+      <td>Citations for Stage 2 neural components (Bi-GRU + additive attention pooling + LayerNorm + AdamW; plus Focal Loss for binary virality classification in <code>pipeline_c</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>4. Experiments:</strong><br>Datasets &amp; Evaluation</td>
+      <td>Cao et al. (2017) <em>Weibo</em>; Weng et al. (2013) &amp; Zhao et al. (2015) <em>Twitter</em>; Shen et al. (2014) <em>APS</em>; <strong>Ours (Novel Reddit Multi-Subreddit Dataset)</strong></td>
+      <td>Documents the 3 public benchmarks plus highlights our self-collected 4,050-subreddit Reddit dataset (1.2M posts scanned) as an original contribution.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="warn-card">
+  <strong>Methodological Rigor Note (<code>PUBLISHED_BASELINES.md</code>):</strong> MSLE is reported in <strong>different log bases</strong> across papers: DeepHawkes (2017) uses <code>log2(y + 1)</code> whereas HierCas (2023) appears to use natural log <code>ln</code> (differing by factor <code>ln(2)<sup>2</sup> &approx; 0.4805</code>). Always state log base explicitly (<code>MSLE<sub>log2</sub></code>) and never mix numbers across papers without re-implementing baselines on identical chronological 70/15/15 splits.
+</div>
+
+<h2>2. Thematic Literature Breakdown</h2>
+
+<h3>2.1 Information Cascade Popularity Prediction</h3>
+<ul>
+  <li><strong>Statistical &amp; Point-Process Foundations:</strong> Early work by <em>Szabo &amp; Huberman (2010)</em> showed log-linear predictability of online popularity, while <em>Cheng et al. (2014)</em> proved structural breadth and temporal velocity predict cascade trajectories. Generative point processes—<em>Shen et al. (2014, RPP)</em> and <em>Zhao et al. (2015, SEISMIC)</em>—offered closed-form interpretability via self-excitation kernels but struggled with non-linear structural interactions.</li>
+  <li><strong>Path-Based Deep Models:</strong> <em>DeepCas (Li et al., WWW 2017)</em> pioneered end-to-end random-walk sampling with GRUs and attention, while <em>DeepHawkes (Cao et al., CIKM 2017)</em> bridged neural networks with Hawkes user influence and time-decay. <em>Topo-LSTM (Wang et al., ICDM 2017)</em> extended recurrent cells to DAG topologies. All three suffer from user-vocabulary cold-start failures on unseen test graphs and omit explicit higher-order structural motifs.</li>
+  <li><strong>GNN, Snapshot &amp; Uncertainty Models:</strong> <em>CasCN (Chen et al., ICDE 2019)</em> applied ChebNet GCNs over directed cascade Laplacians across discrete snapshots, incurring heavy memory/runtime cost (5h 05m on Reddit). <em>VaCas (Zhou et al., 2020)</em> and <em>CasFlow (Xu et al., TKDE 2021)</em> combined <em>GraphWave (Donnat et al., 2018)</em> diffusion wavelets with variational inference and normalizing flows to capture uncertainty. Later extensions include <em>MUCas (2022)</em>, <em>CasSeqGCN (2022)</em>, <em>CasHAN (2023)</em>, <em>HierCas (2023)</em>, <em>CTCP (IJCAI 2023)</em>, and <em>CasSubTS (Wang et al., Scientific Reports 2025)</em>—the current SOTA baseline using multi-head GAT subgraph sampling, temporal/channel attention, and Bi-GRUs.</li>
+</ul>
+
+<h3>2.2 Network Motifs &amp; Temporal Motif Evolution</h3>
+<ul>
+  <li><em>Milo et al. (Science, 2002)</em> introduced static network motifs as fundamental functional building blocks, and <em>Benson et al. (Science, 2016)</em> proved higher-order motif organization governs macro-scale network clustering and flow.</li>
+  <li><em>Kovanen et al. (JSTAT, 2011)</em> extended motifs to time-dependent graphs with temporal ordering constraints. Crucially, <em>Paranjape, Benson, &amp; Leskovec (WSDM, 2017)</em> formalized &delta;-temporal motifs and demonstrated distinct interaction fingerprints (stars, chains, ping-pong dyads, triads), while <em>Liu et al. (TKDE, 2021)</em> surveyed timing-window vs. consecutive-delta definitions. <strong>CasMotif</strong> operationalizes these insights into 5 strictly causal pre-insertion motif indicators evaluated on <em>G<sub>t&minus;</sub></em>.</li>
+</ul>
+
+<h3>2.3 Continuous-Time Dynamic Graphs (CTDGs) &amp; Streaming WCOJ</h3>
+<ul>
+  <li><em>Kazemi et al. (JMLR, 2020)</em> systematized discrete vs. continuous dynamic graph learners. Key CTDG architectures—<em>DyRep (2019)</em>, <em>JODIE (2019)</em>, <em>TGAT (2020)</em>, and the unified <em>TGN (Rossi et al., 2020)</em>—propagate messages over dynamic neighbor samplers and node-memory states. CasMotif eliminates GPU graph-sampling overhead altogether by extracting causal motifs on CPU dynamic CSR buffers using Worst-Case Optimal Joins (<em>AGM Bound</em>, <em>NPRR 2012</em>, and <em>Leapfrog Triejoin, Veldhuizen 2014</em>).</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h2>3. Downloaded Open-Access Paper Archive (<code>literature_papers/</code>)</h2>
+<p style="font-size: 8.5pt; color: #475569; margin-top: -4px;">29 verified PDFs downloaded locally into topic subfolders; BibTeX definitions stored in <code>literature_papers/references.bib</code>.</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Topic Subfolder</th>
+      <th style="width: 36%;">Local PDF Filename</th>
+      <th style="width: 40%;">Paper Reference</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>01_Cascade_Prediction</code></td><td><code>DeepCas_Li_2017_WWW.pdf</code></td><td>DeepCas (Li et al., WWW 2017)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>TopoLSTM_Wang_2017_ICDM.pdf</code></td><td>Topo-LSTM (Wang et al., ICDM 2017)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>CasSeqGCN_Wang_2022.pdf</code></td><td>CasSeqGCN (Wang et al., 2022)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>CTCP_Lu_2023_IJCAI.pdf</code></td><td>CTCP (Lu et al., IJCAI 2023)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>HierCas_2023.pdf</code></td><td>HierCas (2023)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>SEISMIC_Zhao_2015_KDD.pdf</code></td><td>SEISMIC (Zhao et al., KDD 2015)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>Can_Cascades_Be_Predicted_Cheng_2014_WWW.pdf</code></td><td>Can Cascades be Predicted? (Cheng et al., WWW 2014)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>Reinforced_Poisson_Processes_APS_Shen_2014_AAAI.pdf</code></td><td>RPP & APS Dataset (Shen et al., AAAI 2014)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>Predicting_Popularity_Szabo_Huberman_2010_CACM.pdf</code></td><td>Predicting Online Popularity (Szabo & Huberman, CACM 2010)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>Virality_Community_Structure_Twitter_Weng_2013_SciRep.pdf</code></td><td>Twitter Virality & Community Structure (Weng et al., SciRep 2013)</td></tr>
+<tr><td><code>01_Cascade_Prediction</code></td><td><code>Survey_Info_Cascade_Analysis_Zhou_2021.pdf</code></td><td>Survey of Information Cascade Analysis (Zhou et al., 2021)</td></tr>
+<tr><td><code>02_Temporal_Motifs</code></td><td><code>Temporal_Motifs_Kovanen_2011_JSTAT.pdf</code></td><td>Temporal Motifs (Kovanen et al., JSTAT 2011)</td></tr>
+<tr><td><code>02_Temporal_Motifs</code></td><td><code>Higher_Order_Networks_Benson_2016_Science.pdf</code></td><td>Higher-Order Organization (Benson et al., Science 2016)</td></tr>
+<tr><td><code>02_Temporal_Motifs</code></td><td><code>Motifs_in_Temporal_Networks_Paranjape_2017_WSDM.pdf</code></td><td>Motifs in Temporal Networks (Paranjape et al., WSDM 2017)</td></tr>
+<tr><td><code>02_Temporal_Motifs</code></td><td><code>Temporal_Network_Motifs_Survey_Liu_2021.pdf</code></td><td>Temporal Network Motifs Survey (Liu et al., 2021)</td></tr>
+<tr><td><code>03_Temporal_Graph_Networks</code></td><td><code>Dynamic_Graphs_Survey_Kazemi_2020_JMLR.pdf</code></td><td>Dynamic Graphs Survey (Kazemi et al., JMLR 2020)</td></tr>
+<tr><td><code>03_Temporal_Graph_Networks</code></td><td><code>DyRep_Trivedi_2019_ICLR.pdf</code></td><td>DyRep (Trivedi et al., ICLR 2019)</td></tr>
+<tr><td><code>03_Temporal_Graph_Networks</code></td><td><code>JODIE_Kumar_2019_KDD.pdf</code></td><td>JODIE (Kumar et al., KDD 2019)</td></tr>
+<tr><td><code>03_Temporal_Graph_Networks</code></td><td><code>TGAT_Xu_2020_ICLR.pdf</code></td><td>TGAT (Xu et al., ICLR 2020)</td></tr>
+<tr><td><code>03_Temporal_Graph_Networks</code></td><td><code>TGN_Rossi_2020_ICMLW.pdf</code></td><td>TGN (Rossi et al., ICML-W 2020)</td></tr>
+<tr><td><code>04_WCOJ_and_Neural_Blocks</code></td><td><code>AGM_Bound_Atserias_2013_SICOMP.pdf</code></td><td>AGM Bound (Atserias et al., 2008/2013)</td></tr>
+<tr><td><code>04_WCOJ_and_Neural_Blocks</code></td><td><code>Worst_Case_Optimal_Joins_Ngo_2012_PODS.pdf</code></td><td>NPRR WCOJ (Ngo et al., PODS 2012)</td></tr>
+<tr><td><code>04_WCOJ_and_Neural_Blocks</code></td><td><code>Leapfrog_Triejoin_Veldhuizen_2014_ICDT.pdf</code></td><td>Leapfrog Triejoin (Veldhuizen, ICDT 2014)</td></tr>
+<tr><td><code>04_WCOJ_and_Neural_Blocks</code></td><td><code>GraphWave_Donnat_2018_KDD.pdf</code></td><td>GraphWave (Donnat et al., KDD 2018)</td></tr>
+<tr><td><code>04_WCOJ_and_Neural_Blocks</code></td><td><code>GRU_Cho_2014_EMNLP.pdf</code></td><td>GRU (Cho et al., EMNLP 2014)</td></tr>
+<tr><td><code>04_WCOJ_and_Neural_Blocks</code></td><td><code>Additive_Attention_Bahdanau_2015_ICLR.pdf</code></td><td>Additive Attention (Bahdanau et al., ICLR 2015)</td></tr>
+<tr><td><code>04_WCOJ_and_Neural_Blocks</code></td><td><code>Layer_Normalization_Ba_2016.pdf</code></td><td>Layer Normalization (Ba et al., 2016)</td></tr>
+<tr><td><code>04_WCOJ_and_Neural_Blocks</code></td><td><code>Focal_Loss_Lin_2017_ICCV.pdf</code></td><td>Focal Loss (Lin et al., ICCV 2017)</td></tr>
+<tr><td><code>04_WCOJ_and_Neural_Blocks</code></td><td><code>AdamW_Loshchilov_2019_ICLR.pdf</code></td><td>AdamW (Loshchilov & Hutter, ICLR 2019)</td></tr>
+  </tbody>
+</table>
+
+<h3>Publisher-Hosted / Gated Papers (Access via Official DOI / Institutional Login)</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Model / Paper</th>
+      <th style="width: 33%;">Citation &amp; Venue</th>
+      <th style="width: 45%;">Official DOI / Access Link</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>CasSubTS</strong> (Open Access)</td><td>Wang et al. (<em>Scientific Reports</em>, 2025)</td><td><code>https://doi.org/10.1038/s41598-025-91752-z</code> (PMC11861288)</td></tr>
+    <tr><td><strong>DeepHawkes</strong></td><td>Cao et al. (<em>ACM CIKM</em>, 2017)</td><td><code>https://doi.org/10.1145/3132847.3132973</code></td></tr>
+    <tr><td><strong>CasCN</strong></td><td>Chen et al. (<em>IEEE ICDE</em>, 2019)</td><td><code>https://doi.org/10.1109/ICDE.2019.00075</code></td></tr>
+    <tr><td><strong>CasFlow</strong></td><td>Xu et al. (<em>IEEE TKDE</em>, 2021/2023)</td><td><code>https://doi.org/10.1109/TKDE.2021.3126475</code></td></tr>
+    <tr><td><strong>VaCas</strong></td><td>Zhou et al. (<em>IEEE INFOCOM</em>, 2020)</td><td><code>https://ieeexplore.ieee.org/document/9155353</code></td></tr>
+    <tr><td><strong>MUCas</strong></td><td>Chen et al. (<em>Int. J. Intell. Syst.</em>, 2022)</td><td><code>https://doi.org/10.1002/int.22786</code></td></tr>
+    <tr><td><strong>Network Motifs</strong></td><td>Milo et al. (<em>Science</em>, 2002)</td><td><code>https://doi.org/10.1126/science.298.5594.824</code></td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
