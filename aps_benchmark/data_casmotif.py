@@ -22,13 +22,25 @@ class SequenceScaler:
         self.cols = list(unbounded_cols)
         self.mean: np.ndarray | None = None
         self.scale: np.ndarray | None = None
+        self.prior_mean: np.ndarray | None = None
+        self.prior_scale: np.ndarray | None = None
 
-    def fit(self, flat: np.ndarray) -> "SequenceScaler":
+    def fit(self, flat: np.ndarray, z_prior: np.ndarray | None = None) -> "SequenceScaler":
         vals = np.log1p(np.maximum(0.0, flat[:, self.cols].astype(np.float64)))
         self.mean = vals.mean(axis=0).astype(np.float32)
         var = np.maximum(vals.var(axis=0), 1e-7)
         self.scale = np.sqrt(var).astype(np.float32)
+        if z_prior is not None and len(z_prior) > 0:
+            zp = z_prior[:, :2].astype(np.float64)
+            self.prior_mean = zp.mean(axis=0).astype(np.float32)
+            self.prior_scale = np.sqrt(np.maximum(zp.var(axis=0), 1e-4)).astype(np.float32)
         return self
+
+    def transform_prior(self, zp: np.ndarray) -> np.ndarray:
+        out = zp.astype(np.float32).copy()
+        if self.prior_mean is not None and self.prior_scale is not None:
+            out[:2] = (out[:2] - self.prior_mean) / self.prior_scale
+        return out
 
     def transform(self, seq: np.ndarray) -> np.ndarray:
         if self.mean is None or self.scale is None:
@@ -63,6 +75,11 @@ class APSCascadeDataset(Dataset):
         self.y_raw = data["y_increment"]
         self.cascade_id = data["cascade_id"]
         self.lengths = np.diff(self.offsets).astype(np.int32)
+        self.z_prior = (
+            data["z_prior"].astype(np.float32)
+            if "z_prior" in data
+            else np.zeros((len(self.lengths), 3), dtype=np.float32)
+        )
         self.scaler = scaler
 
         # Target is future increment Delta P = R_{20y} - R_{T_obs}
@@ -71,22 +88,25 @@ class APSCascadeDataset(Dataset):
     def __len__(self) -> int:
         return len(self.lengths)
 
-    def __getitem__(self, idx: int) -> tuple[torch.Tensor, float, float]:
+    def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor, float, float]:
         start = self.offsets[idx]
         end = self.offsets[idx + 1]
         seq = self.X_flat[start:end]
+        zp = self.z_prior[idx]
 
         if self.scaler is not None:
             seq = self.scaler.transform(seq)
+            zp = self.scaler.transform_prior(zp)
 
         x_t = torch.from_numpy(seq).float()
-        return x_t, float(self.y_log[idx]), float(self.y_raw[idx])
+        zp_t = torch.from_numpy(np.ascontiguousarray(zp)).float()
+        return x_t, zp_t, float(self.y_log[idx]), float(self.y_raw[idx])
 
 
 def collate_variable_length(
-    batch: list[tuple[torch.Tensor, float, float]],
-) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-    seqs, y_logs, y_raws = zip(*batch)
+    batch: list[tuple[torch.Tensor, torch.Tensor, float, float]],
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    seqs, z_priors, y_logs, y_raws = zip(*batch)
     lengths = [len(s) for s in seqs]
     padded = pad_sequence(seqs, batch_first=True, padding_value=0.0)
 
@@ -97,7 +117,7 @@ def collate_variable_length(
 
     y_log_t = torch.tensor(y_logs, dtype=torch.float32).unsqueeze(1)
     y_raw_t = torch.tensor(y_raws, dtype=torch.float32).unsqueeze(1)
-    return padded, mask, y_log_t, y_raw_t
+    return padded, mask, torch.stack(z_priors), y_log_t, y_raw_t
 
 
 class BucketedBatchSampler(Sampler[list[int]]):

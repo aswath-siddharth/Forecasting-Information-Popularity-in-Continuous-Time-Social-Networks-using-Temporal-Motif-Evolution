@@ -29,11 +29,11 @@ import numpy as np
 # Feature layout -- 15 columns, no sentiment (the released Weibo data carries no text)
 # ---------------------------------------------------------------------------
 FEATURE_NAMES = (
-    "motif_single",        # 0
-    "motif_star",          # 1
-    "motif_chain",         # 2
-    "motif_dyad",          # 3
-    "motif_cycle",         # 4
+    "motif_broadcast",         # 0: 021D Out-star
+    "motif_convergence",       # 1: 021U In-star
+    "motif_seq_or_ff",         # 2: 021C + 030T (excluding 030C cycle witnesses)
+    "motif_coadoption_4node",  # 3: 4-node Bi-parallel (Diamond) + Bi-fan
+    "motif_mutual",            # 4: 111D, 111U, 120U, 201 reciprocal/mutual triads
     "tree_depth",          # 5
     "parent_out_degree",   # 6
     "node_count",          # 7
@@ -41,7 +41,7 @@ FEATURE_NAMES = (
     "i_reactivate",        # 9
     "t_idle",              # 10
     "descendant_count",    # 11
-    "dt_motif",            # 12
+    "dt_parent",           # 12
     "cumulative_prior",    # 13
     "dt_edge",             # 14
 )
@@ -64,7 +64,10 @@ class CascadeGraph:
 
     node_to_id: dict[str, int] = field(default_factory=dict)
     adj: dict[int, list[int]] = field(default_factory=dict)
+    adj_out: dict[int, set[int]] = field(default_factory=dict)
+    adj_in: dict[int, set[int]] = field(default_factory=dict)
     edge_set: set[tuple[int, int]] = field(default_factory=set)
+    edge_time: dict[tuple[int, int], float] = field(default_factory=dict)
     node_history: dict[int, list[float]] = field(default_factory=dict)
     node_depth: dict[int, int] = field(default_factory=dict)
     parent_map: dict[int, int] = field(default_factory=dict)
@@ -76,6 +79,8 @@ class CascadeGraph:
             nid = len(self.node_to_id)
             self.node_to_id[name] = nid
             self.adj[nid] = []
+            self.adj_out[nid] = set()
+            self.adj_in[nid] = set()
         return nid
 
     def neighbors(self, nid: int) -> list[int]:
@@ -83,6 +88,10 @@ class CascadeGraph:
 
     def add_edge(self, u: int, v: int, t: float, v_depth: int) -> None:
         self.adj.setdefault(u, []).append(v)
+        if u != v and (u, v) not in self.edge_set:
+            self.adj_out.setdefault(u, set()).add(v)
+            self.adj_in.setdefault(v, set()).add(u)
+            self.edge_time[(u, v)] = t
         self.edge_set.add((u, v))
         self.node_history.setdefault(v, []).append(t)
 
@@ -123,22 +132,92 @@ class CascadeGraph:
 
 
 def detect_motifs(graph: CascadeGraph, u: int, v: int, parent_depth: int) -> list[float]:
-    """Classify the motif that edge ``u -> v`` completes, evaluated causally on the
-    graph state *before* the edge is inserted."""
-    v_neighbors = graph.neighbors(v)
+    """Classify the 5 generalized Milo motif groups completed by ``u -> v`` on G_{t-}."""
+    out_u = graph.adj_out.get(u, set())
+    in_u = graph.adj_in.get(u, set())
+    out_v = graph.adj_out.get(v, set())
+    in_v = graph.adj_in.get(v, set())
 
-    # Reciprocal 3-cycle: u -> v closes A->B->C->A if some v -> w -> u exists.
-    is_cycle = 1.0 if any((w, u) in graph.edge_set for w in v_neighbors) else 0.0
-    # Ping-pong dyad: the reverse edge is already present.
-    is_dyad = 1.0 if (v, u) in graph.edge_set else 0.0
-    # Deep directed chain: this edge lands the child at depth >= K.
-    is_chain = 1.0 if (parent_depth + 1) >= CHAIN_DEPTH_THRESHOLD else 0.0
-    # Sibling star/fork: the parent already has a child, so this makes >= 2.
-    is_star = 1.0 if len(graph.neighbors(u)) >= 1 else 0.0
-    # Single direct reply: only when no higher-order motif fired.
-    is_single = 1.0 if not (is_cycle or is_dyad or is_chain or is_star) else 0.0
+    other_out_u = out_u - {v}
+    other_in_u = in_u - {v}
+    other_out_v = out_v - {u}
+    other_in_v = in_v - {u}
 
-    return [is_single, is_star, is_chain, is_dyad, is_cycle]
+    is_broadcast = 1.0 if len(other_out_u) >= 1 else 0.0
+    is_convergence = 1.0 if len(other_in_v) >= 1 else 0.0
+    is_seq_or_ff = 1.0 if (
+        bool(other_in_u - out_v)
+        or bool(other_out_v - in_u)
+        or bool(other_out_u & other_in_v)
+    ) else 0.0
+
+    bip_bottom = bool(other_in_u) and bool(other_in_v) and any(
+        (other_in_u & graph.adj_in.get(u2, set())) for u2 in other_in_v
+    )
+    bip_top = bool(other_out_u) and bool(other_out_v) and any(
+        (other_out_v & graph.adj_out.get(c, set())) for c in other_out_u
+    )
+    is_bifan = bool(other_out_u) and bool(other_in_v) and any(
+        (other_in_v & graph.adj_in.get(v2, set())) for v2 in other_out_u
+    )
+    is_coadoption_4node = 1.0 if (bip_bottom or bip_top or is_bifan) else 0.0
+
+    is_mutual = 1.0 if (
+        (v, u) in graph.edge_set
+        or bool(out_u & in_u)
+        or bool(out_v & in_v)
+    ) else 0.0
+
+    return [is_broadcast, is_convergence, is_seq_or_ff, is_coadoption_4node, is_mutual]
+
+
+def motif_completion_time(
+    graph: CascadeGraph, u: int, v: int, t_f: float, motifs: list[float]
+) -> float:
+    """Minimum completion span (t_f - t_start) across all motif groups that fired."""
+    if not any(motifs):
+        return 0.0
+    et = graph.edge_time
+    out_u = graph.adj_out.get(u, set())
+    in_u = graph.adj_in.get(u, set())
+    out_v = graph.adj_out.get(v, set())
+    in_v = graph.adj_in.get(v, set())
+    other_out_u = out_u - {v}
+    other_in_u = in_u - {v}
+    other_out_v = out_v - {u}
+    other_in_v = in_v - {u}
+
+    spans: list[float] = []
+    if motifs[0] and other_out_u:
+        spans.append(t_f - max(et[(u, c)] for c in other_out_u))
+    if motifs[1] and other_in_v:
+        spans.append(t_f - max(et[(u2, v)] for u2 in other_in_v))
+    if motifs[2]:
+        for w in (other_in_u - out_v):
+            spans.append(t_f - et[(w, u)])
+        for w in (other_out_v - in_u):
+            spans.append(t_f - et[(v, w)])
+        for w in (other_out_u & other_in_v):
+            spans.append(t_f - min(et[(u, w)], et[(w, v)]))
+    if motifs[3]:
+        for u2 in other_in_v:
+            for w in (other_in_u & graph.adj_in.get(u2, set())):
+                spans.append(t_f - min(et[(w, u)], et[(w, u2)], et[(u2, v)]))
+        for c in other_out_u:
+            for d in (other_out_v & graph.adj_out.get(c, set())):
+                spans.append(t_f - min(et[(u, c)], et[(c, d)], et[(v, d)]))
+        for v2 in other_out_u:
+            for u2 in (other_in_v & graph.adj_in.get(v2, set())):
+                spans.append(t_f - min(et[(u, v2)], et[(u2, v)], et[(u2, v2)]))
+    if motifs[4]:
+        if u != v and (v, u) in et:
+            spans.append(t_f - et[(v, u)])
+        for x in (out_u & in_u):
+            spans.append(t_f - min(et[(u, x)], et[(x, u)]))
+        for x in (out_v & in_v):
+            spans.append(t_f - min(et[(v, x)], et[(x, v)]))
+
+    return max(0.0, min(spans)) if spans else 0.0
 
 
 @dataclass
@@ -149,6 +228,8 @@ class ParsedCascade:
     observed_size: int     # DeepHawkes' len(observation_path), root entry included
     total_24h: int         # retweet entries with t < 24h, root entry included
     increment: int         # total_24h - observed_size  <- the published target
+    parent_names: list[str]
+    z_prior: list[float] | None = None
 
 
 def parse_line(
@@ -204,6 +285,7 @@ def parse_line(
 
     graph = CascadeGraph()
     rows: list[list[float]] = []
+    parent_names: list[str] = []
     t_prev = 0.0
 
     for idx, (nodes, t_now) in enumerate(observed):
@@ -223,10 +305,8 @@ def parse_line(
         t_f = float(t_now)
 
         motifs = detect_motifs(graph, u, v, parent_depth)
-
-        # Motif completion speed: elapsed time from the parent's first appearance.
-        history_u = graph.node_history.get(u)
-        dt_motif = t_f - min(history_u) if history_u else 0.0
+        history_u = graph.node_history.get(u, [])
+        dt_parent = (t_f - min(history_u)) if history_u else 0.0
 
         # Reactivation / dormancy.
         prior_v = [t for t in graph.node_history.get(v, []) if t < t_f]
@@ -251,10 +331,11 @@ def parse_line(
             i_reactivate,                   # 9
             t_idle,                         # 10
             descendant_count,               # 11
-            dt_motif,                       # 12
+            dt_parent,                      # 12
             float(idx),                     # 13
             t_f - t_prev,                   # 14
         ])
+        parent_names.append(src_name)
         t_prev = t_f
 
     if not rows:
@@ -270,6 +351,7 @@ def parse_line(
         observed_size=observed_size,
         total_24h=total_24h,
         increment=max(0, total_24h - observed_size),
+        parent_names=parent_names,
     )
 
 
@@ -298,6 +380,7 @@ def save_split(path: Path, cascades: list[ParsedCascade]) -> None:
         publish_time=np.asarray([c.publish_time for c in cascades], dtype=np.int64),
         cascade_id=np.asarray([c.cascade_id for c in cascades], dtype=object),
         feature_names=np.asarray(FEATURE_NAMES, dtype=object),
+        z_prior=np.asarray([c.z_prior if c.z_prior is not None else [0.0, 0.0, 0.0] for c in cascades], dtype=np.float32),
     )
 
 
@@ -347,6 +430,23 @@ def build(args: argparse.Namespace) -> None:
         "val": kept[n_train:n_val],
         "test": kept[n_val:],
     }
+
+    # Build train-only cascade-level parent_global_prior summaries (zero leakage)
+    import math
+    from collections import Counter
+    train_parent_prior: Counter[str] = Counter()
+    for c in splits["train"]:
+        for p in c.parent_names:
+            train_parent_prior[p] += 1
+    for split_list in splits.values():
+        for c in split_list:
+            vals = [math.log1p(train_parent_prior.get(p, 0)) for p in c.parent_names]
+            seen = [1.0 if p in train_parent_prior else 0.0 for p in c.parent_names]
+            c.z_prior = [
+                float(sum(vals) / len(vals)),
+                float(max(vals)),
+                float(sum(seen) / len(seen)),
+            ]
 
     print(
         f"\n• Lines read        : {n_lines:,}\n"

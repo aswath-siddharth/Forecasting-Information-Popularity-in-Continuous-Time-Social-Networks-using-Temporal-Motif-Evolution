@@ -25,11 +25,11 @@ import pyarrow.parquet as pq
 
 # 15 Causal Motif Features
 FEATURE_NAMES = (
-    "motif_single",        # 0
-    "motif_star",          # 1
-    "motif_chain",         # 2
-    "motif_dyad",          # 3
-    "motif_cycle",         # 4
+    "motif_broadcast",         # 0: 021D Out-star
+    "motif_convergence",       # 1: 021U In-star
+    "motif_seq_or_ff",         # 2: 021C + 030T (excluding 030C cycle witnesses)
+    "motif_coadoption_4node",  # 3: 4-node Bi-parallel (Diamond) + Bi-fan
+    "motif_mutual",            # 4: 111D, 111U, 120U, 201 reciprocal/mutual triads
     "tree_depth",          # 5
     "parent_out_degree",   # 6
     "node_count",          # 7
@@ -37,7 +37,7 @@ FEATURE_NAMES = (
     "i_reactivate",        # 9
     "t_idle",              # 10
     "descendant_count",    # 11
-    "dt_motif",            # 12
+    "dt_parent",           # 12
     "cumulative_prior",    # 13
     "dt_edge",             # 14
 )
@@ -53,7 +53,10 @@ class CitationGraph:
 
     node_to_id: dict[str, int] = field(default_factory=dict)
     adj: dict[int, list[int]] = field(default_factory=dict)
+    adj_out: dict[int, set[int]] = field(default_factory=dict)
+    adj_in: dict[int, set[int]] = field(default_factory=dict)
     edge_set: set[tuple[int, int]] = field(default_factory=set)
+    edge_time: dict[tuple[int, int], float] = field(default_factory=dict)
     node_history: dict[int, list[float]] = field(default_factory=dict)
     node_depth: dict[int, int] = field(default_factory=dict)
     parent_map: dict[int, int] = field(default_factory=dict)
@@ -65,6 +68,8 @@ class CitationGraph:
             nid = len(self.node_to_id)
             self.node_to_id[name] = nid
             self.adj[nid] = []
+            self.adj_out[nid] = set()
+            self.adj_in[nid] = set()
         return nid
 
     def neighbors(self, nid: int) -> list[int]:
@@ -72,6 +77,10 @@ class CitationGraph:
 
     def add_edge(self, u: int, v: int, t: float, v_depth: int) -> None:
         self.adj.setdefault(u, []).append(v)
+        if u != v and (u, v) not in self.edge_set:
+            self.adj_out.setdefault(u, set()).add(v)
+            self.adj_in.setdefault(v, set()).add(u)
+            self.edge_time[(u, v)] = t
         self.edge_set.add((u, v))
         self.node_history.setdefault(v, []).append(t)
 
@@ -91,13 +100,91 @@ class CitationGraph:
 
 
 def detect_motifs(graph: CitationGraph, u: int, v: int, parent_depth: int) -> list[float]:
-    v_neighbors = graph.neighbors(v)
-    is_cycle = 1.0 if any((w, u) in graph.edge_set for w in v_neighbors) else 0.0
-    is_dyad = 1.0 if (v, u) in graph.edge_set else 0.0
-    is_chain = 1.0 if (parent_depth + 1) >= CHAIN_DEPTH_THRESHOLD else 0.0
-    is_star = 1.0 if len(graph.neighbors(u)) >= 1 else 0.0
-    is_single = 1.0 if not (is_cycle or is_dyad or is_chain or is_star) else 0.0
-    return [is_single, is_star, is_chain, is_dyad, is_cycle]
+    out_u = graph.adj_out.get(u, set())
+    in_u = graph.adj_in.get(u, set())
+    out_v = graph.adj_out.get(v, set())
+    in_v = graph.adj_in.get(v, set())
+
+    other_out_u = out_u - {v}
+    other_in_u = in_u - {v}
+    other_out_v = out_v - {u}
+    other_in_v = in_v - {u}
+
+    is_broadcast = 1.0 if len(other_out_u) >= 1 else 0.0
+    is_convergence = 1.0 if len(other_in_v) >= 1 else 0.0
+    is_seq_or_ff = 1.0 if (
+        bool(other_in_u - out_v)
+        or bool(other_out_v - in_u)
+        or bool(other_out_u & other_in_v)
+    ) else 0.0
+
+    bip_bottom = bool(other_in_u) and bool(other_in_v) and any(
+        (other_in_u & graph.adj_in.get(u2, set())) for u2 in other_in_v
+    )
+    bip_top = bool(other_out_u) and bool(other_out_v) and any(
+        (other_out_v & graph.adj_out.get(c, set())) for c in other_out_u
+    )
+    is_bifan = bool(other_out_u) and bool(other_in_v) and any(
+        (other_in_v & graph.adj_in.get(v2, set())) for v2 in other_out_u
+    )
+    is_coadoption_4node = 1.0 if (bip_bottom or bip_top or is_bifan) else 0.0
+
+    is_mutual = 1.0 if (
+        (v, u) in graph.edge_set
+        or bool(out_u & in_u)
+        or bool(out_v & in_v)
+    ) else 0.0
+
+    return [is_broadcast, is_convergence, is_seq_or_ff, is_coadoption_4node, is_mutual]
+
+
+def motif_completion_time(
+    graph: CitationGraph, u: int, v: int, t_f: float, motifs: list[float]
+) -> float:
+    """Minimum completion span (t_f - t_start) across all motif groups that fired."""
+    if not any(motifs):
+        return 0.0
+    et = graph.edge_time
+    out_u = graph.adj_out.get(u, set())
+    in_u = graph.adj_in.get(u, set())
+    out_v = graph.adj_out.get(v, set())
+    in_v = graph.adj_in.get(v, set())
+    other_out_u = out_u - {v}
+    other_in_u = in_u - {v}
+    other_out_v = out_v - {u}
+    other_in_v = in_v - {u}
+
+    spans: list[float] = []
+    if motifs[0] and other_out_u:
+        spans.append(t_f - max(et[(u, c)] for c in other_out_u))
+    if motifs[1] and other_in_v:
+        spans.append(t_f - max(et[(u2, v)] for u2 in other_in_v))
+    if motifs[2]:
+        for w in (other_in_u - out_v):
+            spans.append(t_f - et[(w, u)])
+        for w in (other_out_v - in_u):
+            spans.append(t_f - et[(v, w)])
+        for w in (other_out_u & other_in_v):
+            spans.append(t_f - min(et[(u, w)], et[(w, v)]))
+    if motifs[3]:
+        for u2 in other_in_v:
+            for w in (other_in_u & graph.adj_in.get(u2, set())):
+                spans.append(t_f - min(et[(w, u)], et[(w, u2)], et[(u2, v)]))
+        for c in other_out_u:
+            for d in (other_out_v & graph.adj_out.get(c, set())):
+                spans.append(t_f - min(et[(u, c)], et[(c, d)], et[(v, d)]))
+        for v2 in other_out_u:
+            for u2 in (other_in_v & graph.adj_in.get(v2, set())):
+                spans.append(t_f - min(et[(u, v2)], et[(u2, v)], et[(u2, v2)]))
+    if motifs[4]:
+        if u != v and (v, u) in et:
+            spans.append(t_f - et[(v, u)])
+        for x in (out_u & in_u):
+            spans.append(t_f - min(et[(u, x)], et[(x, u)]))
+        for x in (out_v & in_v):
+            spans.append(t_f - min(et[(v, x)], et[(x, v)]))
+
+    return max(0.0, min(spans)) if spans else 0.0
 
 
 @dataclass
@@ -110,6 +197,7 @@ class ParsedAPSCascade:
     observed_size: int
     total_20y: int
     increment: int             # Delta P = max(0, total_20y - observed_size)
+    z_prior: list[float] | None = None
 
 
 def parse_single_cascade(
@@ -156,9 +244,8 @@ def parse_single_cascade(
         parent_depth = v_depth - 1
 
         motifs = detect_motifs(graph, u, v, parent_depth)
-
-        history_u = graph.node_history.get(u)
-        dt_motif = t_f - min(history_u) if history_u else 0.0
+        history_u = graph.node_history.get(u, [])
+        dt_parent = (t_f - min(history_u)) if history_u else 0.0
 
         prior_v = [t for t in graph.node_history.get(v, []) if t < t_f]
         if prior_v:
@@ -182,7 +269,7 @@ def parse_single_cascade(
             i_reactivate,
             t_idle,
             descendant_count,
-            dt_motif,
+            dt_parent,
             float(idx),
             t_f - t_prev,
         ])
@@ -219,6 +306,7 @@ def save_npz(path: Path, cascades: list[ParsedAPSCascade]) -> None:
         publish_time=np.asarray([c.publish_time for c in cascades], dtype=object),
         cascade_id=np.asarray([c.cascade_id for c in cascades], dtype=object),
         feature_names=np.asarray(FEATURE_NAMES, dtype=object),
+        z_prior=np.asarray([c.z_prior if c.z_prior is not None else [0.0, 0.0, 0.0] for c in cascades], dtype=np.float32),
     )
 
 
@@ -290,6 +378,25 @@ def parse_aps_dataset(
         "val": parsed_cascades[n_train : n_train + n_val],
         "test": parsed_cascades[n_train + n_val :],
     }
+
+    # Build train-only cascade-level parent_global_prior summaries (zero leakage)
+    import math
+    from collections import Counter
+    train_parent_prior: Counter[str] = Counter()
+    for c in splits["train"]:
+        for p in c.raw_paths:
+            src_name = p[-2] if len(p) >= 2 else "-1"
+            train_parent_prior[src_name] += 1
+    for split_list in splits.values():
+        for c in split_list:
+            parents = [p[-2] if len(p) >= 2 else "-1" for p in c.raw_paths]
+            vals = [math.log1p(train_parent_prior.get(p, 0)) for p in parents]
+            seen = [1.0 if p in train_parent_prior else 0.0 for p in parents]
+            c.z_prior = [
+                float(sum(vals) / len(vals)),
+                float(max(vals)),
+                float(sum(seen) / len(seen)),
+            ]
 
     print(f"• Chronological Splits: Train={n_train:,} (70%), Val={n_val:,} (15%), Test={n_test:,} (15%)")
     for s_name, s_data in splits.items():

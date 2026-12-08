@@ -101,10 +101,11 @@ def evaluate(
     trues_raw: list[np.ndarray] = []
 
     with torch.no_grad():
-        for x, mask, y_log, y_raw in loader:
+        for x, mask, z_prior, y_log, y_raw in loader:
             x = x.to(device, non_blocking=True)
             mask = mask.to(device, non_blocking=True)
-            pred = model(x, mask)
+            z_prior = z_prior.to(device, non_blocking=True)
+            pred = model(x, mask, z_prior)
             preds.append(pred.squeeze(1).cpu().numpy())
             trues_log.append(y_log.numpy())
             trues_raw.append(y_raw.numpy())
@@ -129,6 +130,7 @@ def train_casmotif(
     epochs: int = 60,
     seed: int = 42,
     device_name: str = "cuda",
+    drop_cols: tuple[int, ...] = (),
 ) -> dict:
     set_seed(seed)
     device = pick_device(device_name)
@@ -136,14 +138,25 @@ def train_casmotif(
 
     print(f"\n[CasMotif] Window={observation_days}d | Seed={seed} | Device={device}", flush=True)
 
-    # 1. Fit scaler strictly on train split only
-    train_raw = np.load(data_dir / "aps_train.npz")
-    scaler = SequenceScaler().fit(train_raw["X_flat"])
-    (output_dir / "scaler.json").write_text(json.dumps(scaler.state_dict(), indent=2), encoding="utf-8")
+    from .data_casmotif import FEATURE_DIM, UNBOUNDED_COLS
+    keep_cols = [i for i in range(FEATURE_DIM) if i not in set(drop_cols)]
+    unbounded_cols = tuple(new_i for new_i, old_i in enumerate(keep_cols) if old_i in UNBOUNDED_COLS)
+    input_dim = len(keep_cols)
 
-    ds_train = APSCascadeDataset(data_dir / "aps_train.npz", scaler=scaler)
-    ds_val = APSCascadeDataset(data_dir / "aps_val.npz", scaler=scaler)
-    ds_test = APSCascadeDataset(data_dir / "aps_test.npz", scaler=scaler)
+    # 1. Fit scaler strictly on train split only
+    ds_train = APSCascadeDataset(data_dir / "aps_train.npz")
+    ds_val = APSCascadeDataset(data_dir / "aps_val.npz")
+    ds_test = APSCascadeDataset(data_dir / "aps_test.npz")
+    if drop_cols:
+        ds_train.X_flat = ds_train.X_flat[:, keep_cols]
+        ds_val.X_flat = ds_val.X_flat[:, keep_cols]
+        ds_test.X_flat = ds_test.X_flat[:, keep_cols]
+
+    scaler = SequenceScaler(unbounded_cols=unbounded_cols).fit(ds_train.X_flat, ds_train.z_prior)
+    (output_dir / "scaler.json").write_text(json.dumps(scaler.state_dict(), indent=2), encoding="utf-8")
+    ds_train.scaler = scaler
+    ds_val.scaler = scaler
+    ds_test.scaler = scaler
 
     train_sampler = BucketedBatchSampler(ds_train.lengths, batch_size=batch_size, shuffle=True)
     train_loader = DataLoader(ds_train, batch_sampler=train_sampler, collate_fn=collate_variable_length)
@@ -153,7 +166,7 @@ def train_casmotif(
     test_loader = DataLoader(ds_test, batch_size=batch_size, shuffle=False, collate_fn=collate_variable_length)
 
     mean_target = float(ds_train.y_log.mean())
-    model = CascadeAttentionGRURegressor(input_dim=15, hidden_size=64, attention_dim=64, dropout=0.3).to(device)
+    model = CascadeAttentionGRURegressor(input_dim=input_dim, hidden_size=64, attention_dim=64, dropout=0.3).to(device)
     model.init_target_bias(mean_target)
 
     n_params = sum(p.numel() for p in model.parameters())
@@ -178,13 +191,14 @@ def train_casmotif(
         train_loss_acc = 0.0
         n_batches = 0
 
-        for x, mask, y_log, _ in train_loader:
+        for x, mask, z_prior, y_log, _ in train_loader:
             x = x.to(device, non_blocking=True)
             mask = mask.to(device, non_blocking=True)
+            z_prior = z_prior.to(device, non_blocking=True)
             y_log = y_log.to(device, non_blocking=True)
 
             optimizer.zero_grad(set_to_none=True)
-            pred = model(x, mask)
+            pred = model(x, mask, z_prior)
             loss = criterion(pred, y_log)
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
@@ -229,6 +243,9 @@ def train_casmotif(
     model.load_state_dict(torch.load(ckpt_path, map_location=device, weights_only=True))
     test_msle, test_pred, test_true_log, test_true_raw, test_infer_sec = evaluate(model, test_loader, device)
     metrics = compute_metrics(test_pred, test_true_log, test_true_raw)
+    gate_val = float(torch.sigmoid(model.prior_gate).item())
+    metrics["prior_gate"] = gate_val
+    print(f"• [CasMotif s={seed}] learned prior_gate sigmoid={gate_val:.4f}", flush=True)
 
     # Save test predictions for paired comparison
     np.savez_compressed(
@@ -279,6 +296,7 @@ def main() -> None:
     p.add_argument("--epochs", type=int, default=60)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default="cuda")
+    p.add_argument("--drop-cols", type=int, nargs="*", default=[])
     args = p.parse_args()
 
     train_casmotif(
@@ -293,6 +311,7 @@ def main() -> None:
         epochs=args.epochs,
         seed=args.seed,
         device_name=args.device,
+        drop_cols=tuple(args.drop_cols),
     )
 
 

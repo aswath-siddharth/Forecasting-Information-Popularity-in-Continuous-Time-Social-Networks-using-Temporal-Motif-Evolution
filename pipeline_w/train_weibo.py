@@ -144,10 +144,10 @@ def run_epoch(model, loader, criterion, device, optimizer=None) -> float:
     model.train(training)
     total, batches = 0.0, 0
 
-    for x, mask, y_log, _ in loader:
-        x, mask, y_log = x.to(device), mask.to(device), y_log.to(device)
+    for x, mask, z_prior, y_log, _ in loader:
+        x, mask, z_prior, y_log = x.to(device), mask.to(device), z_prior.to(device), y_log.to(device)
         with torch.set_grad_enabled(training):
-            pred = model(x, mask)
+            pred = model(x, mask, z_prior)
             loss = criterion(pred, y_log)
             if training:
                 optimizer.zero_grad(set_to_none=True)
@@ -164,17 +164,17 @@ def run_epoch(model, loader, criterion, device, optimizer=None) -> float:
 def collect_predictions(model, loader, device) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     model.eval()
     preds, trues_log, trues_raw = [], [], []
-    for x, mask, y_log, y_raw in loader:
-        out = model(x.to(device), mask.to(device))
+    for x, mask, z_prior, y_log, y_raw in loader:
+        out = model(x.to(device), mask.to(device), z_prior.to(device))
         preds.append(out.cpu().numpy().ravel())
         trues_log.append(y_log.numpy().ravel())
         trues_raw.append(y_raw.numpy().ravel())
     return np.concatenate(preds), np.concatenate(trues_log), np.concatenate(trues_raw)
 
 
-def train_one(name, args, loaders, mean_log_target, device, out_dir) -> dict:
+def train_one(name, args, loaders, mean_log_target, device, out_dir, input_dim: int = FEATURE_DIM) -> dict:
     train_loader, val_loader, test_loader = loaders
-    model = build_model(name, FEATURE_DIM, args.hidden_size, args.num_layers,
+    model = build_model(name, input_dim, args.hidden_size, args.num_layers,
                         args.attention_dim, args.dropout).to(device)
     model.init_target_bias(mean_log_target)
 
@@ -211,6 +211,10 @@ def train_one(name, args, loaders, mean_log_target, device, out_dir) -> dict:
     val_pred, _, val_true_raw = collect_predictions(model, val_loader, device)
     metrics = regression_metrics(pred, true_log, true_raw)
     metrics["best_val_MSLE_log2"] = float(best_val)
+    if hasattr(model, "prior_gate"):
+        gate_val = float(torch.sigmoid(model.prior_gate).item())
+        metrics["prior_gate"] = gate_val
+        print(f"[{name}] learned prior_gate sigmoid={gate_val:.4f}", flush=True)
     return {
         "metrics": metrics,
         "history": history,
@@ -234,11 +238,23 @@ def main() -> None:
     print("=" * 70)
     print(f"• Device: {device}  (threads={torch.get_num_threads()}, bucketed_batches={args.bucket})", flush=True)
 
+    from .weibo_parser import UNBOUNDED_COLS
+    keep_cols = [i for i in range(FEATURE_DIM) if i not in set(args.drop_cols)]
+    unbounded_cols = tuple(new_i for new_i, old_i in enumerate(keep_cols) if old_i in UNBOUNDED_COLS)
+    input_dim = len(keep_cols)
+
     train_ds = WeiboCascadeDataset(data_dir / "weibo_train.npz", target=args.target)
-    scaler = SequenceScaler().fit(train_ds.X_flat)
+    val_ds = WeiboCascadeDataset(data_dir / "weibo_val.npz", target=args.target)
+    test_ds = WeiboCascadeDataset(data_dir / "weibo_test.npz", target=args.target)
+    if args.drop_cols:
+        train_ds.X_flat = train_ds.X_flat[:, keep_cols]
+        val_ds.X_flat = val_ds.X_flat[:, keep_cols]
+        test_ds.X_flat = test_ds.X_flat[:, keep_cols]
+
+    scaler = SequenceScaler(unbounded_cols=unbounded_cols).fit(train_ds.X_flat, train_ds.z_prior)
     train_ds.scaler = scaler
-    val_ds = WeiboCascadeDataset(data_dir / "weibo_val.npz", scaler=scaler, target=args.target)
-    test_ds = WeiboCascadeDataset(data_dir / "weibo_test.npz", scaler=scaler, target=args.target)
+    val_ds.scaler = scaler
+    test_ds.scaler = scaler
 
     mean_log_target = float(train_ds.log_targets().mean())
     print(f"• Cascades: train={len(train_ds):,}  val={len(val_ds):,}  test={len(test_ds):,}", flush=True)
@@ -275,7 +291,7 @@ def main() -> None:
     best_preds = None
     best_val_preds = None
     for name in args.models:
-        res = train_one(name, args, loaders, mean_log_target, device, out_dir)
+        res = train_one(name, args, loaders, mean_log_target, device, out_dir, input_dim=input_dim)
         all_history.extend(res["history"])
         if name == "attention_gru":
             best_preds = res["predictions"]
@@ -301,7 +317,7 @@ def main() -> None:
             "target": f"{args.target} retweets (DeepHawkes target = increment after the window)",
             "loss": "MSE on log2(y+1), i.e. MSLE in log2 units",
             "split": "chronological by publish time, 70/15/15 (DeepHawkes protocol)",
-            "feature_dim": FEATURE_DIM,
+            "feature_dim": input_dim,
             "note": (
                 f"Evaluation on {args.observation_window_note}s observation window with 24h prediction horizon."
             ),
@@ -369,6 +385,8 @@ def parse_args() -> argparse.Namespace:
                    help="Also report top-k%% classification metrics (0 to disable).")
     p.add_argument("--observation-window-note", type=int, default=900,
                    help="Recorded in the report for provenance; must match the parser setting.")
+    p.add_argument("--drop-cols", type=int, nargs="*", default=[],
+                   help="Optional column indices to drop for feature ablation (e.g. 5 6).")
     return p.parse_args()
 
 

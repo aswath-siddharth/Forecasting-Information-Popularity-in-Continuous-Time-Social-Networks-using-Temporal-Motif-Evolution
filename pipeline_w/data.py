@@ -23,13 +23,25 @@ class SequenceScaler:
         self.cols = list(unbounded_cols)
         self.mean: np.ndarray | None = None
         self.scale: np.ndarray | None = None
+        self.prior_mean: np.ndarray | None = None
+        self.prior_scale: np.ndarray | None = None
 
-    def fit(self, flat: np.ndarray) -> "SequenceScaler":
+    def fit(self, flat: np.ndarray, z_prior: np.ndarray | None = None) -> "SequenceScaler":
         vals = np.log1p(np.maximum(0.0, flat[:, self.cols].astype(np.float64)))
         self.mean = vals.mean(axis=0).astype(np.float32)
         var = np.maximum(vals.var(axis=0), 1e-7)
         self.scale = np.sqrt(var).astype(np.float32)
+        if z_prior is not None and len(z_prior) > 0:
+            zp = z_prior[:, :2].astype(np.float64)
+            self.prior_mean = zp.mean(axis=0).astype(np.float32)
+            self.prior_scale = np.sqrt(np.maximum(zp.var(axis=0), 1e-4)).astype(np.float32)
         return self
+
+    def transform_prior(self, zp: np.ndarray) -> np.ndarray:
+        out = zp.astype(np.float32).copy()
+        if self.prior_mean is not None and self.prior_scale is not None:
+            out[:2] = (out[:2] - self.prior_mean) / self.prior_scale
+        return out
 
     def transform(self, seq: np.ndarray) -> np.ndarray:
         if self.mean is None or self.scale is None:
@@ -60,6 +72,11 @@ class WeiboCascadeDataset(Dataset):
         self.y_total: np.ndarray = data["y_total"]
         self.observed_size: np.ndarray = data["observed_size"]
         self.cascade_id: np.ndarray = data["cascade_id"]
+        self.z_prior: np.ndarray = (
+            data["z_prior"].astype(np.float32)
+            if "z_prior" in data
+            else np.zeros((len(self.offsets) - 1, 3), dtype=np.float32)
+        )
         self.scaler = scaler
         self.log_base_2 = log_base_2
 
@@ -85,27 +102,30 @@ class WeiboCascadeDataset(Dataset):
         base = np.log(2.0) if self.log_base_2 else 1.0
         return (np.log(self.y_raw + 1.0) / base).astype(np.float32)
 
-    def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         start, end = int(self.offsets[idx]), int(self.offsets[idx + 1])
         seq = self.X_flat[start:end]
+        zp = self.z_prior[idx]
         if self.scaler is not None:
             seq = self.scaler.transform(seq)
+            zp = self.scaler.transform_prior(zp)
         base = np.log(2.0) if self.log_base_2 else 1.0
         y_log = np.float32(np.log(self.y_raw[idx] + 1.0) / base)
         return (
             torch.from_numpy(np.ascontiguousarray(seq)),
+            torch.from_numpy(np.ascontiguousarray(zp)),
             torch.tensor([y_log], dtype=torch.float32),
             torch.tensor([self.y_raw[idx]], dtype=torch.float32),
         )
 
 
 def pad_collate_fn(
-    batch: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor]],
-) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    batch: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]],
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """Pad to the batch max and emit a True-for-padding mask for the attention layer."""
-    sequences, y_logs, y_raws = zip(*batch)
+    sequences, z_priors, y_logs, y_raws = zip(*batch)
     lengths = torch.tensor([s.shape[0] for s in sequences], dtype=torch.long)
     padded = pad_sequence(sequences, batch_first=True, padding_value=0.0)
     positions = torch.arange(padded.shape[1]).unsqueeze(0)
     padding_mask = positions >= lengths.unsqueeze(1)
-    return padded, padding_mask, torch.stack(y_logs), torch.stack(y_raws)
+    return padded, padding_mask, torch.stack(z_priors), torch.stack(y_logs), torch.stack(y_raws)

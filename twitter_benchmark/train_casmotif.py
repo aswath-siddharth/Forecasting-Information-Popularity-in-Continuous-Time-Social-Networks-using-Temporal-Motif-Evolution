@@ -103,10 +103,11 @@ def evaluate(
     trues_raw: list[np.ndarray] = []
 
     with torch.no_grad():
-        for x, mask, y_log, y_raw in loader:
+        for x, mask, z_prior, y_log, y_raw in loader:
             x = x.to(device, non_blocking=True)
             mask = mask.to(device, non_blocking=True)
-            out = model(x, mask)
+            z_prior = z_prior.to(device, non_blocking=True)
+            out = model(x, mask, z_prior)
             preds.append(out.detach().cpu().numpy())
             trues_log.append(y_log.numpy())
             trues_raw.append(y_raw.numpy())
@@ -140,7 +141,10 @@ def train_casmotif(
 
     # 1. Fit scaler strictly on train split only
     train_raw = np.load(data_dir / "twitter_train.npz")
-    scaler = SequenceScaler().fit(train_raw["X_flat"])
+    scaler = SequenceScaler().fit(
+        train_raw["X_flat"],
+        train_raw["z_prior"] if "z_prior" in train_raw else None,
+    )
     (output_dir / "scaler.json").write_text(json.dumps(scaler.state_dict(), indent=2), encoding="utf-8")
 
     ds_train = TwitterCascadeDataset(data_dir / "twitter_train.npz", scaler=scaler)
@@ -179,13 +183,14 @@ def train_casmotif(
         train_loss_acc = 0.0
         n_batches = 0
 
-        for x, mask, y_log, _ in train_loader:
+        for x, mask, z_prior, y_log, _ in train_loader:
             x = x.to(device, non_blocking=True)
             mask = mask.to(device, non_blocking=True)
+            z_prior = z_prior.to(device, non_blocking=True)
             y_log = y_log.to(device, non_blocking=True)
 
             optimizer.zero_grad(set_to_none=True)
-            pred = model(x, mask)
+            pred = model(x, mask, z_prior)
             loss = criterion(pred, y_log)
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
@@ -230,6 +235,9 @@ def train_casmotif(
     model.load_state_dict(torch.load(ckpt_path, map_location=device, weights_only=True))
     test_msle, test_pred, test_true_log, test_true_raw, test_infer_sec = evaluate(model, test_loader, device)
     metrics = compute_metrics(test_pred, test_true_log, test_true_raw)
+    gate_val = float(torch.sigmoid(model.prior_gate).item())
+    metrics["prior_gate"] = gate_val
+    print(f"• [CasMotif s={seed}] learned prior_gate sigmoid={gate_val:.4f}", flush=True)
 
     # Save test predictions for paired comparison
     np.savez_compressed(

@@ -39,6 +39,15 @@ class CascadeAttentionGRURegressor(nn.Module):
         encoded_dim = hidden_size * 2
         self.pooling = LearnedAttentionPooling(encoded_dim, attention_dim)
         self.head = BottleneckHead(encoded_dim, dropout)
+        self.prior_mlp = nn.Sequential(
+            nn.Linear(3, 16),
+            nn.GELU(),
+            nn.Dropout(0.5),
+            nn.Linear(16, 1),
+        )
+        nn.init.zeros_(self.prior_mlp[-1].weight)
+        nn.init.zeros_(self.prior_mlp[-1].bias)
+        self.prior_gate = nn.Parameter(torch.tensor(-4.0))
 
     def init_target_bias(self, mean_log_target: float) -> None:
         """Start the head predicting the training mean, so early epochs spend their
@@ -47,14 +56,22 @@ class CascadeAttentionGRURegressor(nn.Module):
         if isinstance(last, nn.Linear) and last.bias is not None:
             nn.init.constant_(last.bias, float(mean_log_target))
 
-    def forward(self, x: torch.Tensor, padding_mask: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self,
+        x: torch.Tensor,
+        padding_mask: torch.Tensor,
+        z_prior: torch.Tensor | None = None,
+    ) -> torch.Tensor:
         x = self.input_norm(x)
         lengths = (~padding_mask).sum(dim=1).clamp_min(1).detach().cpu()
         packed = pack_padded_sequence(x, lengths, batch_first=True, enforce_sorted=False)
         packed_out, _ = self.gru(packed)
         hidden, _ = pad_packed_sequence(packed_out, batch_first=True, total_length=x.shape[1])
         context, _ = self.pooling(hidden, padding_mask)
-        return self.head(context)
+        out = self.head(context)
+        if z_prior is not None:
+            out = out + torch.sigmoid(self.prior_gate) * self.prior_mlp(z_prior)
+        return out
 
     @torch.no_grad()
     def attention_weights(self, x: torch.Tensor, padding_mask: torch.Tensor) -> torch.Tensor:
