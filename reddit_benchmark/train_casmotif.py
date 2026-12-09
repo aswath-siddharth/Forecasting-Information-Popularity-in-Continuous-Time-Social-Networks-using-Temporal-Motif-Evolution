@@ -1,7 +1,7 @@
 """Train and evaluate CasMotif on the novel Reddit dataset under the controlled protocol.
 
-Reuses the exact unmodified CasMotif architecture (``pipeline_w.model.build_model``) and
-train-split-only ``SequenceScaler`` (``pipeline_w.data``), with the exact same optimization
+Reuses the exact unmodified CasMotif architecture (``casmotif.model.build_model``) and
+train-split-only ``SequenceScaler`` (``casmotif.data``), with the exact same optimization
 harness as DeepHawkes (batch 64, AdamW lr=1e-3 wd=1e-4, ReduceLROnPlateau 0.5/3, grad clip
 1.0, early stop patience 8 / max 60 epochs, best val checkpoint).
 """
@@ -20,11 +20,15 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from deephawkes.train import compute_full_metrics
-from pipeline_c.data import LengthGroupedBatchSampler
-from pipeline_w.data import SequenceScaler, WeiboCascadeDataset, pad_collate_fn
-from pipeline_w.model import build_model
-from pipeline_w.train_weibo import collect_predictions, run_epoch
-from pipeline_w.weibo_parser import FEATURE_DIM
+from casmotif.data import (
+    LengthGroupedBatchSampler,
+    SequenceScaler,
+    WeiboCascadeDataset,
+    pad_collate_fn,
+)
+from casmotif.model import build_model
+from casmotif.train_weibo import collect_predictions, run_epoch
+from casmotif.weibo_parser import FEATURE_DIM
 
 
 def set_seed(seed: int) -> None:

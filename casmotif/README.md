@@ -1,4 +1,4 @@
-# Pipeline W — Published-Benchmark Validation (DeepHawkes Sina Weibo)
+# CasMotif — Published-Benchmark & Standalone Architecture (`casmotif/`)
 
 Runs the project's temporal-motif + BiGRU + attention architecture on the dataset
 released with a published paper, so the model can be reported against numbers that
@@ -93,21 +93,21 @@ current edge is inserted, so no feature can see its own effect.
 
 ```bash
 # 1. Build features from the raw dataset (15-minute window)
-python -m pipeline_w.weibo_parser \
+python -m casmotif.weibo_parser \
     --input weibo_data/dataset_weibo.txt \
     --output-dir weibo_data/processed_900 \
     --observation-time 900
 
 # 2. Train + evaluate (Apple MPS is picked up automatically)
-python -m pipeline_w.train_weibo \
+python -m casmotif.train_weibo \
     --data-dir weibo_data/processed_900 \
-    --output-dir pipeline_w/outputs_900
+    --output-dir casmotif/outputs_900
 
 # 3. For the directly-comparable 1-hour row
-python -m pipeline_w.weibo_parser --input weibo_data/dataset_weibo.txt \
+python -m casmotif.weibo_parser --input weibo_data/dataset_weibo.txt \
     --output-dir weibo_data/processed_3600 --observation-time 3600
-python -m pipeline_w.train_weibo --data-dir weibo_data/processed_3600 \
-    --output-dir pipeline_w/outputs_3600
+python -m casmotif.train_weibo --data-dir weibo_data/processed_3600 \
+    --output-dir casmotif/outputs_3600
 ```
 
 ## Metrics

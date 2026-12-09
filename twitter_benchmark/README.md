@@ -1,6 +1,6 @@
 # Twitter Cascade Benchmark: CasMotif vs. DeepHawkes
 
-Controlled, reproducible evaluation of **CasMotif** (`pipeline_w/` architecture) against **DeepHawkes** (*Cao et al., ACM CIKM 2017*) on the canonical Twitter cascade dataset from `cascades.zip`.
+Controlled, reproducible evaluation of **CasMotif** (`casmotif/` architecture) against **DeepHawkes** (*Cao et al., ACM CIKM 2017*) on the canonical Twitter cascade dataset from `cascades.zip`.
 
 ---
 

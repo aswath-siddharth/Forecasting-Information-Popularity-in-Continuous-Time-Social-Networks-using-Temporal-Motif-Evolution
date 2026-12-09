@@ -4,7 +4,7 @@ Controlled multi-seed evaluation of **CasMotif** (15-D causal temporal motifs + 
 Bi-GRU) against **DeepHawkes** (Cao et al., CIKM 2017) on the novel multi-subreddit Reddit
 comment-cascade dataset (`data/`, 4,050 subreddits across 13 categories).
 
-All existing folders (`pipeline_a/`, `pipeline_b/`, `pipeline_c/`, `pipeline_w/`, `deephawkes/`)
+All existing folders (`pipeline_a/`, `pipeline_b/`, `pipeline_c/`, `casmotif/`, `deephawkes/`)
 are left untouched.
 
 ## Controlled Protocol (Identical to the Sina Weibo Benchmark)

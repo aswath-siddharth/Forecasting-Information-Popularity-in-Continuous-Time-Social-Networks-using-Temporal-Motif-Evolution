@@ -1,6 +1,6 @@
 # DeepHawkes Controlled Baseline Comparison (`deephawkes/`)
 
-Controlled reimplementation of **DeepHawkes** (Cao et al., *ACM CIKM 2017*) in PyTorch, evaluated head-to-head against **CasMotif** (`pipeline_w/`) on the exact same Sina Weibo splits, targets, loss, and training harness — without modifying `pipeline_w/`.
+Controlled reimplementation of **DeepHawkes** (Cao et al., *ACM CIKM 2017*) in PyTorch, evaluated head-to-head against **CasMotif** (`casmotif/`) on the exact same Sina Weibo splits, targets, loss, and training harness — without modifying `casmotif/`.
 
 ## Controlled Protocol (Held Identical Across Both Models)
 

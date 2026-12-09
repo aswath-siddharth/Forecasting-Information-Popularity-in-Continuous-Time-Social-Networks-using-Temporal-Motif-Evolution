@@ -2,7 +2,7 @@
 
 Runs both models across seeds 42, 43, 44 on both 1h (3600s) and 15m (900s) Sina Weibo
 observation windows under the identical controlled protocol, keeping all outputs inside
-``deephawkes/`` and leaving ``pipeline_w/`` completely untouched.
+``deephawkes/`` and leaving ``casmotif/`` completely untouched.
 
 Usage:
     python -m deephawkes.run_benchmark
@@ -45,7 +45,7 @@ def main() -> None:
 
         if not (proc_dir / "weibo_test.npz").exists():
             run_step(
-                [py, "-m", "pipeline_w.weibo_parser",
+                [py, "-m", "casmotif.weibo_parser",
                  "--input", "weibo_data/dataset_weibo.txt",
                  "--output-dir", str(proc_dir),
                  "--observation-time", str(w)],
@@ -84,14 +84,14 @@ def main() -> None:
                 f"Train DeepHawkes | window={w}s | seed={s}",
             )
 
-        # 2. CasMotif seeds (using unmodified pipeline_w.train_weibo, outputs saved in deephawkes/)
+        # 2. CasMotif seeds (using unmodified casmotif.train_weibo, outputs saved in deephawkes/)
         for s in args.seeds:
             out_dir = run_root / "casmotif" / f"s{s}"
             if not args.force and (out_dir / "weibo_evaluation_report.json").exists():
                 print(f"• Skipping CasMotif {w}s seed {s} (already done: {out_dir})", flush=True)
                 continue
             run_step(
-                [py, "-m", "pipeline_w.train_weibo",
+                [py, "-m", "casmotif.train_weibo",
                  "--data-dir", str(proc_dir),
                  "--output-dir", str(out_dir),
                  "--models", "attention_gru",

@@ -1,4 +1,4 @@
-"""Extract diffusion-path datasets for DeepHawkes, aligned to the existing pipeline_w splits.
+"""Extract diffusion-path datasets for DeepHawkes, aligned to the existing casmotif splits.
 
 DeepHawkes (Cao et al., CIKM 2017) consumes the observed retweet propagation paths
 ``(u_0, u_1, ..., u_k)`` and their timestamps ``t_j < T_obs``, rather than CasMotif's
@@ -7,7 +7,7 @@ DeepHawkes (Cao et al., CIKM 2017) consumes the observed retweet propagation pat
 To keep the comparison strictly controlled:
 - Splits are NOT re-derived. This script reads the exact ``cascade_id`` sequence and
   ``y_increment`` targets from ``weibo_{train,val,test}.npz`` produced by
-  ``pipeline_w.weibo_parser``, guaranteeing identical chronological 70/15/15 partitions
+  ``casmotif.weibo_parser``, guaranteeing identical chronological 70/15/15 partitions
   and identical labels.
 - The user vocabulary is constructed strictly on the training split (zero leakage from
   validation or test). Index 0 is ``<PAD>`` and index 1 is ``<UNK>``. Users with fewer

@@ -1,6 +1,6 @@
 # Controlled Multi-Seed Comparison: CasMotif vs DeepHawkes (Sina Weibo)
 
-Head-to-head controlled evaluation of **CasMotif** (`pipeline_w/`) against a faithful PyTorch
+Head-to-head controlled evaluation of **CasMotif** (`casmotif/`) against a faithful PyTorch
 reimplementation of **DeepHawkes** (Cao, Shen, Cen, Ouyang & Cheng, *DeepHawkes: Bridging the
 Gap between Prediction and Understanding of Information Cascades*, ACM CIKM 2017,
 DOI [10.1145/3132847.3132973](https://doi.org/10.1145/3132847.3132973)).

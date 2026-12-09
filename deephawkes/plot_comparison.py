@@ -24,7 +24,7 @@ def main() -> None:
     r900 = json.loads(Path("deephawkes/runs_900/comparison_report.json").read_text(encoding="utf-8"))
 
     # Controlled 3-seed CasSubTS numbers on the exact same 42,186-cascade Weibo 1h splits
-    # (origin/cassubts-baseline-comparison: pipeline_w/MULTISEED_RESULTS.md)
+    # (origin/cassubts-baseline-comparison: casmotif/MULTISEED_RESULTS.md)
     cassubts_1h_msle_mean = 1.9864
     cassubts_1h_msle_std = 0.0258
     cassubts_1h_r2 = 0.6238

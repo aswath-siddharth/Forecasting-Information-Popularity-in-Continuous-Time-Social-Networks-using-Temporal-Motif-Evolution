@@ -19,9 +19,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
-from pipeline_c.data import LengthGroupedBatchSampler
-
-from .data import SequenceScaler, WeiboCascadeDataset, pad_collate_fn
+from .data import LengthGroupedBatchSampler, SequenceScaler, WeiboCascadeDataset, pad_collate_fn
 from .model import MeanPredictor, build_model
 from .weibo_parser import FEATURE_DIM
 
@@ -359,7 +357,7 @@ def main() -> None:
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Train the cascade model on the Weibo benchmark.")
     p.add_argument("--data-dir", default="weibo_data/processed")
-    p.add_argument("--output-dir", default="pipeline_w/outputs")
+    p.add_argument("--output-dir", default="casmotif/outputs")
     p.add_argument("--target", choices=["increment", "total"], default="increment",
                    help="'increment' matches the DeepHawkes objective (growth after the window).")
     p.add_argument("--models", nargs="+", default=["attention_gru", "mean_pool", "max_pool"])

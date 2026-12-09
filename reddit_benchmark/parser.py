@@ -3,7 +3,7 @@
 Streams all subreddit JSON files under ``data/`` across multiple CPU workers and emits
 100%-aligned chronological 70/15/15 splits for BOTH:
   - CasMotif (15-D causal temporal motif event sequences evaluated strictly on G_{t-},
-    reusing ``CascadeGraph`` and ``detect_motifs`` from ``pipeline_w.weibo_parser``)
+    reusing ``CascadeGraph`` and ``detect_motifs`` from ``casmotif.weibo_parser``)
   - DeepHawkes (observed propagation paths + train-only user vocabulary, zero leakage)
 
 Protocol alignment (identical to the Sina Weibo controlled benchmark):
@@ -29,7 +29,7 @@ from typing import Any
 import numpy as np
 
 from deephawkes.data import UNK_ID
-from pipeline_w.weibo_parser import (
+from casmotif.weibo_parser import (
     FEATURE_DIM,
     FEATURE_NAMES,
     REACTIVATION_IDLE_SECONDS,
@@ -87,7 +87,7 @@ def _flatten_tree(
 
 
 def _extract_casmotif_features(observed: list[tuple[list[str], float]]) -> np.ndarray | None:
-    """Compute exact 15-D causal motif features on G_{t-} matching pipeline_w.weibo_parser."""
+    """Compute exact 15-D causal motif features on G_{t-} matching casmotif.weibo_parser."""
     graph = CascadeGraph()
     rows: list[list[float]] = []
     t_prev = 0.0

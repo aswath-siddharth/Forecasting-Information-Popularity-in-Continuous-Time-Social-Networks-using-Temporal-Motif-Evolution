@@ -26,7 +26,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
 
-from pipeline_w.train_weibo import regression_metrics
+from casmotif.train_weibo import regression_metrics
 
 from .model import DeepHawkes
 

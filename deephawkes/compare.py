@@ -22,9 +22,9 @@ import torch
 from scipy import stats
 from torch.utils.data import DataLoader
 
-from pipeline_w.data import SequenceScaler, WeiboCascadeDataset, pad_collate_fn
-from pipeline_w.model import build_model
-from pipeline_w.weibo_parser import FEATURE_DIM
+from casmotif.data import SequenceScaler, WeiboCascadeDataset, pad_collate_fn
+from casmotif.model import build_model
+from casmotif.weibo_parser import FEATURE_DIM
 
 from .train import compute_full_metrics
 
@@ -33,7 +33,7 @@ from .train import compute_full_metrics
 def predict_casmotif(window: int, run_dir: Path, device: torch.device) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str]]:
     splits_dir = Path(f"weibo_data/processed_{window}")
     train = WeiboCascadeDataset(splits_dir / "weibo_train.npz")
-    scaler = SequenceScaler().fit(train.X_flat)
+    scaler = SequenceScaler().fit(train.X_flat, train.z_prior)
     test = WeiboCascadeDataset(splits_dir / "weibo_test.npz", scaler=scaler)
 
     model = build_model("attention_gru", FEATURE_DIM, 64, 1, 64, 0.3).to(device)
@@ -43,8 +43,8 @@ def predict_casmotif(window: int, run_dir: Path, device: torch.device) -> tuple[
 
     preds, t_log, t_raw = [], [], []
     loader = DataLoader(test, batch_size=128, shuffle=False, collate_fn=pad_collate_fn)
-    for x, mask, y_log, y_raw in loader:
-        out = model(x.to(device), mask.to(device))
+    for x, mask, z_prior, y_log, y_raw in loader:
+        out = model(x.to(device), mask.to(device), z_prior.to(device))
         preds.append(out.cpu().numpy().ravel())
         t_log.append(y_log.numpy().ravel())
         t_raw.append(y_raw.numpy().ravel())

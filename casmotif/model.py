@@ -8,13 +8,46 @@ with MSE, rather than a logit with focal loss).
 
 from __future__ import annotations
 
-import math
-
 import torch
 from torch import nn
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
-from pipeline_c.model import BottleneckHead, LearnedAttentionPooling
+
+class LearnedAttentionPooling(nn.Module):
+    """Additive attention pooling over packed sequence states (self-contained in casmotif)."""
+
+    def __init__(self, input_dim: int, attention_dim: int = 64) -> None:
+        super().__init__()
+        self.scorer = nn.Sequential(
+            nn.Linear(input_dim, attention_dim),
+            nn.Tanh(),
+            nn.Linear(attention_dim, 1),
+        )
+
+    def forward(self, hidden_states: torch.Tensor, padding_mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        scores = self.scorer(hidden_states).squeeze(-1)
+        scores = scores.masked_fill(padding_mask, -1e4)
+        weights = torch.softmax(scores, dim=1)
+        context = torch.bmm(weights.unsqueeze(1), hidden_states).squeeze(1)
+        return context, weights
+
+
+class BottleneckHead(nn.Module):
+    """3-layer MLP head (128/D -> 64 -> 32 -> 1) shared across CasMotif regressors."""
+
+    def __init__(self, input_dim: int, dropout: float = 0.3) -> None:
+        super().__init__()
+        self.layers = nn.Sequential(
+            nn.Linear(input_dim, 64),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(64, 32),
+            nn.ReLU(),
+            nn.Linear(32, 1),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.layers(x)
 
 
 class CascadeAttentionGRURegressor(nn.Module):
@@ -102,7 +135,13 @@ class PoolingRegressor(nn.Module):
         if isinstance(last, nn.Linear) and last.bias is not None:
             nn.init.constant_(last.bias, float(mean_log_target))
 
-    def forward(self, x: torch.Tensor, padding_mask: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self,
+        x: torch.Tensor,
+        padding_mask: torch.Tensor,
+        z_prior: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        del z_prior  # Unused by sequence-free pooling ablations; kept for unified call signature.
         x = self.input_norm(x)
         valid = (~padding_mask).unsqueeze(-1)
         if self.mode == "mean":

@@ -130,7 +130,7 @@ Evaluating model robustness under a severely constrained 15-minute observation w
 
 ```
 .
-├── pipeline_w/                           # Weibo Cascade Popularity Benchmark (CasMotif)
+├── casmotif/                             # Standalone CasMotif Architecture & Weibo/Reddit Runners
 │   ├── weibo_parser.py                   # Streaming CSR parser & causal motif feature engine
 │   ├── model.py                          # CascadeAttentionGRURegressor & pooling baselines
 │   ├── data.py                           # Dataset loader & train-split-only SequenceScaler
@@ -174,18 +174,18 @@ pip install torch numpy pandas scikit-learn matplotlib
 Extract 15-D causal motif feature sequences from raw `dataset_weibo.txt`:
 ```bash
 # 1-Hour Observation Window (Standard Benchmark)
-python -m pipeline_w.weibo_parser --input data/dataset_weibo.txt --output-dir pipeline_w/features_3600 --obs-time 3600
+python -m casmotif.weibo_parser --input data/dataset_weibo.txt --output-dir casmotif/features_3600 --obs-time 3600
 
 # 15-Minute Observation Window (Ultra-Early Setting)
-python -m pipeline_w.weibo_parser --input data/dataset_weibo.txt --output-dir pipeline_w/features_900 --obs-time 900
+python -m casmotif.weibo_parser --input data/dataset_weibo.txt --output-dir casmotif/features_900 --obs-time 900
 ```
 
 ### 3. Model Training & Evaluation
 Train the attentive sequence model on extracted causal motif features:
 ```bash
-python -m pipeline_w.train_weibo \
-    --features pipeline_w/features_3600/weibo_features.npz \
-    --output-dir pipeline_w/outputs_3600 \
+python -m casmotif.train_weibo \
+    --features casmotif/features_3600/weibo_features.npz \
+    --output-dir casmotif/outputs_3600 \
     --obs-window 3600 \
     --epochs 20 \
     --batch-size 256 \

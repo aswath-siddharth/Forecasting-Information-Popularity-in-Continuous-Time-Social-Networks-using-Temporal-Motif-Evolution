@@ -16,9 +16,9 @@ import numpy as np
 
 from deephawkes.compare import paired_test, summarize_seeds
 from deephawkes.train import compute_full_metrics
-from pipeline_w.data import WeiboCascadeDataset
-from pipeline_w.model import build_model
-from pipeline_w.weibo_parser import FEATURE_DIM
+from casmotif.data import WeiboCascadeDataset
+from casmotif.model import build_model
+from casmotif.weibo_parser import FEATURE_DIM
 
 
 def load_preds(run_dir: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str]]:
