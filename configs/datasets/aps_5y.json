@@ -1,0 +1,18 @@
+{
+  "name": "aps_5y",
+  "adapter": "weibo_paths",
+  "source_path": "aps_data/dataset_aps.txt",
+  "enabled": false,
+  "description": "APS Physics Citation cascade benchmark (Shen et al., AAAI 2014) in CCGL/DeepHawkes path format (5-year observation -> 20-year horizon).",
+  "observation_time": 1825,
+  "horizon_seconds": 7300,
+  "min_observed": 10,
+  "max_observed": 1000,
+  "target": "increment",
+  "splits": [0.7, 0.15, 0.15],
+  "hour_filter": false,
+  "reactivation_idle_seconds": 30.0,
+  "download_url": "https://www.dropbox.com/s/0kadkjyuwffcuw2/datasets.zip?dl=1",
+  "hf_repo_id": "",
+  "adapter_kwargs": {}
+}

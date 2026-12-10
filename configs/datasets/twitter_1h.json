@@ -1,0 +1,18 @@
+{
+  "name": "twitter_1h",
+  "adapter": "weibo_paths",
+  "source_path": "twitter_data/dataset_twitter.txt",
+  "enabled": false,
+  "description": "Twitter hashtag/retweet cascade benchmark (Weng et al., SciRep 2013; Zhao et al., KDD 2015) in CCGL/DeepHawkes path format.",
+  "observation_time": 3600,
+  "horizon_seconds": 86400,
+  "min_observed": 10,
+  "max_observed": 1000,
+  "target": "increment",
+  "splits": [0.7, 0.15, 0.15],
+  "hour_filter": false,
+  "reactivation_idle_seconds": 300.0,
+  "download_url": "https://www.dropbox.com/s/0kadkjyuwffcuw2/datasets.zip?dl=1",
+  "hf_repo_id": "",
+  "adapter_kwargs": {}
+}

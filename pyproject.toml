@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "casmotif-pipeline-w"
+version = "1.0.0"
+description = "Plug-and-play multi-dataset cloud & Colab hub for CasMotif (Pipeline W: Causal Temporal Motifs + Attentive Bi-GRU)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+app = [
+    "gradio>=4.40",
+    "pandas>=2.0",
+]
+cloud = [
+    "huggingface_hub>=0.23",
+    "pyyaml>=6.0",
+]
+all = [
+    "gradio>=4.40",
+    "pandas>=2.0",
+    "huggingface_hub>=0.23",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+casmotif-hub = "pipeline_w.hub.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pipeline_w*", "pipeline_c*"]

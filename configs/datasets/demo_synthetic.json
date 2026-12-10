@@ -1,0 +1,21 @@
+{
+  "name": "demo_synthetic",
+  "adapter": "synthetic_demo",
+  "source_path": "",
+  "enabled": true,
+  "description": "Built-in synthetic temporal-motif cascade benchmark (400 cascades, zero external download). Ideal for instant Colab/HF Spaces smoke tests.",
+  "observation_time": 900,
+  "horizon_seconds": 86400,
+  "min_observed": 10,
+  "max_observed": 1000,
+  "target": "increment",
+  "splits": [0.7, 0.15, 0.15],
+  "hour_filter": false,
+  "reactivation_idle_seconds": 300.0,
+  "download_url": "",
+  "hf_repo_id": "",
+  "adapter_kwargs": {
+    "n_cascades": 400,
+    "seed": 42
+  }
+}

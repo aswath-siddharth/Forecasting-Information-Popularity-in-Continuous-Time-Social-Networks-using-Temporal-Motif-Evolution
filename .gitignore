@@ -83,3 +83,9 @@ scratch/
 # Cascades benchmark datasets (Parquet format)
 cascades/
 
+# Pipeline W Plug-and-Play Hub runtime artifacts
+hub_cache/
+hub_outputs/
+hub_uploads/
+
+
