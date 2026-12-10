@@ -1,0 +1,35 @@
+{
+  "model": "CasMotif (uni_gru_last)",
+  "arch": "uni_gru_last",
+  "input_dim": 15,
+  "hidden_size": 64,
+  "attention_dim": 64,
+  "dropout": 0.3,
+  "use_prior_gate": true,
+  "drop_cols": [],
+  "parameters": 21937,
+  "seed": 43,
+  "observation_time_days": 1095,
+  "best_epoch": 15,
+  "best_val_msle": 1.1323330402374268,
+  "metrics": {
+    "MSLE_log2": 1.2172037363052368,
+    "MSLE_ln": 0.5848092036603467,
+    "RMSLE_log2": 1.103269566472871,
+    "R2_log2": 0.3497007124498972,
+    "PCC_log2": 0.609661029505956,
+    "MAPE_log2": 0.2100575864315033,
+    "MAE_count": 28.09465980529785,
+    "MedAE_count": 10.994073867797852,
+    "RMSE_count": 156.16513061523438,
+    "MAPE_count": 0.7364845871925354,
+    "n_samples": 3984,
+    "prior_gate": 0.036608319729566574
+  },
+  "timing": {
+    "train_wall_seconds": 141.91639399528503,
+    "test_inference_seconds": 0.9745197296142578,
+    "avg_seconds_per_epoch": 5.28863585513571,
+    "total_epochs_trained": 23
+  }
+}

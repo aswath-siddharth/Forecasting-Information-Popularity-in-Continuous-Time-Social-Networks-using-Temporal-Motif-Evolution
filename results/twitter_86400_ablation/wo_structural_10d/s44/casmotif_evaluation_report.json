@@ -1,0 +1,41 @@
+{
+  "model": "CasMotif (AttentionGRU)",
+  "arch": "attention_gru",
+  "input_dim": 10,
+  "hidden_size": 64,
+  "attention_dim": 64,
+  "dropout": 0.3,
+  "use_prior_gate": true,
+  "drop_cols": [
+    5,
+    6,
+    7,
+    11,
+    13
+  ],
+  "parameters": 47976,
+  "seed": 44,
+  "observation_time_seconds": 86400,
+  "best_epoch": 6,
+  "best_val_msle": 2.916491746902466,
+  "metrics": {
+    "MSLE_log2": 2.6201749285200906,
+    "MSLE_ln": 1.2588709414003854,
+    "RMSLE_log2": 1.6186954403222649,
+    "R2_log2": -0.10971573081593688,
+    "PCC_log2": 0.4908025514620773,
+    "MAPE_log2": 0.9507813102234896,
+    "MAE_count": 6.65968396154782,
+    "MedAE_count": 1.1735609673425964,
+    "RMSE_count": 26.22484491777891,
+    "MAPE_count": 1.9967144900025358,
+    "n_samples": 2949,
+    "prior_gate": 0.019435109570622444
+  },
+  "timing": {
+    "train_wall_seconds": 244.83554983139038,
+    "test_inference_seconds": 4.873981714248657,
+    "avg_seconds_per_epoch": 11.961401224136353,
+    "total_epochs_trained": 14
+  }
+}

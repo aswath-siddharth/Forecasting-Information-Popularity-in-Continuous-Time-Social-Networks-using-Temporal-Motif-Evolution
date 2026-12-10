@@ -1,0 +1,35 @@
+{
+  "model": "CasMotif (mean_pool)",
+  "arch": "mean_pool",
+  "input_dim": 15,
+  "hidden_size": 64,
+  "attention_dim": 64,
+  "dropout": 0.3,
+  "use_prior_gate": false,
+  "drop_cols": [],
+  "parameters": 3167,
+  "seed": 43,
+  "observation_time_days": 1095,
+  "best_epoch": 14,
+  "best_val_msle": 1.224400281906128,
+  "metrics": {
+    "MSLE_log2": 1.3747823238372803,
+    "MSLE_ln": 0.6605183109690901,
+    "RMSLE_log2": 1.1725111188544355,
+    "R2_log2": 0.2655132916025935,
+    "PCC_log2": 0.5972339345605095,
+    "MAPE_log2": 0.21310244500637054,
+    "MAE_count": 28.820621490478516,
+    "MedAE_count": 10.873860359191895,
+    "RMSE_count": 159.41537475585938,
+    "MAPE_count": 0.6673610806465149,
+    "n_samples": 3984,
+    "prior_gate": null
+  },
+  "timing": {
+    "train_wall_seconds": 86.41117787361145,
+    "test_inference_seconds": 0.6033725738525391,
+    "avg_seconds_per_epoch": 3.461225618015636,
+    "total_epochs_trained": 22
+  }
+}

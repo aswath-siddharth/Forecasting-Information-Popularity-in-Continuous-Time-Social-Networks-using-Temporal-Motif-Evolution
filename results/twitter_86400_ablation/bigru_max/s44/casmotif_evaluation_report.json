@@ -1,0 +1,35 @@
+{
+  "model": "CasMotif (bigru_max)",
+  "arch": "bigru_max",
+  "input_dim": 15,
+  "hidden_size": 64,
+  "attention_dim": 64,
+  "dropout": 0.3,
+  "use_prior_gate": true,
+  "drop_cols": [],
+  "parameters": 41585,
+  "seed": 44,
+  "observation_time_seconds": 86400,
+  "best_epoch": 6,
+  "best_val_msle": 2.8907620906829834,
+  "metrics": {
+    "MSLE_log2": 2.4523651925688075,
+    "MSLE_ln": 1.1782462479977738,
+    "RMSLE_log2": 1.5660029350447615,
+    "R2_log2": -0.0386437188894706,
+    "PCC_log2": 0.5156189765443197,
+    "MAPE_log2": 0.8642904269287212,
+    "MAE_count": 6.509672148499345,
+    "MedAE_count": 1.2034336594426924,
+    "RMSE_count": 28.573857552663405,
+    "MAPE_count": 1.8222614305017395,
+    "n_samples": 2949,
+    "prior_gate": 0.01885313168168068
+  },
+  "timing": {
+    "train_wall_seconds": 276.5174446105957,
+    "test_inference_seconds": 5.565106391906738,
+    "avg_seconds_per_epoch": 13.943561213357109,
+    "total_epochs_trained": 14
+  }
+}

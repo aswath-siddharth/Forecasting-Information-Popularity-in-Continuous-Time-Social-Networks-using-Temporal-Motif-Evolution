@@ -1,0 +1,3346 @@
+{
+  "full_15d": {
+    "ablation_id": "full_15d",
+    "group": "feature",
+    "label": "Full 15D Baseline",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [],
+    "parameters": 49906,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.191150188446045,
+        "std": 0.005347514664656599
+      },
+      "R2_log2": {
+        "mean": 0.36361999572651066,
+        "std": 0.0028569456968195474
+      },
+      "PCC_log2": {
+        "mean": 0.6076763579210759,
+        "std": 0.0018346602957136156
+      },
+      "MAE_count": {
+        "mean": 27.967233657836914,
+        "std": 0.04255535686587737
+      },
+      "MedAE_count": {
+        "mean": 11.304408073425293,
+        "std": 0.1393040409138498
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03688668335477511,
+      "std": 0.0014235504184046477
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 219.28017830848694,
+        "std": 22.561467009624874
+      },
+      "test_inference_seconds": {
+        "mean": 2.485325813293457,
+        "std": 0.022814112265141614
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 49906,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 5,
+        "best_val_msle": 1.1311489343643188,
+        "metrics": {
+          "MSLE_log2": 1.1897164583206177,
+          "MSLE_ln": 0.571602858108229,
+          "RMSLE_log2": 1.0907412426055125,
+          "R2_log2": 0.3643859756946092,
+          "PCC_log2": 0.6051532625627519,
+          "MAPE_log2": 0.2136772871017456,
+          "MAE_count": 27.924816131591797,
+          "MedAE_count": 11.435638427734375,
+          "RMSE_count": 158.84912109375,
+          "MAPE_count": 0.7948364615440369,
+          "n_samples": 3984,
+          "prior_gate": 0.03796940669417381
+        },
+        "timing": {
+          "train_wall_seconds": 204.36791133880615,
+          "test_inference_seconds": 2.4954771995544434,
+          "avg_seconds_per_epoch": 13.454326684658344,
+          "total_epochs_trained": 13
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 49906,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 7,
+        "best_val_msle": 1.129180908203125,
+        "metrics": {
+          "MSLE_log2": 1.185436487197876,
+          "MSLE_ln": 0.5695465330828249,
+          "RMSLE_log2": 1.0887775196053031,
+          "R2_log2": 0.36667257906990147,
+          "PCC_log2": 0.6094617948639234,
+          "MAPE_log2": 0.21291734278202057,
+          "MAE_count": 28.025415420532227,
+          "MedAE_count": 11.366042137145996,
+          "RMSE_count": 155.4945831298828,
+          "MAPE_count": 0.7915810346603394,
+          "n_samples": 3984,
+          "prior_gate": 0.037815194576978683
+        },
+        "timing": {
+          "train_wall_seconds": 251.16473603248596,
+          "test_inference_seconds": 2.506772518157959,
+          "avg_seconds_per_epoch": 14.479855410257976,
+          "total_epochs_trained": 15
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 49906,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 4,
+        "best_val_msle": 1.1293948888778687,
+        "metrics": {
+          "MSLE_log2": 1.1982976198196411,
+          "MSLE_ln": 0.5757257030133536,
+          "RMSLE_log2": 1.0946678125438973,
+          "R2_log2": 0.3598014324150214,
+          "PCC_log2": 0.6084140163365525,
+          "MAPE_log2": 0.21052072942256927,
+          "MAE_count": 27.95146942138672,
+          "MedAE_count": 11.111543655395508,
+          "RMSE_count": 157.28033447265625,
+          "MAPE_count": 0.7560778856277466,
+          "n_samples": 3984,
+          "prior_gate": 0.034875448793172836
+        },
+        "timing": {
+          "train_wall_seconds": 202.3078875541687,
+          "test_inference_seconds": 2.4537277221679688,
+          "avg_seconds_per_epoch": 14.632308006286621,
+          "total_epochs_trained": 12
+        }
+      }
+    }
+  },
+  "wo_all_motifs_10d": {
+    "ablation_id": "wo_all_motifs_10d",
+    "group": "feature",
+    "label": "w/o All 5 Motifs (10D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "parameters": 47976,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2193247079849243,
+        "std": 0.004214044120836776
+      },
+      "R2_log2": {
+        "mean": 0.34856756905649827,
+        "std": 0.0022513814308549396
+      },
+      "PCC_log2": {
+        "mean": 0.6042039785084938,
+        "std": 0.001747311650617553
+      },
+      "MAE_count": {
+        "mean": 28.146376927693684,
+        "std": 0.06480331638517285
+      },
+      "MedAE_count": {
+        "mean": 11.100030263264975,
+        "std": 0.10147337630459023
+      }
+    },
+    "prior_gate": {
+      "mean": 0.039405214289824166,
+      "std": 0.001143658531876053
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 384.07435997327167,
+        "std": 59.15656908866684
+      },
+      "test_inference_seconds": {
+        "mean": 2.471607049306234,
+        "std": 0.008070111401407955
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 10,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "parameters": 47976,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.1436774730682373,
+        "metrics": {
+          "MSLE_log2": 1.213403582572937,
+          "MSLE_ln": 0.5829834083463107,
+          "RMSLE_log2": 1.1015459965761472,
+          "R2_log2": 0.3517309701553136,
+          "PCC_log2": 0.6025292698762245,
+          "MAPE_log2": 0.21242491900920868,
+          "MAE_count": 28.122285842895508,
+          "MedAE_count": 11.069950103759766,
+          "RMSE_count": 156.31951904296875,
+          "MAPE_count": 0.7684920430183411,
+          "n_samples": 3984,
+          "prior_gate": 0.03884419426321983
+        },
+        "timing": {
+          "train_wall_seconds": 300.5497226715088,
+          "test_inference_seconds": 2.4767603874206543,
+          "avg_seconds_per_epoch": 15.464957545785342,
+          "total_epochs_trained": 17
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 10,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "parameters": 47976,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 16,
+        "best_val_msle": 1.1380897760391235,
+        "metrics": {
+          "MSLE_log2": 1.2217000722885132,
+          "MSLE_ln": 0.5869694818351007,
+          "RMSLE_log2": 1.1053054203651194,
+          "R2_log2": 0.3472985146917913,
+          "PCC_log2": 0.6066149148067088,
+          "MAPE_log2": 0.21067632734775543,
+          "MAE_count": 28.23499870300293,
+          "MedAE_count": 10.993552207946777,
+          "RMSE_count": 154.62969970703125,
+          "MAPE_count": 0.7438757419586182,
+          "n_samples": 3984,
+          "prior_gate": 0.03837199881672859
+        },
+        "timing": {
+          "train_wall_seconds": 429.95683908462524,
+          "test_inference_seconds": 2.4602115154266357,
+          "avg_seconds_per_epoch": 15.68990788857142,
+          "total_epochs_trained": 24
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 10,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "parameters": 47976,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 16,
+        "best_val_msle": 1.1508941650390625,
+        "metrics": {
+          "MSLE_log2": 1.2228704690933228,
+          "MSLE_ln": 0.5875318025074516,
+          "RMSLE_log2": 1.105834738599454,
+          "R2_log2": 0.34667322232238984,
+          "PCC_log2": 0.6034677508425484,
+          "MAPE_log2": 0.2118362933397293,
+          "MAE_count": 28.081846237182617,
+          "MedAE_count": 11.236588478088379,
+          "RMSE_count": 156.1272735595703,
+          "MAPE_count": 0.7583327293395996,
+          "n_samples": 3984,
+          "prior_gate": 0.04099944978952408
+        },
+        "timing": {
+          "train_wall_seconds": 421.71651816368103,
+          "test_inference_seconds": 2.477849245071411,
+          "avg_seconds_per_epoch": 15.363686700661978,
+          "total_epochs_trained": 24
+        }
+      }
+    }
+  },
+  "lomo_broadcast_14d": {
+    "ablation_id": "lomo_broadcast_14d",
+    "group": "feature",
+    "label": "w/o motif_broadcast (0, 14D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      0
+    ],
+    "parameters": 49520,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2127393086751301,
+        "std": 0.009080533218693258
+      },
+      "R2_log2": {
+        "mean": 0.3520858629555881,
+        "std": 0.0048513359814486
+      },
+      "PCC_log2": {
+        "mean": 0.6071797364988791,
+        "std": 0.001417937887769112
+      },
+      "MAE_count": {
+        "mean": 28.00635592142741,
+        "std": 0.10020028519343947
+      },
+      "MedAE_count": {
+        "mean": 11.02969487508138,
+        "std": 0.15164793977141855
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03736622755726179,
+      "std": 0.0009828013531486559
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 321.9585169156392,
+        "std": 62.50483878471577
+      },
+      "test_inference_seconds": {
+        "mean": 2.517080307006836,
+        "std": 0.04740197762734015
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          0
+        ],
+        "parameters": 49520,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.136706829071045,
+        "metrics": {
+          "MSLE_log2": 1.222363829612732,
+          "MSLE_ln": 0.5872883860420318,
+          "RMSLE_log2": 1.1056056392822586,
+          "R2_log2": 0.3469438978744327,
+          "PCC_log2": 0.6091720436991366,
+          "MAPE_log2": 0.20915597677230835,
+          "MAE_count": 27.942630767822266,
+          "MedAE_count": 10.823041915893555,
+          "RMSE_count": 157.17526245117188,
+          "MAPE_count": 0.719169557094574,
+          "n_samples": 3984,
+          "prior_gate": 0.03859957680106163
+        },
+        "timing": {
+          "train_wall_seconds": 290.32008814811707,
+          "test_inference_seconds": 2.54984450340271,
+          "avg_seconds_per_epoch": 14.860777139663696,
+          "total_epochs_trained": 17
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          0
+        ],
+        "parameters": 49520,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 16,
+        "best_val_msle": 1.133925437927246,
+        "metrics": {
+          "MSLE_log2": 1.215289831161499,
+          "MSLE_ln": 0.5838896621656843,
+          "RMSLE_log2": 1.1024018464976821,
+          "R2_log2": 0.35072322915296705,
+          "PCC_log2": 0.6059864641649666,
+          "MAPE_log2": 0.21106623113155365,
+          "MAE_count": 28.147829055786133,
+          "MedAE_count": 11.083356857299805,
+          "RMSE_count": 154.4718780517578,
+          "MAPE_count": 0.7501626014709473,
+          "n_samples": 3984,
+          "prior_gate": 0.036194588989019394
+        },
+        "timing": {
+          "train_wall_seconds": 409.258775472641,
+          "test_inference_seconds": 2.45004940032959,
+          "avg_seconds_per_epoch": 14.838933000961939,
+          "total_epochs_trained": 24
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          0
+        ],
+        "parameters": 49520,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.130778431892395,
+        "metrics": {
+          "MSLE_log2": 1.2005642652511597,
+          "MSLE_ln": 0.5768147196424106,
+          "RMSLE_log2": 1.0957026354130759,
+          "R2_log2": 0.3585904618393646,
+          "PCC_log2": 0.6063807016325343,
+          "MAPE_log2": 0.21136382222175598,
+          "MAE_count": 27.928607940673828,
+          "MedAE_count": 11.182685852050781,
+          "RMSE_count": 156.9954071044922,
+          "MAPE_count": 0.7664348483085632,
+          "n_samples": 3984,
+          "prior_gate": 0.03730451688170433
+        },
+        "timing": {
+          "train_wall_seconds": 266.29668712615967,
+          "test_inference_seconds": 2.551347017288208,
+          "avg_seconds_per_epoch": 13.517758635913625,
+          "total_epochs_trained": 17
+        }
+      }
+    }
+  },
+  "lomo_convergence_14d": {
+    "ablation_id": "lomo_convergence_14d",
+    "group": "feature",
+    "label": "w/o motif_convergence (1, 14D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      1
+    ],
+    "parameters": 49520,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2037663062413533,
+        "std": 0.007060932396204469
+      },
+      "R2_log2": {
+        "mean": 0.356879749891544,
+        "std": 0.0037723506507046306
+      },
+      "PCC_log2": {
+        "mean": 0.607718942215555,
+        "std": 0.00140635426228324
+      },
+      "MAE_count": {
+        "mean": 28.029861450195312,
+        "std": 0.05818663974426466
+      },
+      "MedAE_count": {
+        "mean": 11.155906677246094,
+        "std": 0.07889123483325854
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03588095928231875,
+      "std": 0.00040377532935265115
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 205.30309669176737,
+        "std": 83.32839643833285
+      },
+      "test_inference_seconds": {
+        "mean": 1.780474583307902,
+        "std": 0.5201504500552302
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          1
+        ],
+        "parameters": 49520,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 4,
+        "best_val_msle": 1.1361455917358398,
+        "metrics": {
+          "MSLE_log2": 1.1989612579345703,
+          "MSLE_ln": 0.5760445499458223,
+          "RMSLE_log2": 1.0949708936472102,
+          "R2_log2": 0.3594468792860279,
+          "PCC_log2": 0.606770406197945,
+          "MAPE_log2": 0.2116905301809311,
+          "MAE_count": 28.098499298095703,
+          "MedAE_count": 11.15643310546875,
+          "RMSE_count": 155.72735595703125,
+          "MAPE_count": 0.7704201340675354,
+          "n_samples": 3984,
+          "prior_gate": 0.03532736003398895
+        },
+        "timing": {
+          "train_wall_seconds": 190.57254815101624,
+          "test_inference_seconds": 2.506197690963745,
+          "avg_seconds_per_epoch": 13.68741754690806,
+          "total_epochs_trained": 12
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          1
+        ],
+        "parameters": 49520,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 15,
+        "best_val_msle": 1.1327621936798096,
+        "metrics": {
+          "MSLE_log2": 1.213749647140503,
+          "MSLE_ln": 0.583149676110808,
+          "RMSLE_log2": 1.1017030666838061,
+          "R2_log2": 0.35154608283117716,
+          "PCC_log2": 0.6097071316338247,
+          "MAPE_log2": 0.2102155238389969,
+          "MAE_count": 27.956233978271484,
+          "MedAE_count": 11.059022903442383,
+          "RMSE_count": 155.0391387939453,
+          "MAPE_count": 0.7407861351966858,
+          "n_samples": 3984,
+          "prior_gate": 0.036036524921655655
+        },
+        "timing": {
+          "train_wall_seconds": 313.9239420890808,
+          "test_inference_seconds": 1.313549518585205,
+          "avg_seconds_per_epoch": 11.742549336474875,
+          "total_epochs_trained": 23
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          1
+        ],
+        "parameters": 49520,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 6,
+        "best_val_msle": 1.1340199708938599,
+        "metrics": {
+          "MSLE_log2": 1.1985880136489868,
+          "MSLE_ln": 0.575865223603886,
+          "RMSLE_log2": 1.0948004446697064,
+          "R2_log2": 0.359646287557427,
+          "PCC_log2": 0.6066792888148952,
+          "MAPE_log2": 0.2119794338941574,
+          "MAE_count": 28.03485107421875,
+          "MedAE_count": 11.252264022827148,
+          "RMSE_count": 156.08921813964844,
+          "MAPE_count": 0.7743956446647644,
+          "n_samples": 3984,
+          "prior_gate": 0.036278992891311646
+        },
+        "timing": {
+          "train_wall_seconds": 111.41279983520508,
+          "test_inference_seconds": 1.5216765403747559,
+          "avg_seconds_per_epoch": 6.671288234846933,
+          "total_epochs_trained": 14
+        }
+      }
+    }
+  },
+  "lomo_seq_or_ff_14d": {
+    "ablation_id": "lomo_seq_or_ff_14d",
+    "group": "feature",
+    "label": "w/o motif_seq_or_ff (2, 14D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      2
+    ],
+    "parameters": 49520,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.1951496601104736,
+        "std": 0.004793024741717459
+      },
+      "R2_log2": {
+        "mean": 0.3614832510745023,
+        "std": 0.0025607057239325245
+      },
+      "PCC_log2": {
+        "mean": 0.6076363754341013,
+        "std": 0.001360818370192446
+      },
+      "MAE_count": {
+        "mean": 28.12823740641276,
+        "std": 0.111594317363617
+      },
+      "MedAE_count": {
+        "mean": 11.296600659688314,
+        "std": 0.12445362261354063
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03630975385506948,
+      "std": 0.0003717793625676432
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 190.12758509318033,
+        "std": 50.00308390967495
+      },
+      "test_inference_seconds": {
+        "mean": 2.629129966100057,
+        "std": 0.022181608410226282
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          2
+        ],
+        "parameters": 49520,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 4,
+        "best_val_msle": 1.1374735832214355,
+        "metrics": {
+          "MSLE_log2": 1.1957676410675049,
+          "MSLE_ln": 0.5745101670967407,
+          "RMSLE_log2": 1.0935116099372264,
+          "R2_log2": 0.3611530905893753,
+          "PCC_log2": 0.6063996483122694,
+          "MAPE_log2": 0.21176716685295105,
+          "MAE_count": 27.979263305664062,
+          "MedAE_count": 11.223533630371094,
+          "RMSE_count": 156.8171844482422,
+          "MAPE_count": 0.7712514996528625,
+          "n_samples": 3984,
+          "prior_gate": 0.03594572842121124
+        },
+        "timing": {
+          "train_wall_seconds": 119.4155125617981,
+          "test_inference_seconds": 2.6187314987182617,
+          "avg_seconds_per_epoch": 8.379949788252512,
+          "total_epochs_trained": 12
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          2
+        ],
+        "parameters": 49520,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 7,
+        "best_val_msle": 1.1333540678024292,
+        "metrics": {
+          "MSLE_log2": 1.1889948844909668,
+          "MSLE_ln": 0.5712561757870087,
+          "RMSLE_log2": 1.0904104202046891,
+          "R2_log2": 0.36477148136908333,
+          "PCC_log2": 0.6095316961104185,
+          "MAPE_log2": 0.21315963566303253,
+          "MAE_count": 28.247835159301758,
+          "MedAE_count": 11.471802711486816,
+          "RMSE_count": 153.71560668945312,
+          "MAPE_count": 0.7933216094970703,
+          "n_samples": 3984,
+          "prior_gate": 0.036163218319416046
+        },
+        "timing": {
+          "train_wall_seconds": 224.9226405620575,
+          "test_inference_seconds": 2.6086983680725098,
+          "avg_seconds_per_epoch": 12.94330727259318,
+          "total_epochs_trained": 15
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          2
+        ],
+        "parameters": 49520,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 6,
+        "best_val_msle": 1.1391066312789917,
+        "metrics": {
+          "MSLE_log2": 1.2006864547729492,
+          "MSLE_ln": 0.5768734259664237,
+          "RMSLE_log2": 1.0957583925176888,
+          "R2_log2": 0.3585251812650484,
+          "PCC_log2": 0.6069777818796158,
+          "MAPE_log2": 0.2120848298072815,
+          "MAE_count": 28.15761375427246,
+          "MedAE_count": 11.194465637207031,
+          "RMSE_count": 155.17140197753906,
+          "MAPE_count": 0.7756186127662659,
+          "n_samples": 3984,
+          "prior_gate": 0.036820314824581146
+        },
+        "timing": {
+          "train_wall_seconds": 226.04460215568542,
+          "test_inference_seconds": 2.6599600315093994,
+          "avg_seconds_per_epoch": 13.893416728292193,
+          "total_epochs_trained": 14
+        }
+      }
+    }
+  },
+  "lomo_coadoption_14d": {
+    "ablation_id": "lomo_coadoption_14d",
+    "group": "feature",
+    "label": "w/o motif_coadoption_4node (3, 14D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      3
+    ],
+    "parameters": 49520,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2051448027292888,
+        "std": 0.008630387222264526
+      },
+      "R2_log2": {
+        "mean": 0.3561432788659819,
+        "std": 0.0046108424535042
+      },
+      "PCC_log2": {
+        "mean": 0.6082299460967152,
+        "std": 0.0013644845518623599
+      },
+      "MAE_count": {
+        "mean": 27.95957374572754,
+        "std": 0.027246808464051694
+      },
+      "MedAE_count": {
+        "mean": 11.092022260030111,
+        "std": 0.07967604938988558
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03613464037577311,
+      "std": 0.0006001613934020092
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 271.48606936136883,
+        "std": 61.245790113662075
+      },
+      "test_inference_seconds": {
+        "mean": 2.6520233154296875,
+        "std": 0.041385367409178725
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          3
+        ],
+        "parameters": 49520,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 4,
+        "best_val_msle": 1.1320093870162964,
+        "metrics": {
+          "MSLE_log2": 1.1959387063980103,
+          "MSLE_ln": 0.574592355950359,
+          "RMSLE_log2": 1.0935898254821184,
+          "R2_log2": 0.3610616977853326,
+          "PCC_log2": 0.6069431820958041,
+          "MAPE_log2": 0.21148250997066498,
+          "MAE_count": 27.951763153076172,
+          "MedAE_count": 11.203874588012695,
+          "RMSE_count": 157.09854125976562,
+          "MAPE_count": 0.7683169841766357,
+          "n_samples": 3984,
+          "prior_gate": 0.03544499725103378
+        },
+        "timing": {
+          "train_wall_seconds": 205.10507535934448,
+          "test_inference_seconds": 2.618462085723877,
+          "avg_seconds_per_epoch": 14.774293343226114,
+          "total_epochs_trained": 12
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          3
+        ],
+        "parameters": 49520,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 15,
+        "best_val_msle": 1.1332412958145142,
+        "metrics": {
+          "MSLE_log2": 1.2166876792907715,
+          "MSLE_ln": 0.5845612625123932,
+          "RMSLE_log2": 1.10303566546634,
+          "R2_log2": 0.34997641938278967,
+          "PCC_log2": 0.610118681839236,
+          "MAPE_log2": 0.21007683873176575,
+          "MAE_count": 27.996156692504883,
+          "MedAE_count": 11.047894477844238,
+          "RMSE_count": 154.28823852539062,
+          "MAPE_count": 0.7384102940559387,
+          "n_samples": 3984,
+          "prior_gate": 0.03605099394917488
+        },
+        "timing": {
+          "train_wall_seconds": 352.86103415489197,
+          "test_inference_seconds": 2.6272785663604736,
+          "avg_seconds_per_epoch": 13.271998623143071,
+          "total_epochs_trained": 23
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          3
+        ],
+        "parameters": 49520,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.1299877166748047,
+        "metrics": {
+          "MSLE_log2": 1.2028080224990845,
+          "MSLE_ln": 0.5778927395746769,
+          "RMSLE_log2": 1.09672604715083,
+          "R2_log2": 0.3573917194298235,
+          "PCC_log2": 0.6076279743551054,
+          "MAPE_log2": 0.21015068888664246,
+          "MAE_count": 27.930801391601562,
+          "MedAE_count": 11.024297714233398,
+          "RMSE_count": 158.72593688964844,
+          "MAPE_count": 0.7457637786865234,
+          "n_samples": 3984,
+          "prior_gate": 0.03690792992711067
+        },
+        "timing": {
+          "train_wall_seconds": 256.49209856987,
+          "test_inference_seconds": 2.710329294204712,
+          "avg_seconds_per_epoch": 12.97493600845337,
+          "total_epochs_trained": 17
+        }
+      }
+    }
+  },
+  "lomo_mutual_14d": {
+    "ablation_id": "lomo_mutual_14d",
+    "group": "feature",
+    "label": "w/o motif_mutual (4, 14D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      4
+    ],
+    "parameters": 49520,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2051448027292888,
+        "std": 0.008630387222264526
+      },
+      "R2_log2": {
+        "mean": 0.3561432788659819,
+        "std": 0.0046108424535042
+      },
+      "PCC_log2": {
+        "mean": 0.6082299460967152,
+        "std": 0.0013644845518623599
+      },
+      "MAE_count": {
+        "mean": 27.95957374572754,
+        "std": 0.027246808464051694
+      },
+      "MedAE_count": {
+        "mean": 11.092022260030111,
+        "std": 0.07967604938988558
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03613464037577311,
+      "std": 0.0006001613934020092
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 166.27192886670431,
+        "std": 14.01519616702439
+      },
+      "test_inference_seconds": {
+        "mean": 1.851819674173991,
+        "std": 0.5397861657366427
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          4
+        ],
+        "parameters": 49520,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 4,
+        "best_val_msle": 1.1320093870162964,
+        "metrics": {
+          "MSLE_log2": 1.1959387063980103,
+          "MSLE_ln": 0.574592355950359,
+          "RMSLE_log2": 1.0935898254821184,
+          "R2_log2": 0.3610616977853326,
+          "PCC_log2": 0.6069431820958041,
+          "MAPE_log2": 0.21148250997066498,
+          "MAE_count": 27.951763153076172,
+          "MedAE_count": 11.203874588012695,
+          "RMSE_count": 157.09854125976562,
+          "MAPE_count": 0.7683169841766357,
+          "n_samples": 3984,
+          "prior_gate": 0.03544499725103378
+        },
+        "timing": {
+          "train_wall_seconds": 149.36625933647156,
+          "test_inference_seconds": 1.5039949417114258,
+          "avg_seconds_per_epoch": 10.738905231157938,
+          "total_epochs_trained": 12
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          4
+        ],
+        "parameters": 49520,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 15,
+        "best_val_msle": 1.1332412958145142,
+        "metrics": {
+          "MSLE_log2": 1.2166876792907715,
+          "MSLE_ln": 0.5845612625123932,
+          "RMSLE_log2": 1.10303566546634,
+          "R2_log2": 0.34997641938278967,
+          "PCC_log2": 0.610118681839236,
+          "MAPE_log2": 0.21007683873176575,
+          "MAE_count": 27.996156692504883,
+          "MedAE_count": 11.047894477844238,
+          "RMSE_count": 154.28823852539062,
+          "MAPE_count": 0.7384102940559387,
+          "n_samples": 3984,
+          "prior_gate": 0.03605099394917488
+        },
+        "timing": {
+          "train_wall_seconds": 183.68508386611938,
+          "test_inference_seconds": 1.4372448921203613,
+          "avg_seconds_per_epoch": 6.709970349850862,
+          "total_epochs_trained": 23
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          4
+        ],
+        "parameters": 49520,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.1299877166748047,
+        "metrics": {
+          "MSLE_log2": 1.2028080224990845,
+          "MSLE_ln": 0.5778927395746769,
+          "RMSLE_log2": 1.09672604715083,
+          "R2_log2": 0.3573917194298235,
+          "PCC_log2": 0.6076279743551054,
+          "MAPE_log2": 0.21015068888664246,
+          "MAE_count": 27.930801391601562,
+          "MedAE_count": 11.024297714233398,
+          "RMSE_count": 158.72593688964844,
+          "MAPE_count": 0.7457637786865234,
+          "n_samples": 3984,
+          "prior_gate": 0.03690792992711067
+        },
+        "timing": {
+          "train_wall_seconds": 165.76444339752197,
+          "test_inference_seconds": 2.6142191886901855,
+          "avg_seconds_per_epoch": 8.253386820063872,
+          "total_epochs_trained": 17
+        }
+      }
+    }
+  },
+  "wo_structural_10d": {
+    "ablation_id": "wo_structural_10d",
+    "group": "feature",
+    "label": "w/o Structural (5,6,7,11,13; 10D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      5,
+      6,
+      7,
+      11,
+      13
+    ],
+    "parameters": 47976,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2015732924143474,
+        "std": 0.01387988085146491
+      },
+      "R2_log2": {
+        "mean": 0.35805138228697064,
+        "std": 0.007415419752478057
+      },
+      "PCC_log2": {
+        "mean": 0.6084631430060405,
+        "std": 0.0005678481739868665
+      },
+      "MAE_count": {
+        "mean": 27.969685236612957,
+        "std": 0.1560559075992421
+      },
+      "MedAE_count": {
+        "mean": 11.230967203776041,
+        "std": 0.3579645409738766
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03787681832909584,
+      "std": 0.0013700205912149023
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 175.26043049494425,
+        "std": 17.65439986021089
+      },
+      "test_inference_seconds": {
+        "mean": 1.3983501593271892,
+        "std": 0.10537778717682465
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 10,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          5,
+          6,
+          7,
+          11,
+          13
+        ],
+        "parameters": 47976,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 5,
+        "best_val_msle": 1.1371458768844604,
+        "metrics": {
+          "MSLE_log2": 1.1819931268692017,
+          "MSLE_ln": 0.567892160234907,
+          "RMSLE_log2": 1.0871950730523026,
+          "R2_log2": 0.36851221749831464,
+          "PCC_log2": 0.6092352324061712,
+          "MAPE_log2": 0.2158377766609192,
+          "MAE_count": 28.19036293029785,
+          "MedAE_count": 11.736393928527832,
+          "RMSE_count": 153.99490356445312,
+          "MAPE_count": 0.8291928172111511,
+          "n_samples": 3984,
+          "prior_gate": 0.03655475378036499
+        },
+        "timing": {
+          "train_wall_seconds": 155.3354890346527,
+          "test_inference_seconds": 1.4346506595611572,
+          "avg_seconds_per_epoch": 10.18784680733314,
+          "total_epochs_trained": 13
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 10,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          5,
+          6,
+          7,
+          11,
+          13
+        ],
+        "parameters": 47976,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 20,
+        "best_val_msle": 1.1298983097076416,
+        "metrics": {
+          "MSLE_log2": 1.2101635932922363,
+          "MSLE_ln": 0.5814267457313355,
+          "RMSLE_log2": 1.1000743580741423,
+          "R2_log2": 0.3534619562327186,
+          "PCC_log2": 0.6082683724330933,
+          "MAPE_log2": 0.2100742757320404,
+          "MAE_count": 27.861833572387695,
+          "MedAE_count": 11.003068923950195,
+          "RMSE_count": 155.7798309326172,
+          "MAPE_count": 0.737906813621521,
+          "n_samples": 3984,
+          "prior_gate": 0.03731125220656395
+        },
+        "timing": {
+          "train_wall_seconds": 198.25226354599,
+          "test_inference_seconds": 1.505373477935791,
+          "avg_seconds_per_epoch": 5.802547207900456,
+          "total_epochs_trained": 28
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 10,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          5,
+          6,
+          7,
+          11,
+          13
+        ],
+        "parameters": 47976,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 16,
+        "best_val_msle": 1.1350809335708618,
+        "metrics": {
+          "MSLE_log2": 1.212563157081604,
+          "MSLE_ln": 0.5825796233860261,
+          "RMSLE_log2": 1.1011644550572834,
+          "R2_log2": 0.3521799731298787,
+          "PCC_log2": 0.6078858241788572,
+          "MAPE_log2": 0.20990802347660065,
+          "MAE_count": 27.85685920715332,
+          "MedAE_count": 10.953438758850098,
+          "RMSE_count": 156.09994506835938,
+          "MAPE_count": 0.7348387837409973,
+          "n_samples": 3984,
+          "prior_gate": 0.03976444900035858
+        },
+        "timing": {
+          "train_wall_seconds": 172.19353890419006,
+          "test_inference_seconds": 1.2550263404846191,
+          "avg_seconds_per_epoch": 5.996248821417491,
+          "total_epochs_trained": 24
+        }
+      }
+    }
+  },
+  "wo_temporal_10d": {
+    "ablation_id": "wo_temporal_10d",
+    "group": "feature",
+    "label": "w/o Temporal (8,9,10,12,14; 10D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "parameters": 47976,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.325271447499593,
+        "std": 0.007874947345596003
+      },
+      "R2_log2": {
+        "mean": 0.29196481047987805,
+        "std": 0.004207243615502223
+      },
+      "PCC_log2": {
+        "mean": 0.5449168987454635,
+        "std": 0.0011922344640740957
+      },
+      "MAE_count": {
+        "mean": 29.1678466796875,
+        "std": 0.11273319107155343
+      },
+      "MedAE_count": {
+        "mean": 12.212537129720053,
+        "std": 0.5310914112108835
+      }
+    },
+    "prior_gate": {
+      "mean": 0.044915112356344856,
+      "std": 0.005251676574884526
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 84.15123248100281,
+        "std": 8.266821304379352
+      },
+      "test_inference_seconds": {
+        "mean": 1.36564834912618,
+        "std": 0.014789361735145529
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 10,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          8,
+          9,
+          10,
+          12,
+          14
+        ],
+        "parameters": 47976,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 2,
+        "best_val_msle": 1.288323998451233,
+        "metrics": {
+          "MSLE_log2": 1.327215313911438,
+          "MSLE_ln": 0.6376645976871421,
+          "RMSLE_log2": 1.1520483123165617,
+          "R2_log2": 0.2909262867676913,
+          "PCC_log2": 0.5432422484123938,
+          "MAPE_log2": 0.22526709735393524,
+          "MAE_count": 29.298282623291016,
+          "MedAE_count": 11.72730827331543,
+          "RMSE_count": 161.77322387695312,
+          "MAPE_count": 0.8622305393218994,
+          "n_samples": 3984,
+          "prior_gate": 0.03768599033355713
+        },
+        "timing": {
+          "train_wall_seconds": 72.47133088111877,
+          "test_inference_seconds": 1.3708152770996094,
+          "avg_seconds_per_epoch": 6.081179547309875,
+          "total_epochs_trained": 10
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 10,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          8,
+          9,
+          10,
+          12,
+          14
+        ],
+        "parameters": 47976,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 5,
+        "best_val_msle": 1.2783968448638916,
+        "metrics": {
+          "MSLE_log2": 1.3148027658462524,
+          "MSLE_ln": 0.6317009515588192,
+          "RMSLE_log2": 1.1466484927152927,
+          "R2_log2": 0.29755777410437445,
+          "PCC_log2": 0.5459239125163635,
+          "MAPE_log2": 0.22752144932746887,
+          "MAE_count": 29.023237228393555,
+          "MedAE_count": 11.958662033081055,
+          "RMSE_count": 159.9435577392578,
+          "MAPE_count": 0.8980997800827026,
+          "n_samples": 3984,
+          "prior_gate": 0.04705488309264183
+        },
+        "timing": {
+          "train_wall_seconds": 89.54911351203918,
+          "test_inference_seconds": 1.345513105392456,
+          "avg_seconds_per_epoch": 5.715151988542997,
+          "total_epochs_trained": 13
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 10,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          8,
+          9,
+          10,
+          12,
+          14
+        ],
+        "parameters": 47976,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 5,
+        "best_val_msle": 1.3139076232910156,
+        "metrics": {
+          "MSLE_log2": 1.3337962627410889,
+          "MSLE_ln": 0.6408264343867893,
+          "RMSLE_log2": 1.1549009752966222,
+          "R2_log2": 0.28741037056756846,
+          "PCC_log2": 0.5455845353076328,
+          "MAPE_log2": 0.23791755735874176,
+          "MAE_count": 29.18202018737793,
+          "MedAE_count": 12.951641082763672,
+          "RMSE_count": 159.63429260253906,
+          "MAPE_count": 1.016957402229309,
+          "n_samples": 3984,
+          "prior_gate": 0.05000446364283562
+        },
+        "timing": {
+          "train_wall_seconds": 90.43325304985046,
+          "test_inference_seconds": 1.3806166648864746,
+          "avg_seconds_per_epoch": 5.7672663651979885,
+          "total_epochs_trained": 13
+        }
+      }
+    }
+  },
+  "wo_i_reactivate_14d": {
+    "ablation_id": "wo_i_reactivate_14d",
+    "group": "feature",
+    "label": "w/o i_reactivate (9, 14D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      9
+    ],
+    "parameters": 49520,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.1976491610209148,
+        "std": 0.005477610084076696
+      },
+      "R2_log2": {
+        "mean": 0.36014787589218117,
+        "std": 0.002926450050149268
+      },
+      "PCC_log2": {
+        "mean": 0.6075820255358916,
+        "std": 0.001762279711874961
+      },
+      "MAE_count": {
+        "mean": 28.026438395182293,
+        "std": 0.07162126183526224
+      },
+      "MedAE_count": {
+        "mean": 11.206830342610678,
+        "std": 0.14330161185753176
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03730864077806473,
+      "std": 0.0012330391429698345
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 122.68736084302266,
+        "std": 13.654310441169061
+      },
+      "test_inference_seconds": {
+        "mean": 1.4617510636647542,
+        "std": 0.013374073891858768
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          9
+        ],
+        "parameters": 49520,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 10,
+        "best_val_msle": 1.134788155555725,
+        "metrics": {
+          "MSLE_log2": 1.2052921056747437,
+          "MSLE_ln": 0.5790862248232459,
+          "RMSLE_log2": 1.097857962431727,
+          "R2_log2": 0.35606458127606644,
+          "PCC_log2": 0.605196676215966,
+          "MAPE_log2": 0.2111431211233139,
+          "MAE_count": 27.981361389160156,
+          "MedAE_count": 11.053438186645508,
+          "RMSE_count": 156.3874969482422,
+          "MAPE_count": 0.7567424178123474,
+          "n_samples": 3984,
+          "prior_gate": 0.03898387774825096
+        },
+        "timing": {
+          "train_wall_seconds": 141.81868815422058,
+          "test_inference_seconds": 1.442995548248291,
+          "avg_seconds_per_epoch": 6.641252716382344,
+          "total_epochs_trained": 18
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          9
+        ],
+        "parameters": 49520,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 7,
+        "best_val_msle": 1.1313047409057617,
+        "metrics": {
+          "MSLE_log2": 1.1927343606948853,
+          "MSLE_ln": 0.5730528183996567,
+          "RMSLE_log2": 1.0921237845111171,
+          "R2_log2": 0.36277364104154675,
+          "PCC_log2": 0.6094000210261302,
+          "MAPE_log2": 0.21259917318820953,
+          "MAE_count": 28.12752914428711,
+          "MedAE_count": 11.398226737976074,
+          "RMSE_count": 154.62655639648438,
+          "MAPE_count": 0.7851710915565491,
+          "n_samples": 3984,
+          "prior_gate": 0.036051779985427856
+        },
+        "timing": {
+          "train_wall_seconds": 115.39205551147461,
+          "test_inference_seconds": 1.4690141677856445,
+          "avg_seconds_per_epoch": 6.465402285257976,
+          "total_epochs_trained": 15
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          9
+        ],
+        "parameters": 49520,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 6,
+        "best_val_msle": 1.1292340755462646,
+        "metrics": {
+          "MSLE_log2": 1.1949210166931152,
+          "MSLE_ln": 0.5741034038644086,
+          "RMSLE_log2": 1.0931244287331223,
+          "R2_log2": 0.36160540535893015,
+          "PCC_log2": 0.6081493793655787,
+          "MAPE_log2": 0.21162407100200653,
+          "MAE_count": 27.97042465209961,
+          "MedAE_count": 11.16882610321045,
+          "RMSE_count": 155.98574829101562,
+          "MAPE_count": 0.7692131996154785,
+          "n_samples": 3984,
+          "prior_gate": 0.036890264600515366
+        },
+        "timing": {
+          "train_wall_seconds": 110.8513388633728,
+          "test_inference_seconds": 1.4732434749603271,
+          "avg_seconds_per_epoch": 6.6695495162691385,
+          "total_epochs_trained": 14
+        }
+      }
+    }
+  },
+  "wo_t_idle_14d": {
+    "ablation_id": "wo_t_idle_14d",
+    "group": "feature",
+    "label": "w/o t_idle (10, 14D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      10
+    ],
+    "parameters": 49520,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.205249269803365,
+        "std": 0.015039268003443188
+      },
+      "R2_log2": {
+        "mean": 0.3560874666286235,
+        "std": 0.008034830140762603
+      },
+      "PCC_log2": {
+        "mean": 0.6088842947787588,
+        "std": 0.0009076449823400688
+      },
+      "MAE_count": {
+        "mean": 27.960867563883465,
+        "std": 0.08656570142966931
+      },
+      "MedAE_count": {
+        "mean": 11.050224622090658,
+        "std": 0.1397220116633776
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03635065630078316,
+      "std": 0.0004909790446077701
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 128.49732883771262,
+        "std": 37.93151382322741
+      },
+      "test_inference_seconds": {
+        "mean": 1.4467827479044597,
+        "std": 0.062179166655457904
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          10
+        ],
+        "parameters": 49520,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 4,
+        "best_val_msle": 1.1303305625915527,
+        "metrics": {
+          "MSLE_log2": 1.1885145902633667,
+          "MSLE_ln": 0.5710254169777907,
+          "RMSLE_log2": 1.0901901624319341,
+          "R2_log2": 0.36502808179241986,
+          "PCC_log2": 0.6087779895393689,
+          "MAPE_log2": 0.21149452030658722,
+          "MAE_count": 27.842063903808594,
+          "MedAE_count": 11.242962837219238,
+          "RMSE_count": 156.92141723632812,
+          "MAPE_count": 0.771840512752533,
+          "n_samples": 3984,
+          "prior_gate": 0.03600156307220459
+        },
+        "timing": {
+          "train_wall_seconds": 94.19421076774597,
+          "test_inference_seconds": 1.3882946968078613,
+          "avg_seconds_per_epoch": 6.58537479241689,
+          "total_epochs_trained": 12
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          10
+        ],
+        "parameters": 49520,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 15,
+        "best_val_msle": 1.1342231035232544,
+        "metrics": {
+          "MSLE_log2": 1.2249846458435059,
+          "MSLE_ln": 0.5885475650990329,
+          "RMSLE_log2": 1.1067902447363303,
+          "R2_log2": 0.34554370916580657,
+          "PCC_log2": 0.610045262147412,
+          "MAPE_log2": 0.20943215489387512,
+          "MAE_count": 27.99468231201172,
+          "MedAE_count": 10.916141510009766,
+          "RMSE_count": 153.60870361328125,
+          "MAPE_count": 0.7226843237876892,
+          "n_samples": 3984,
+          "prior_gate": 0.036005403846502304
+        },
+        "timing": {
+          "train_wall_seconds": 181.3654341697693,
+          "test_inference_seconds": 1.4191608428955078,
+          "avg_seconds_per_epoch": 6.578122563984083,
+          "total_epochs_trained": 23
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 14,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          10
+        ],
+        "parameters": 49520,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 6,
+        "best_val_msle": 1.129526138305664,
+        "metrics": {
+          "MSLE_log2": 1.2022485733032227,
+          "MSLE_ln": 0.577623950522391,
+          "RMSLE_log2": 1.0964709632740954,
+          "R2_log2": 0.3576906089276439,
+          "PCC_log2": 0.6078296326494955,
+          "MAPE_log2": 0.2111586332321167,
+          "MAE_count": 28.045856475830078,
+          "MedAE_count": 10.991569519042969,
+          "RMSE_count": 155.4158935546875,
+          "MAPE_count": 0.7594955563545227,
+          "n_samples": 3984,
+          "prior_gate": 0.03704500198364258
+        },
+        "timing": {
+          "train_wall_seconds": 109.93234157562256,
+          "test_inference_seconds": 1.5328927040100098,
+          "avg_seconds_per_epoch": 6.580530847821917,
+          "total_epochs_trained": 14
+        }
+      }
+    }
+  },
+  "wo_dormancy_13d": {
+    "ablation_id": "wo_dormancy_13d",
+    "group": "feature",
+    "label": "w/o Dormancy (9,10; 13D)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [
+      9,
+      10
+    ],
+    "parameters": 49134,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.210207462310791,
+        "std": 0.00810523883674094
+      },
+      "R2_log2": {
+        "mean": 0.3534385189143299,
+        "std": 0.004330278394441501
+      },
+      "PCC_log2": {
+        "mean": 0.6068849365157502,
+        "std": 0.000990763890403561
+      },
+      "MAE_count": {
+        "mean": 28.040064493815105,
+        "std": 0.12519762382944438
+      },
+      "MedAE_count": {
+        "mean": 11.101302782694498,
+        "std": 0.08603397103887203
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03597924734155337,
+      "std": 0.0020120822100313006
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 136.8090806802114,
+        "std": 34.68376330128848
+      },
+      "test_inference_seconds": {
+        "mean": 1.3611793518066406,
+        "std": 0.11877466360133175
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 13,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          9,
+          10
+        ],
+        "parameters": 49134,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 4,
+        "best_val_msle": 1.1355735063552856,
+        "metrics": {
+          "MSLE_log2": 1.1992366313934326,
+          "MSLE_ln": 0.5761768539540858,
+          "RMSLE_log2": 1.0950966310757386,
+          "R2_log2": 0.35929975916244705,
+          "PCC_log2": 0.6063224360159402,
+          "MAPE_log2": 0.21136434376239777,
+          "MAE_count": 28.00140953063965,
+          "MedAE_count": 11.204181671142578,
+          "RMSE_count": 156.84515380859375,
+          "MAPE_count": 0.7643498778343201,
+          "n_samples": 3984,
+          "prior_gate": 0.03334416449069977
+        },
+        "timing": {
+          "train_wall_seconds": 90.53286266326904,
+          "test_inference_seconds": 1.3655149936676025,
+          "avg_seconds_per_epoch": 6.326436877250671,
+          "total_epochs_trained": 12
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 13,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          9,
+          10
+        ],
+        "parameters": 49134,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 15,
+        "best_val_msle": 1.13311767578125,
+        "metrics": {
+          "MSLE_log2": 1.2185691595077515,
+          "MSLE_ln": 0.5854652253532687,
+          "RMSLE_log2": 1.1038882006379773,
+          "R2_log2": 0.3489712259150506,
+          "PCC_log2": 0.6082775438282487,
+          "MAPE_log2": 0.2108939290046692,
+          "MAE_count": 28.209028244018555,
+          "MedAE_count": 11.106119155883789,
+          "RMSE_count": 153.38882446289062,
+          "MAPE_count": 0.7458595037460327,
+          "n_samples": 3984,
+          "prior_gate": 0.03822682425379753
+        },
+        "timing": {
+          "train_wall_seconds": 174.03011870384216,
+          "test_inference_seconds": 1.2135913372039795,
+          "avg_seconds_per_epoch": 6.284554823585179,
+          "total_epochs_trained": 23
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 13,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [
+          9,
+          10
+        ],
+        "parameters": 49134,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 11,
+        "best_val_msle": 1.1369092464447021,
+        "metrics": {
+          "MSLE_log2": 1.212816596031189,
+          "MSLE_ln": 0.5827013888931984,
+          "RMSLE_log2": 1.101279526746588,
+          "R2_log2": 0.3520445716654922,
+          "PCC_log2": 0.6060548297030617,
+          "MAPE_log2": 0.21015535295009613,
+          "MAE_count": 27.90975570678711,
+          "MedAE_count": 10.993607521057129,
+          "RMSE_count": 156.77105712890625,
+          "MAPE_count": 0.7422328591346741,
+          "n_samples": 3984,
+          "prior_gate": 0.03636675328016281
+        },
+        "timing": {
+          "train_wall_seconds": 145.86426067352295,
+          "test_inference_seconds": 1.5044317245483398,
+          "avg_seconds_per_epoch": 6.4082999982331925,
+          "total_epochs_trained": 19
+        }
+      }
+    }
+  },
+  "bigru_mean": {
+    "ablation_id": "bigru_mean",
+    "group": "arch",
+    "label": "BiGRU + Masked Mean Pool",
+    "arch": "bigru_mean",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [],
+    "parameters": 41585,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2065519491831462,
+        "std": 0.0034185232443263167
+      },
+      "R2_log2": {
+        "mean": 0.35539150140332004,
+        "std": 0.0018263690489538891
+      },
+      "PCC_log2": {
+        "mean": 0.6051730629947133,
+        "std": 0.00255125540044655
+      },
+      "MAE_count": {
+        "mean": 28.190258661905926,
+        "std": 0.22469356206369023
+      },
+      "MedAE_count": {
+        "mean": 11.20738156636556,
+        "std": 0.10321066762005751
+      }
+    },
+    "prior_gate": {
+      "mean": 0.038492318242788315,
+      "std": 0.0005389053791748105
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 150.68941156069437,
+        "std": 23.9506249439235
+      },
+      "test_inference_seconds": {
+        "mean": 1.4073491096496582,
+        "std": 0.009123352602402561
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (bigru_mean)",
+        "arch": "bigru_mean",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 41585,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 8,
+        "best_val_msle": 1.1413506269454956,
+        "metrics": {
+          "MSLE_log2": 1.2111769914627075,
+          "MSLE_ln": 0.5819136359366375,
+          "RMSLE_log2": 1.1005348660822643,
+          "R2_log2": 0.35292054144026774,
+          "PCC_log2": 0.6019786517586062,
+          "MAPE_log2": 0.21224363148212433,
+          "MAE_count": 28.218053817749023,
+          "MedAE_count": 11.33371353149414,
+          "RMSE_count": 156.7462921142578,
+          "MAPE_count": 0.7719264030456543,
+          "n_samples": 3984,
+          "prior_gate": 0.0377482995390892
+        },
+        "timing": {
+          "train_wall_seconds": 124.33405995368958,
+          "test_inference_seconds": 1.410017490386963,
+          "avg_seconds_per_epoch": 6.432640969753265,
+          "total_epochs_trained": 16
+        }
+      },
+      "s43": {
+        "model": "CasMotif (bigru_mean)",
+        "arch": "bigru_mean",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 41585,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 16,
+        "best_val_msle": 1.129706859588623,
+        "metrics": {
+          "MSLE_log2": 1.2054585218429565,
+          "MSLE_ln": 0.5791661799728285,
+          "RMSLE_log2": 1.0979337511175056,
+          "R2_log2": 0.3559756723182661,
+          "PCC_log2": 0.6082229071839318,
+          "MAPE_log2": 0.21174314618110657,
+          "MAE_count": 28.450498580932617,
+          "MedAE_count": 11.080900192260742,
+          "RMSE_count": 151.9361114501953,
+          "MAPE_count": 0.7656516432762146,
+          "n_samples": 3984,
+          "prior_gate": 0.03900735080242157
+        },
+        "timing": {
+          "train_wall_seconds": 182.2924838066101,
+          "test_inference_seconds": 1.4169471263885498,
+          "avg_seconds_per_epoch": 6.381427506605784,
+          "total_epochs_trained": 24
+        }
+      },
+      "s44": {
+        "model": "CasMotif (bigru_mean)",
+        "arch": "bigru_mean",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 41585,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 11,
+        "best_val_msle": 1.1327452659606934,
+        "metrics": {
+          "MSLE_log2": 1.2030203342437744,
+          "MSLE_ln": 0.5779947453923034,
+          "RMSLE_log2": 1.0968228363066546,
+          "R2_log2": 0.35727829045142634,
+          "PCC_log2": 0.6053176300416017,
+          "MAPE_log2": 0.2109375298023224,
+          "MAE_count": 27.902223587036133,
+          "MedAE_count": 11.207530975341797,
+          "RMSE_count": 157.08950805664062,
+          "MAPE_count": 0.757060706615448,
+          "n_samples": 3984,
+          "prior_gate": 0.03872130438685417
+        },
+        "timing": {
+          "train_wall_seconds": 145.44169092178345,
+          "test_inference_seconds": 1.395082712173462,
+          "avg_seconds_per_epoch": 6.4057879196970084,
+          "total_epochs_trained": 19
+        }
+      }
+    }
+  },
+  "bigru_max": {
+    "ablation_id": "bigru_max",
+    "group": "arch",
+    "label": "BiGRU + Masked Max Pool",
+    "arch": "bigru_max",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [],
+    "parameters": 41585,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2059412002563477,
+        "std": 0.009843453501371367
+      },
+      "R2_log2": {
+        "mean": 0.3557177981276258,
+        "std": 0.0052589312767021635
+      },
+      "PCC_log2": {
+        "mean": 0.6058217309051039,
+        "std": 0.00016884010878077886
+      },
+      "MAE_count": {
+        "mean": 28.12987009684245,
+        "std": 0.0382726463714982
+      },
+      "MedAE_count": {
+        "mean": 11.20606803894043,
+        "std": 0.3554126512812291
+      }
+    },
+    "prior_gate": {
+      "mean": 0.038154748578866325,
+      "std": 0.0007431413647734891
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 145.1916298866272,
+        "std": 22.313701489578985
+      },
+      "test_inference_seconds": {
+        "mean": 1.4886748790740967,
+        "std": 0.11869265900044224
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (bigru_max)",
+        "arch": "bigru_max",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 41585,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.1329700946807861,
+        "metrics": {
+          "MSLE_log2": 1.216896653175354,
+          "MSLE_ln": 0.5846616646450711,
+          "RMSLE_log2": 1.1031303881116474,
+          "R2_log2": 0.3498647736786177,
+          "PCC_log2": 0.6057719120989726,
+          "MAPE_log2": 0.20973089337348938,
+          "MAE_count": 28.137393951416016,
+          "MedAE_count": 11.025909423828125,
+          "RMSE_count": 160.14508056640625,
+          "MAPE_count": 0.7339677214622498,
+          "n_samples": 3984,
+          "prior_gate": 0.03726305440068245
+        },
+        "timing": {
+          "train_wall_seconds": 129.06171321868896,
+          "test_inference_seconds": 1.36264967918396,
+          "avg_seconds_per_epoch": 6.307000609005199,
+          "total_epochs_trained": 17
+        }
+      },
+      "s43": {
+        "model": "CasMotif (bigru_max)",
+        "arch": "bigru_max",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 41585,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 15,
+        "best_val_msle": 1.1420255899429321,
+        "metrics": {
+          "MSLE_log2": 1.1930254697799683,
+          "MSLE_ln": 0.5731926826369639,
+          "RMSLE_log2": 1.0922570529779005,
+          "R2_log2": 0.3626181140537612,
+          "PCC_log2": 0.6060488754149548,
+          "MAPE_log2": 0.2140597701072693,
+          "MAE_count": 28.172527313232422,
+          "MedAE_count": 11.7025146484375,
+          "RMSE_count": 158.14747619628906,
+          "MAPE_count": 0.8068905472755432,
+          "n_samples": 3984,
+          "prior_gate": 0.03908231109380722
+        },
+        "timing": {
+          "train_wall_seconds": 176.74533557891846,
+          "test_inference_seconds": 1.4556658267974854,
+          "avg_seconds_per_epoch": 6.409920682077822,
+          "total_epochs_trained": 23
+        }
+      },
+      "s44": {
+        "model": "CasMotif (bigru_max)",
+        "arch": "bigru_max",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 41585,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.1338589191436768,
+        "metrics": {
+          "MSLE_log2": 1.2079014778137207,
+          "MSLE_ln": 0.5803399055318516,
+          "RMSLE_log2": 1.099045712340356,
+          "R2_log2": 0.35467050665049826,
+          "PCC_log2": 0.6056444052013845,
+          "MAPE_log2": 0.2102619707584381,
+          "MAE_count": 28.079689025878906,
+          "MedAE_count": 10.889780044555664,
+          "RMSE_count": 160.0854949951172,
+          "MAPE_count": 0.7453104257583618,
+          "n_samples": 3984,
+          "prior_gate": 0.0381188802421093
+        },
+        "timing": {
+          "train_wall_seconds": 129.76784086227417,
+          "test_inference_seconds": 1.6477091312408447,
+          "avg_seconds_per_epoch": 6.349568310905905,
+          "total_epochs_trained": 17
+        }
+      }
+    }
+  },
+  "uni_gru_h64_last": {
+    "ablation_id": "uni_gru_h64_last",
+    "group": "arch",
+    "label": "Uni-GRU (h=64) + Last Hidden",
+    "arch": "uni_gru_last",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [],
+    "parameters": 21937,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2077991167704265,
+        "std": 0.014859225781395896
+      },
+      "R2_log2": {
+        "mean": 0.35472519372673855,
+        "std": 0.007938641372001735
+      },
+      "PCC_log2": {
+        "mean": 0.6066993110584574,
+        "std": 0.0021347304139957978
+      },
+      "MAE_count": {
+        "mean": 28.050533930460613,
+        "std": 0.05979671560603697
+      },
+      "MedAE_count": {
+        "mean": 11.169933319091797,
+        "std": 0.38851985496442243
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03687509149312973,
+      "std": 0.0001984002039660614
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 103.39319396018982,
+        "std": 27.29933314920482
+      },
+      "test_inference_seconds": {
+        "mean": 0.9928178787231445,
+        "std": 0.031175662538367777
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (uni_gru_last)",
+        "arch": "uni_gru_last",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 21937,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 5,
+        "best_val_msle": 1.1411322355270386,
+        "metrics": {
+          "MSLE_log2": 1.1868222951889038,
+          "MSLE_ln": 0.5702123487088261,
+          "RMSLE_log2": 1.0894137392143097,
+          "R2_log2": 0.36593220182460795,
+          "PCC_log2": 0.6057251852843324,
+          "MAPE_log2": 0.2158271074295044,
+          "MAE_count": 27.96599578857422,
+          "MedAE_count": 11.708669662475586,
+          "RMSE_count": 158.62876892089844,
+          "MAPE_count": 0.8279194831848145,
+          "n_samples": 3984,
+          "prior_gate": 0.03708376735448837
+        },
+        "timing": {
+          "train_wall_seconds": 81.92871403694153,
+          "test_inference_seconds": 0.9672284126281738,
+          "avg_seconds_per_epoch": 5.403480328046358,
+          "total_epochs_trained": 13
+        }
+      },
+      "s43": {
+        "model": "CasMotif (uni_gru_last)",
+        "arch": "uni_gru_last",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 21937,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 15,
+        "best_val_msle": 1.1323330402374268,
+        "metrics": {
+          "MSLE_log2": 1.2172037363052368,
+          "MSLE_ln": 0.5848092036603467,
+          "RMSLE_log2": 1.103269566472871,
+          "R2_log2": 0.3497007124498972,
+          "PCC_log2": 0.609661029505956,
+          "MAPE_log2": 0.2100575864315033,
+          "MAE_count": 28.09465980529785,
+          "MedAE_count": 10.994073867797852,
+          "RMSE_count": 156.16513061523438,
+          "MAPE_count": 0.7364845871925354,
+          "n_samples": 3984,
+          "prior_gate": 0.036608319729566574
+        },
+        "timing": {
+          "train_wall_seconds": 141.91639399528503,
+          "test_inference_seconds": 0.9745197296142578,
+          "avg_seconds_per_epoch": 5.28863585513571,
+          "total_epochs_trained": 23
+        }
+      },
+      "s44": {
+        "model": "CasMotif (uni_gru_last)",
+        "arch": "uni_gru_last",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 21937,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 6,
+        "best_val_msle": 1.1307342052459717,
+        "metrics": {
+          "MSLE_log2": 1.2193713188171387,
+          "MSLE_ln": 0.5858506252111063,
+          "RMSLE_log2": 1.104251474446441,
+          "R2_log2": 0.34854266690571034,
+          "PCC_log2": 0.604711718385084,
+          "MAPE_log2": 0.2097189575433731,
+          "MAE_count": 28.090946197509766,
+          "MedAE_count": 10.807056427001953,
+          "RMSE_count": 159.5550537109375,
+          "MAPE_count": 0.7335043549537659,
+          "n_samples": 3984,
+          "prior_gate": 0.036933187395334244
+        },
+        "timing": {
+          "train_wall_seconds": 86.3344738483429,
+          "test_inference_seconds": 1.036705493927002,
+          "avg_seconds_per_epoch": 5.268317426953997,
+          "total_epochs_trained": 14
+        }
+      }
+    }
+  },
+  "uni_gru_h64_attn": {
+    "ablation_id": "uni_gru_h64_attn",
+    "group": "arch",
+    "label": "Uni-GRU (h=64) + Attention",
+    "arch": "uni_gru_attn",
+    "hidden_size": 64,
+    "use_prior_gate": true,
+    "drop_cols": [],
+    "parameters": 26162,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2108976046244304,
+        "std": 0.0066102249011207575
+      },
+      "R2_log2": {
+        "mean": 0.35306980573880997,
+        "std": 0.0035315571383251086
+      },
+      "PCC_log2": {
+        "mean": 0.6064508100003434,
+        "std": 0.00012014549436606761
+      },
+      "MAE_count": {
+        "mean": 27.9442081451416,
+        "std": 0.059239259891325564
+      },
+      "MedAE_count": {
+        "mean": 11.025557518005371,
+        "std": 0.027331058017171107
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03582119569182396,
+      "std": 0.0011552567695259969
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 120.47015865643819,
+        "std": 52.15760438517173
+      },
+      "test_inference_seconds": {
+        "mean": 1.0631262461344402,
+        "std": 0.01933035954740149
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (uni_gru_attn)",
+        "arch": "uni_gru_attn",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 26162,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 4,
+        "best_val_msle": 1.1358749866485596,
+        "metrics": {
+          "MSLE_log2": 1.2054342031478882,
+          "MSLE_ln": 0.5791544959824884,
+          "RMSLE_log2": 1.0979226763064365,
+          "R2_log2": 0.3559886647447641,
+          "PCC_log2": 0.6063723305448446,
+          "MAPE_log2": 0.21046607196331024,
+          "MAE_count": 27.954580307006836,
+          "MedAE_count": 11.018417358398438,
+          "RMSE_count": 158.07876586914062,
+          "MAPE_count": 0.7501311898231506,
+          "n_samples": 3984,
+          "prior_gate": 0.03442705050110817
+        },
+        "timing": {
+          "train_wall_seconds": 83.49431252479553,
+          "test_inference_seconds": 1.044511318206787,
+          "avg_seconds_per_epoch": 5.953414181868236,
+          "total_epochs_trained": 12
+        }
+      },
+      "s43": {
+        "model": "CasMotif (uni_gru_attn)",
+        "arch": "uni_gru_attn",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 26162,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 20,
+        "best_val_msle": 1.1363534927368164,
+        "metrics": {
+          "MSLE_log2": 1.2070599794387817,
+          "MSLE_ln": 0.5799356051014048,
+          "RMSLE_log2": 1.0986628142604908,
+          "R2_log2": 0.3551200828203501,
+          "PCC_log2": 0.6063595386518457,
+          "MAPE_log2": 0.21075190603733063,
+          "MAE_count": 27.867027282714844,
+          "MedAE_count": 11.06202507019043,
+          "RMSE_count": 156.09909057617188,
+          "MAPE_count": 0.7516895532608032,
+          "n_samples": 3984,
+          "prior_gate": 0.037255965173244476
+        },
+        "timing": {
+          "train_wall_seconds": 194.23206877708435,
+          "test_inference_seconds": 1.0550956726074219,
+          "avg_seconds_per_epoch": 5.963359185627529,
+          "total_epochs_trained": 28
+        }
+      },
+      "s44": {
+        "model": "CasMotif (uni_gru_attn)",
+        "arch": "uni_gru_attn",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 26162,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 4,
+        "best_val_msle": 1.1353700160980225,
+        "metrics": {
+          "MSLE_log2": 1.220198631286621,
+          "MSLE_ln": 0.5862481099805212,
+          "RMSLE_log2": 1.1046260142177629,
+          "R2_log2": 0.3481006696513158,
+          "PCC_log2": 0.6066205608043398,
+          "MAPE_log2": 0.20937678217887878,
+          "MAE_count": 28.011016845703125,
+          "MedAE_count": 10.996230125427246,
+          "RMSE_count": 158.50311279296875,
+          "MAPE_count": 0.729272723197937,
+          "n_samples": 3984,
+          "prior_gate": 0.03578057140111923
+        },
+        "timing": {
+          "train_wall_seconds": 83.68409466743469,
+          "test_inference_seconds": 1.0897717475891113,
+          "avg_seconds_per_epoch": 5.949587782224019,
+          "total_epochs_trained": 12
+        }
+      }
+    }
+  },
+  "uni_gru_h128_last": {
+    "ablation_id": "uni_gru_h128_last",
+    "group": "arch",
+    "label": "Uni-GRU (h=128) + Last Hidden",
+    "arch": "uni_gru_last",
+    "hidden_size": 128,
+    "use_prior_gate": true,
+    "drop_cols": [],
+    "parameters": 66161,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.204951008160909,
+        "std": 0.004321785628729694
+      },
+      "R2_log2": {
+        "mean": 0.3562468149183202,
+        "std": 0.0023089430565159455
+      },
+      "PCC_log2": {
+        "mean": 0.6073277967510659,
+        "std": 0.0012491137259461787
+      },
+      "MAE_count": {
+        "mean": 27.89075215657552,
+        "std": 0.03631060977327744
+      },
+      "MedAE_count": {
+        "mean": 11.011101086934408,
+        "std": 0.11303802616370484
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03647435580690702,
+      "std": 0.0005418011650022522
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 119.2935556570689,
+        "std": 15.625812466067996
+      },
+      "test_inference_seconds": {
+        "mean": 0.9183032512664795,
+        "std": 0.0418973401730472
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (uni_gru_last)",
+        "arch": "uni_gru_last",
+        "input_dim": 15,
+        "hidden_size": 128,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 66161,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.1353398561477661,
+        "metrics": {
+          "MSLE_log2": 1.2027214765548706,
+          "MSLE_ln": 0.5778511583149369,
+          "RMSLE_log2": 1.096686589940294,
+          "R2_log2": 0.357437957182949,
+          "PCC_log2": 0.6084413370435406,
+          "MAPE_log2": 0.20992588996887207,
+          "MAE_count": 27.868865966796875,
+          "MedAE_count": 10.871122360229492,
+          "RMSE_count": 159.01829528808594,
+          "MAPE_count": 0.743461012840271,
+          "n_samples": 3984,
+          "prior_gate": 0.03584201633930206
+        },
+        "timing": {
+          "train_wall_seconds": 102.73205900192261,
+          "test_inference_seconds": 0.8905491828918457,
+          "avg_seconds_per_epoch": 5.206485874512616,
+          "total_epochs_trained": 17
+        }
+      },
+      "s43": {
+        "model": "CasMotif (uni_gru_last)",
+        "arch": "uni_gru_last",
+        "input_dim": 15,
+        "hidden_size": 128,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 66161,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 15,
+        "best_val_msle": 1.1313929557800293,
+        "metrics": {
+          "MSLE_log2": 1.2109941244125366,
+          "MSLE_ln": 0.5818257769112366,
+          "RMSLE_log2": 1.100451781957091,
+          "R2_log2": 0.3530182393924639,
+          "PCC_log2": 0.6079586497198346,
+          "MAPE_log2": 0.21034641563892365,
+          "MAE_count": 27.941925048828125,
+          "MedAE_count": 11.014225959777832,
+          "RMSE_count": 156.500244140625,
+          "MAPE_count": 0.7423953413963318,
+          "n_samples": 3984,
+          "prior_gate": 0.03641578182578087
+        },
+        "timing": {
+          "train_wall_seconds": 140.2446095943451,
+          "test_inference_seconds": 0.9775164127349854,
+          "avg_seconds_per_epoch": 5.266466078550919,
+          "total_epochs_trained": 23
+        }
+      },
+      "s44": {
+        "model": "CasMotif (uni_gru_last)",
+        "arch": "uni_gru_last",
+        "input_dim": 15,
+        "hidden_size": 128,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 66161,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 11,
+        "best_val_msle": 1.1354268789291382,
+        "metrics": {
+          "MSLE_log2": 1.2011374235153198,
+          "MSLE_ln": 0.5770900952578785,
+          "RMSLE_log2": 1.0959641524773152,
+          "R2_log2": 0.35828424817954774,
+          "PCC_log2": 0.6055834034898222,
+          "MAPE_log2": 0.21091780066490173,
+          "MAE_count": 27.861465454101562,
+          "MedAE_count": 11.147954940795898,
+          "RMSE_count": 158.4329833984375,
+          "MAPE_count": 0.7576946020126343,
+          "n_samples": 3984,
+          "prior_gate": 0.03716526925563812
+        },
+        "timing": {
+          "train_wall_seconds": 114.90399837493896,
+          "test_inference_seconds": 0.8868441581726074,
+          "avg_seconds_per_epoch": 5.203645254436292,
+          "total_epochs_trained": 19
+        }
+      }
+    }
+  },
+  "uni_gru_h128_attn": {
+    "ablation_id": "uni_gru_h128_attn",
+    "group": "arch",
+    "label": "Uni-GRU (h=128) + Attention",
+    "arch": "uni_gru_attn",
+    "hidden_size": 128,
+    "use_prior_gate": true,
+    "drop_cols": [],
+    "parameters": 74482,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.1973813374837239,
+        "std": 0.017233411133554172
+      },
+      "R2_log2": {
+        "mean": 0.36029096241930025,
+        "std": 0.00920706587397292
+      },
+      "PCC_log2": {
+        "mean": 0.6089344291825948,
+        "std": 0.002474469143234318
+      },
+      "MAE_count": {
+        "mean": 27.993170420328777,
+        "std": 0.14556485083573642
+      },
+      "MedAE_count": {
+        "mean": 11.233607292175293,
+        "std": 0.24823782632945549
+      }
+    },
+    "prior_gate": {
+      "mean": 0.03792028874158859,
+      "std": 0.0004378150452577399
+    },
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 120.01307376225789,
+        "std": 29.293269446595524
+      },
+      "test_inference_seconds": {
+        "mean": 1.047795057296753,
+        "std": 0.09331624411570622
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (uni_gru_attn)",
+        "arch": "uni_gru_attn",
+        "input_dim": 15,
+        "hidden_size": 128,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 74482,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 5,
+        "best_val_msle": 1.1320852041244507,
+        "metrics": {
+          "MSLE_log2": 1.221744179725647,
+          "MSLE_ln": 0.5869906733862078,
+          "RMSLE_log2": 1.1053253727865144,
+          "R2_log2": 0.3472749499966723,
+          "PCC_log2": 0.6062476535359091,
+          "MAPE_log2": 0.2101379632949829,
+          "MAE_count": 28.06450080871582,
+          "MedAE_count": 10.885324478149414,
+          "RMSE_count": 157.52418518066406,
+          "MAPE_count": 0.7333565950393677,
+          "n_samples": 3984,
+          "prior_gate": 0.03744257986545563
+        },
+        "timing": {
+          "train_wall_seconds": 87.36563110351562,
+          "test_inference_seconds": 0.9665067195892334,
+          "avg_seconds_per_epoch": 5.7862767072824335,
+          "total_epochs_trained": 13
+        }
+      },
+      "s43": {
+        "model": "CasMotif (uni_gru_attn)",
+        "arch": "uni_gru_attn",
+        "input_dim": 15,
+        "hidden_size": 128,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 74482,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 15,
+        "best_val_msle": 1.1360533237457275,
+        "metrics": {
+          "MSLE_log2": 1.1857696771621704,
+          "MSLE_ln": 0.5697066152053775,
+          "RMSLE_log2": 1.08893051989655,
+          "R2_log2": 0.36649457008920516,
+          "PCC_log2": 0.6122195749155419,
+          "MAPE_log2": 0.21263542771339417,
+          "MAE_count": 28.124740600585938,
+          "MedAE_count": 11.445923805236816,
+          "RMSE_count": 153.42361450195312,
+          "MAPE_count": 0.7909801602363586,
+          "n_samples": 3984,
+          "prior_gate": 0.03850027173757553
+        },
+        "timing": {
+          "train_wall_seconds": 158.4218990802765,
+          "test_inference_seconds": 1.1784727573394775,
+          "avg_seconds_per_epoch": 5.918015303819076,
+          "total_epochs_trained": 23
+        }
+      },
+      "s44": {
+        "model": "CasMotif (uni_gru_attn)",
+        "arch": "uni_gru_attn",
+        "input_dim": 15,
+        "hidden_size": 128,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": true,
+        "drop_cols": [],
+        "parameters": 74482,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.136513590812683,
+        "metrics": {
+          "MSLE_log2": 1.1846301555633545,
+          "MSLE_ln": 0.5691591286188015,
+          "RMSLE_log2": 1.0884071644211804,
+          "R2_log2": 0.3671033671720232,
+          "PCC_log2": 0.6083360590963333,
+          "MAPE_log2": 0.21198223531246185,
+          "MAE_count": 27.79026985168457,
+          "MedAE_count": 11.369573593139648,
+          "RMSE_count": 158.45675659179688,
+          "MAPE_count": 0.7803674340248108,
+          "n_samples": 3984,
+          "prior_gate": 0.03781801462173462
+        },
+        "timing": {
+          "train_wall_seconds": 114.25169110298157,
+          "test_inference_seconds": 0.9984056949615479,
+          "avg_seconds_per_epoch": 5.784741429721608,
+          "total_epochs_trained": 17
+        }
+      }
+    }
+  },
+  "wo_prior_gate": {
+    "ablation_id": "wo_prior_gate",
+    "group": "arch",
+    "label": "w/o Prior Gate (no z_prior)",
+    "arch": "attention_gru",
+    "hidden_size": 64,
+    "use_prior_gate": false,
+    "drop_cols": [],
+    "parameters": 49824,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.2726446787516277,
+        "std": 0.026301207583506143
+      },
+      "R2_log2": {
+        "mean": 0.3200810158464083,
+        "std": 0.014051597151006697
+      },
+      "PCC_log2": {
+        "mean": 0.6012111855452166,
+        "std": 0.0031528119478393055
+      },
+      "MAE_count": {
+        "mean": 28.34894625345866,
+        "std": 0.17794264831130926
+      },
+      "MedAE_count": {
+        "mean": 11.034780820210775,
+        "std": 0.19012251567713387
+      }
+    },
+    "prior_gate": null,
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 85.78606740633647,
+        "std": 19.795718166953172
+      },
+      "test_inference_seconds": {
+        "mean": 1.3768689632415771,
+        "std": 0.0484947881459785
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": false,
+        "drop_cols": [],
+        "parameters": 49824,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 2,
+        "best_val_msle": 1.1489806175231934,
+        "metrics": {
+          "MSLE_log2": 1.2387611865997314,
+          "MSLE_ln": 0.5951665456267284,
+          "RMSLE_log2": 1.1129964899314515,
+          "R2_log2": 0.3381834995546591,
+          "PCC_log2": 0.603405206024277,
+          "MAPE_log2": 0.20976904034614563,
+          "MAE_count": 28.09761619567871,
+          "MedAE_count": 11.160758018493652,
+          "RMSE_count": 158.99502563476562,
+          "MAPE_count": 0.7247239947319031,
+          "n_samples": 3984,
+          "prior_gate": null
+        },
+        "timing": {
+          "train_wall_seconds": 74.85004258155823,
+          "test_inference_seconds": 1.3315696716308594,
+          "avg_seconds_per_epoch": 6.239499878883362,
+          "total_epochs_trained": 10
+        }
+      },
+      "s43": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": false,
+        "drop_cols": [],
+        "parameters": 49824,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 1,
+        "best_val_msle": 1.1698615550994873,
+        "metrics": {
+          "MSLE_log2": 1.2762987613677979,
+          "MSLE_ln": 0.6132015865592257,
+          "RMSLE_log2": 1.12973393388346,
+          "R2_log2": 0.31812879761780044,
+          "PCC_log2": 0.5967526220381097,
+          "MAPE_log2": 0.21092009544372559,
+          "MAE_count": 28.46364402770996,
+          "MedAE_count": 11.17750358581543,
+          "RMSE_count": 160.48721313476562,
+          "MAPE_count": 0.7159416675567627,
+          "n_samples": 3984,
+          "prior_gate": null
+        },
+        "timing": {
+          "train_wall_seconds": 68.9357419013977,
+          "test_inference_seconds": 1.3549249172210693,
+          "avg_seconds_per_epoch": 6.4004202418857155,
+          "total_epochs_trained": 9
+        }
+      },
+      "s44": {
+        "model": "CasMotif (AttentionGRU)",
+        "arch": "attention_gru",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": false,
+        "drop_cols": [],
+        "parameters": 49824,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 7,
+        "best_val_msle": 1.1715713739395142,
+        "metrics": {
+          "MSLE_log2": 1.3028740882873535,
+          "MSLE_ln": 0.6259697824735878,
+          "RMSLE_log2": 1.1414351003396355,
+          "R2_log2": 0.3039307503667654,
+          "PCC_log2": 0.6034757285732629,
+          "MAPE_log2": 0.20943599939346313,
+          "MAE_count": 28.485578536987305,
+          "MedAE_count": 10.766080856323242,
+          "RMSE_count": 159.326904296875,
+          "MAPE_count": 0.6764521598815918,
+          "n_samples": 3984,
+          "prior_gate": null
+        },
+        "timing": {
+          "train_wall_seconds": 113.57241773605347,
+          "test_inference_seconds": 1.4441123008728027,
+          "avg_seconds_per_epoch": 6.3050753752390545,
+          "total_epochs_trained": 15
+        }
+      }
+    }
+  },
+  "mean_pool": {
+    "ablation_id": "mean_pool",
+    "group": "arch",
+    "label": "Seq-Free Mean Pool (15D)",
+    "arch": "mean_pool",
+    "hidden_size": 64,
+    "use_prior_gate": false,
+    "drop_cols": [],
+    "parameters": 3167,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.3491994937260945,
+        "std": 0.029509550081761697
+      },
+      "R2_log2": {
+        "mean": 0.2791810907545405,
+        "std": 0.015765675721916644
+      },
+      "PCC_log2": {
+        "mean": 0.5974940381071602,
+        "std": 0.0020540138904377005
+      },
+      "MAE_count": {
+        "mean": 28.73751386006673,
+        "std": 0.058947527601814376
+      },
+      "MedAE_count": {
+        "mean": 10.878145535786947,
+        "std": 0.17114774390573662
+      }
+    },
+    "prior_gate": null,
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 77.678391456604,
+        "std": 19.238459790108926
+      },
+      "test_inference_seconds": {
+        "mean": 0.5170812606811523,
+        "std": 0.061094390214865506
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (mean_pool)",
+        "arch": "mean_pool",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": false,
+        "drop_cols": [],
+        "parameters": 3167,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 5,
+        "best_val_msle": 1.1827967166900635,
+        "metrics": {
+          "MSLE_log2": 1.3078535795211792,
+          "MSLE_ln": 0.6283621940446587,
+          "RMSLE_log2": 1.1436142616814373,
+          "R2_log2": 0.3012704236645585,
+          "PCC_log2": 0.5951185521733394,
+          "MAPE_log2": 0.21133455634117126,
+          "MAE_count": 28.690298080444336,
+          "MedAE_count": 10.670708656311035,
+          "RMSE_count": 160.6121826171875,
+          "MAPE_count": 0.693587064743042,
+          "n_samples": 3984,
+          "prior_gate": null
+        },
+        "timing": {
+          "train_wall_seconds": 50.99650287628174,
+          "test_inference_seconds": 0.47769641876220703,
+          "avg_seconds_per_epoch": 3.452239366678091,
+          "total_epochs_trained": 13
+        }
+      },
+      "s43": {
+        "model": "CasMotif (mean_pool)",
+        "arch": "mean_pool",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": false,
+        "drop_cols": [],
+        "parameters": 3167,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 14,
+        "best_val_msle": 1.224400281906128,
+        "metrics": {
+          "MSLE_log2": 1.3747823238372803,
+          "MSLE_ln": 0.6605183109690901,
+          "RMSLE_log2": 1.1725111188544355,
+          "R2_log2": 0.2655132916025935,
+          "PCC_log2": 0.5972339345605095,
+          "MAPE_log2": 0.21310244500637054,
+          "MAE_count": 28.820621490478516,
+          "MedAE_count": 10.873860359191895,
+          "RMSE_count": 159.41537475585938,
+          "MAPE_count": 0.6673610806465149,
+          "n_samples": 3984,
+          "prior_gate": null
+        },
+        "timing": {
+          "train_wall_seconds": 86.41117787361145,
+          "test_inference_seconds": 0.6033725738525391,
+          "avg_seconds_per_epoch": 3.461225618015636,
+          "total_epochs_trained": 22
+        }
+      },
+      "s44": {
+        "model": "CasMotif (mean_pool)",
+        "arch": "mean_pool",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": false,
+        "drop_cols": [],
+        "parameters": 3167,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 16,
+        "best_val_msle": 1.222128987312317,
+        "metrics": {
+          "MSLE_log2": 1.3649625778198242,
+          "MSLE_ln": 0.655800384399092,
+          "RMSLE_log2": 1.1683161292303657,
+          "R2_log2": 0.2707595569964695,
+          "PCC_log2": 0.6001296275876318,
+          "MAPE_log2": 0.21249181032180786,
+          "MAE_count": 28.701622009277344,
+          "MedAE_count": 11.08986759185791,
+          "RMSE_count": 157.78770446777344,
+          "MAPE_count": 0.6680968403816223,
+          "n_samples": 3984,
+          "prior_gate": null
+        },
+        "timing": {
+          "train_wall_seconds": 95.62749361991882,
+          "test_inference_seconds": 0.47017478942871094,
+          "avg_seconds_per_epoch": 3.508529931306839,
+          "total_epochs_trained": 24
+        }
+      }
+    }
+  },
+  "max_pool": {
+    "ablation_id": "max_pool",
+    "group": "arch",
+    "label": "Seq-Free Max Pool (15D)",
+    "arch": "max_pool",
+    "hidden_size": 64,
+    "use_prior_gate": false,
+    "drop_cols": [],
+    "parameters": 3167,
+    "metrics": {
+      "MSLE_log2": {
+        "mean": 1.5338045756022136,
+        "std": 0.060104802148850243
+      },
+      "R2_log2": {
+        "mean": 0.1805545834234258,
+        "std": 0.032111395035954435
+      },
+      "PCC_log2": {
+        "mean": 0.5328628273750189,
+        "std": 0.01271856642805694
+      },
+      "MAE_count": {
+        "mean": 30.861936569213867,
+        "std": 0.6766557409134318
+      },
+      "MedAE_count": {
+        "mean": 10.828493436177572,
+        "std": 0.1496542056494315
+      }
+    },
+    "prior_gate": null,
+    "timing": {
+      "train_wall_seconds": {
+        "mean": 62.73788237571716,
+        "std": 20.283590338772058
+      },
+      "test_inference_seconds": {
+        "mean": 0.46775023142496747,
+        "std": 0.02404026684014671
+      }
+    },
+    "per_seed": {
+      "s42": {
+        "model": "CasMotif (max_pool)",
+        "arch": "max_pool",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": false,
+        "drop_cols": [],
+        "parameters": 3167,
+        "seed": 42,
+        "observation_time_days": 1095,
+        "best_epoch": 13,
+        "best_val_msle": 1.3977067470550537,
+        "metrics": {
+          "MSLE_log2": 1.5458030700683594,
+          "MSLE_ln": 0.7426857439383518,
+          "RMSLE_log2": 1.243303289655569,
+          "R2_log2": 0.1741443070084906,
+          "PCC_log2": 0.5421113471118498,
+          "MAPE_log2": 0.22136996686458588,
+          "MAE_count": 30.618560791015625,
+          "MedAE_count": 10.62746524810791,
+          "RMSE_count": 163.9176788330078,
+          "MAPE_count": 0.6814508438110352,
+          "n_samples": 3984,
+          "prior_gate": null
+        },
+        "timing": {
+          "train_wall_seconds": 84.94190311431885,
+          "test_inference_seconds": 0.49911952018737793,
+          "avg_seconds_per_epoch": 3.573413440159389,
+          "total_epochs_trained": 21
+        }
+      },
+      "s43": {
+        "model": "CasMotif (max_pool)",
+        "arch": "max_pool",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": false,
+        "drop_cols": [],
+        "parameters": 3167,
+        "seed": 43,
+        "observation_time_days": 1095,
+        "best_epoch": 1,
+        "best_val_msle": 1.4689290523529053,
+        "metrics": {
+          "MSLE_log2": 1.6006813049316406,
+          "MSLE_ln": 0.7690521572769263,
+          "RMSLE_log2": 1.2651803448250531,
+          "R2_log2": 0.1448252407181373,
+          "PCC_log2": 0.5148784941540566,
+          "MAPE_log2": 0.22569310665130615,
+          "MAE_count": 31.785104751586914,
+          "MedAE_count": 10.98632526397705,
+          "RMSE_count": 166.219482421875,
+          "MAPE_count": 0.7130122184753418,
+          "n_samples": 3984,
+          "prior_gate": null
+        },
+        "timing": {
+          "train_wall_seconds": 35.90780305862427,
+          "test_inference_seconds": 0.44071316719055176,
+          "avg_seconds_per_epoch": 3.532900412877401,
+          "total_epochs_trained": 9
+        }
+      },
+      "s44": {
+        "model": "CasMotif (max_pool)",
+        "arch": "max_pool",
+        "input_dim": 15,
+        "hidden_size": 64,
+        "attention_dim": 64,
+        "dropout": 0.3,
+        "use_prior_gate": false,
+        "drop_cols": [],
+        "parameters": 3167,
+        "seed": 44,
+        "observation_time_days": 1095,
+        "best_epoch": 9,
+        "best_val_msle": 1.3287817239761353,
+        "metrics": {
+          "MSLE_log2": 1.4549293518066406,
+          "MSLE_ln": 0.6990251921135556,
+          "RMSLE_log2": 1.2062045232076692,
+          "R2_log2": 0.22269420254364958,
+          "PCC_log2": 0.5415986408591503,
+          "MAPE_log2": 0.21953263878822327,
+          "MAE_count": 30.182144165039062,
+          "MedAE_count": 10.871689796447754,
+          "RMSE_count": 163.6692352294922,
+          "MAPE_count": 0.7155657410621643,
+          "n_samples": 3984,
+          "prior_gate": null
+        },
+        "timing": {
+          "train_wall_seconds": 67.36394095420837,
+          "test_inference_seconds": 0.46341800689697266,
+          "avg_seconds_per_epoch": 3.523197005776798,
+          "total_epochs_trained": 17
+        }
+      }
+    }
+  }
+}
