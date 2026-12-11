@@ -1,0 +1,4 @@
+cache/
+*.pt
+!runs_*/**/best_casft.pt
+__pycache__/
