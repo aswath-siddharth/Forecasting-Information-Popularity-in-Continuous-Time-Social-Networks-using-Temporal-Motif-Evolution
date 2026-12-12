@@ -11,18 +11,26 @@ Pure-PyTorch 2.5 port of **CasFT** (*Spatio-Temporal Diffusion & Neural ODEs for
 | **Twitter** | `86400s` (1d), `172800s` (2d) | `1296000s` (15d) | `twitter_data/twitter.parquet` / `cascades.zip` |
 | **Reddit** | `3600s` (1h), `7200s` (2h) (+ optional `900s`) | `86400s` (24h) | `reddit_data/reddit.parquet` |
 
-## Single Command to Run Everything
+## Single Command to Run Everything (Local Branch Commits, Push Later)
 
 ```bash
-python run_all_casft.py --push
+python run_all_casft.py
+```
+
+By default, every completed `(dataset, window, seed)` run is automatically committed locally to `casft-all-benchmarks` and updates its per-dataset local branch (`casft-weibo`, `casft-aps`, `casft-twitter`, `casft-reddit`) **without pushing to GitHub**. You can push everything later whenever you want:
+
+```bash
+git push -u origin casft-all-benchmarks casft-weibo casft-aps casft-twitter casft-reddit
 ```
 
 ### Useful Options
 - Skip already finished `(dataset, window, seed)` runs automatically (resume-safe).
 - Include Reddit 15m (`900s`) window as well:
-  `python run_all_casft.py --include-reddit-900 --push`
-- Run without auto-pushing to GitHub:
-  `python run_all_casft.py`
+  `python run_all_casft.py --include-reddit-900`
+- Also auto-push all updated local branches when everything finishes:
+  `python run_all_casft.py --push`
+- Run without creating local git commits:
+  `python run_all_casft.py --no-local-commit`
 - Run a single dataset/window/seed:
   `python -m casft.train --dataset twitter --window 86400 --seed 42`
 

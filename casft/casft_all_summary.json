@@ -1,0 +1,56 @@
+{
+  "benchmarks": [
+    {
+      "dataset": "weibo",
+      "window": 900,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 3.1378456666666668,
+      "msle_log2_std": 0.21708665920676823,
+      "msle_ln_mean": 1.5075876666666668,
+      "r2_log2_mean": 0.45459166666666667,
+      "pcc_log2_mean": 0.6836889999999999,
+      "mae_count_mean": 229.8072,
+      "mean_wall_time_seconds": 1912.3066666666666,
+      "total_wall_time_seconds": 5736.92,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "weibo",
+      "window": 3600,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 2.5680669999999997,
+      "msle_log2_std": 0.0604254706946224,
+      "msle_ln_mean": 1.2338356666666666,
+      "r2_log2_mean": 0.5137096666666666,
+      "pcc_log2_mean": 0.7265336666666666,
+      "mae_count_mean": 87.605,
+      "mean_wall_time_seconds": 3076.656666666667,
+      "total_wall_time_seconds": 9229.970000000001,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "weibo",
+      "window": 7200,
+      "seeds_completed": [
+        42
+      ],
+      "msle_log2_mean": 2.197345,
+      "msle_log2_std": 0.0,
+      "msle_ln_mean": 1.055721,
+      "r2_log2_mean": 0.560964,
+      "pcc_log2_mean": 0.751834,
+      "mae_count_mean": 54.7105,
+      "mean_wall_time_seconds": 3608.1,
+      "total_wall_time_seconds": 3608.1,
+      "trainable_params": 387620
+    }
+  ]
+}

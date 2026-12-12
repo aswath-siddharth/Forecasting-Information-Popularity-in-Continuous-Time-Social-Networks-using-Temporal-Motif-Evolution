@@ -83,16 +83,46 @@ def _aggregate_reports(root: Path, benchmarks: List[tuple[str, List[int]]], seed
     return summary_md
 
 
-def _git_push_results(root: Path, branch: str) -> None:
-    print(f"[Git] Committing and pushing CasFT benchmark results to '{branch}'...", flush=True)
-    cmds = [
-        ["git", "add", "casft", "run_all_casft.py"],
-        ["git", "commit", "-m", "Add CasFT benchmark evaluation results"],
-        ["git", "push", "origin", branch],
-    ]
-    for cmd in cmds:
-        proc = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True)
-        print(f"  $ {' '.join(cmd)} -> exit {proc.returncode}", flush=True)
+def _run_git(root: Path, args: List[str]) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=str(root), capture_output=True, text=True)
+
+
+def _git_commit_local(root: Path, message: str, dataset_branch: str | None = None) -> bool:
+    """Stage CasFT code/results and store them as a local commit (never pushes)."""
+    status = _run_git(root, ["status", "--porcelain", "casft", "run_all_casft.py"])
+    if status.returncode != 0 or not status.stdout.strip():
+        return False
+
+    add_proc = _run_git(root, ["add", "casft", "run_all_casft.py"])
+    if add_proc.returncode != 0:
+        print(f"  [Git Warn] git add failed: {add_proc.stderr.strip()}", flush=True)
+        return False
+
+    commit_proc = _run_git(root, ["commit", "-m", message])
+    if commit_proc.returncode != 0:
+        # Clean failure message without aborting benchmark loop
+        msg = commit_proc.stderr.strip() or commit_proc.stdout.strip()
+        if "nothing to commit" not in msg.lower():
+            print(f"  [Git Warn] git commit failed: {msg}", flush=True)
+        return False
+
+    cur_branch = _run_git(root, ["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
+    print(f"[Git Local] Committed to '{cur_branch}': {message}", flush=True)
+
+    if dataset_branch and dataset_branch != cur_branch:
+        br_proc = _run_git(root, ["branch", "-f", dataset_branch, "HEAD"])
+        if br_proc.returncode == 0:
+            print(f"[Git Local] Updated local branch '{dataset_branch}' -> HEAD", flush=True)
+        else:
+            print(f"  [Git Warn] could not update branch '{dataset_branch}': {br_proc.stderr.strip()}", flush=True)
+    return True
+
+
+def _git_push_results(root: Path, branches: List[str]) -> None:
+    print(f"[Git] Pushing local branches {branches} to 'origin'...", flush=True)
+    for branch in dict.fromkeys(branches):
+        proc = _run_git(root, ["push", "-u", "origin", branch])
+        print(f"  $ git push -u origin {branch} -> exit {proc.returncode}", flush=True)
         if proc.stdout.strip():
             print("   ", proc.stdout.strip(), flush=True)
         if proc.stderr.strip():
@@ -115,11 +145,24 @@ def main() -> None:
     p.add_argument("--device", default="cuda")
     p.add_argument("--max-cascades", type=int, default=0)
     p.add_argument("--force", action="store_true")
-    p.add_argument("--push", action="store_true", help="Commit and push results to git branch after finishing.")
+    p.add_argument("--no-local-commit", action="store_true", help="Disable automatic per-run local git commits.")
+    p.add_argument("--no-dataset-branches", action="store_true", help="Do not update per-dataset local branches (casft-<dataset>).")
+    p.add_argument("--push", action="store_true", help="Push local branches to origin after all runs finish (off by default).")
     p.add_argument("--branch", default="casft-all-benchmarks")
     args = p.parse_args()
 
     root = Path(args.root).resolve()
+    local_commit = not args.no_local_commit
+    update_ds_branches = not args.no_dataset_branches
+
+    # Ensure we are on args.branch if local commits are enabled
+    if local_commit:
+        cur_branch = _run_git(root, ["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
+        if cur_branch and cur_branch != args.branch:
+            chk = _run_git(root, ["checkout", args.branch])
+            if chk.returncode != 0:
+                _run_git(root, ["checkout", "-b", args.branch])
+
     benchmarks: List[tuple[str, List[int]]] = []
     for ds in args.datasets:
         if ds == "reddit" and args.include_reddit_900:
@@ -130,8 +173,10 @@ def main() -> None:
 
     t0 = time.time()
     train_parser = build_argparser()
+    touched_branches: List[str] = [args.branch]
 
     for dataset, windows in benchmarks:
+        ds_branch = f"casft-{dataset}" if update_ds_branches else None
         for win in windows:
             for seed in args.seeds:
                 t_args = train_parser.parse_args(
@@ -154,10 +199,27 @@ def main() -> None:
                 )
                 train_and_eval(t_args)
                 _aggregate_reports(root, benchmarks, args.seeds)
+                if local_commit:
+                    committed = _git_commit_local(
+                        root,
+                        f"results(casft): {dataset} obs={win} seed={seed}",
+                        dataset_branch=ds_branch,
+                    )
+                    if committed and ds_branch:
+                        touched_branches.append(ds_branch)
+
+    if local_commit:
+        _git_commit_local(root, "docs(casft): update aggregated benchmark summary")
 
     print(f"[CasFT All Done] Total elapsed wall time: {time.time() - t0:.1f}s", flush=True)
     if args.push:
-        _git_push_results(root, args.branch)
+        _git_push_results(root, touched_branches)
+    else:
+        print(
+            f"[Git Local] Changes saved locally on {touched_branches}. Push later with:\n"
+            f"  git push -u origin {' '.join(dict.fromkeys(touched_branches))}",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":
