@@ -1,0 +1,55 @@
+{
+  "model": "CasFT",
+  "dataset": "aps",
+  "window": 1825,
+  "seed": 44,
+  "device": "cuda",
+  "trainable_params": 387620,
+  "best_epoch": 6,
+  "wall_time_seconds": 2141.32,
+  "meta": {
+    "n_total": 45860,
+    "n_train": 32101,
+    "n_val": 6879,
+    "n_test": 6880,
+    "graph_stats": {
+      "nodes": 149935,
+      "edges": 348341
+    },
+    "prep_seconds": 94.16
+  },
+  "val_metrics": {
+    "MSLE_log2": 1.205474,
+    "MSLE_ln": 0.579174,
+    "RMSLE_log2": 1.097941,
+    "MAE_count": 14.3873,
+    "RMSE_count": 53.8378,
+    "MedAE_count": 6.5956,
+    "R2_log2": 0.438408,
+    "PCC_log2": 0.665093,
+    "MAPE_log2": 0.281084
+  },
+  "test_metrics": {
+    "MSLE_log2": 1.203598,
+    "MSLE_ln": 0.578272,
+    "RMSLE_log2": 1.097086,
+    "MAE_count": 16.975,
+    "RMSE_count": 117.2402,
+    "MedAE_count": 7.028,
+    "R2_log2": 0.419497,
+    "PCC_log2": 0.656519,
+    "MAPE_log2": 0.275117
+  },
+  "hyperparams": {
+    "epochs": 30,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ode_solver": "rk4",
+    "ode_style": "gru",
+    "interval_num": 10,
+    "diffusion_steps": 100,
+    "sampling_timesteps": 20,
+    "max_seq": 100
+  }
+}
