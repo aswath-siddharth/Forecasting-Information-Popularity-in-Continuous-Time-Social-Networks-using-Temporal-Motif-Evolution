@@ -76,16 +76,17 @@
       "dataset": "aps",
       "window": 1825,
       "seeds_completed": [
-        42
+        42,
+        43
       ],
-      "msle_log2_mean": 1.278351,
-      "msle_log2_std": 0.0,
-      "msle_ln_mean": 0.614188,
-      "r2_log2_mean": 0.383443,
-      "pcc_log2_mean": 0.645472,
-      "mae_count_mean": 17.1637,
-      "mean_wall_time_seconds": 1956.85,
-      "total_wall_time_seconds": 1956.85,
+      "msle_log2_mean": 1.2456800000000001,
+      "msle_log2_std": 0.032671000000000006,
+      "msle_ln_mean": 0.598491,
+      "r2_log2_mean": 0.39920049999999996,
+      "pcc_log2_mean": 0.6472735000000001,
+      "mae_count_mean": 17.06035,
+      "mean_wall_time_seconds": 2364.105,
+      "total_wall_time_seconds": 4728.21,
       "trainable_params": 387620
     }
   ]
