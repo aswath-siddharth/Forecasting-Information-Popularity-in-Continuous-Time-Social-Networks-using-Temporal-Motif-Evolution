@@ -130,16 +130,17 @@
       "dataset": "reddit",
       "window": 3600,
       "seeds_completed": [
-        42
+        42,
+        43
       ],
-      "msle_log2_mean": 0.623892,
-      "msle_log2_std": 0.0,
-      "msle_ln_mean": 0.299751,
-      "r2_log2_mean": 0.251698,
-      "pcc_log2_mean": 0.509808,
-      "mae_count_mean": 35.4163,
-      "mean_wall_time_seconds": 17979.72,
-      "total_wall_time_seconds": 17979.72,
+      "msle_log2_mean": 0.6283270000000001,
+      "msle_log2_std": 0.004435000000000022,
+      "msle_ln_mean": 0.3018815,
+      "r2_log2_mean": 0.2463785,
+      "pcc_log2_mean": 0.5071475000000001,
+      "mae_count_mean": 35.6939,
+      "mean_wall_time_seconds": 15430.105,
+      "total_wall_time_seconds": 30860.21,
       "trainable_params": 387620
     }
   ]
