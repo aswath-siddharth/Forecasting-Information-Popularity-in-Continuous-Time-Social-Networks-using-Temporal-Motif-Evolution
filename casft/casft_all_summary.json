@@ -26,14 +26,14 @@
         43,
         44
       ],
-      "msle_log2_mean": 2.587538,
-      "msle_log2_std": 0.08730210169673279,
-      "msle_ln_mean": 1.2431906666666666,
-      "r2_log2_mean": 0.5100226666666666,
-      "pcc_log2_mean": 0.7245673333333333,
-      "mae_count_mean": 88.1502,
-      "mean_wall_time_seconds": 3239.9666666666667,
-      "total_wall_time_seconds": 9719.9,
+      "msle_log2_mean": 2.594072666666667,
+      "msle_log2_std": 0.0854340905818957,
+      "msle_ln_mean": 1.2463299999999997,
+      "r2_log2_mean": 0.5087853333333333,
+      "pcc_log2_mean": 0.7283933333333333,
+      "mae_count_mean": 89.8882,
+      "mean_wall_time_seconds": 3695.4799999999996,
+      "total_wall_time_seconds": 11086.439999999999,
       "trainable_params": 387620
     },
     {
