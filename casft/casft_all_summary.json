@@ -94,16 +94,17 @@
       "dataset": "twitter",
       "window": 86400,
       "seeds_completed": [
-        42
+        42,
+        43
       ],
-      "msle_log2_mean": 3.220137,
-      "msle_log2_std": 0.0,
-      "msle_ln_mean": 1.547125,
-      "r2_log2_mean": -0.364592,
-      "pcc_log2_mean": 0.404273,
-      "mae_count_mean": 7.1659,
-      "mean_wall_time_seconds": 1641.24,
-      "total_wall_time_seconds": 1641.24,
+      "msle_log2_mean": 3.3626889999999996,
+      "msle_log2_std": 0.142552,
+      "msle_ln_mean": 1.6156145,
+      "r2_log2_mean": -0.425001,
+      "pcc_log2_mean": 0.4141435,
+      "mae_count_mean": 7.53645,
+      "mean_wall_time_seconds": 1143.47,
+      "total_wall_time_seconds": 2286.94,
       "trainable_params": 387620
     }
   ]
