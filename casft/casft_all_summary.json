@@ -107,6 +107,22 @@
       "mean_wall_time_seconds": 1148.0600000000002,
       "total_wall_time_seconds": 3444.1800000000003,
       "trainable_params": 387620
+    },
+    {
+      "dataset": "twitter",
+      "window": 172800,
+      "seeds_completed": [
+        42
+      ],
+      "msle_log2_mean": 4.157069,
+      "msle_log2_std": 0.0,
+      "msle_ln_mean": 1.997277,
+      "r2_log2_mean": -1.174454,
+      "pcc_log2_mean": 0.469941,
+      "mae_count_mean": 8.5029,
+      "mean_wall_time_seconds": 1086.78,
+      "total_wall_time_seconds": 1086.78,
+      "trainable_params": 387620
     }
   ]
 }
