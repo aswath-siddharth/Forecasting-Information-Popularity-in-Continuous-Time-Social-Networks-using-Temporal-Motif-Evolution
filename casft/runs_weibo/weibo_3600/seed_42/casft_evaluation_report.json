@@ -5,8 +5,8 @@
   "seed": 42,
   "device": "cuda",
   "trainable_params": 387620,
-  "best_epoch": 11,
-  "wall_time_seconds": 2903.35,
+  "best_epoch": 16,
+  "wall_time_seconds": 3312.43,
   "meta": {
     "n_total": 42188,
     "n_train": 29531,
@@ -19,26 +19,26 @@
     "prep_seconds": 84.0
   },
   "val_metrics": {
-    "MSLE_log2": 2.606004,
-    "MSLE_ln": 1.252063,
-    "RMSLE_log2": 1.614312,
-    "MAE_count": 87.7478,
-    "RMSE_count": 472.9876,
-    "MedAE_count": 12.9006,
-    "R2_log2": 0.538975,
-    "PCC_log2": 0.735854,
-    "MAPE_log2": 0.254979
+    "MSLE_log2": 2.632222,
+    "MSLE_ln": 1.264659,
+    "RMSLE_log2": 1.622412,
+    "MAE_count": 87.5494,
+    "RMSE_count": 468.9398,
+    "MedAE_count": 14.1132,
+    "R2_log2": 0.534337,
+    "PCC_log2": 0.733541,
+    "MAPE_log2": 0.261024
   },
   "test_metrics": {
-    "MSLE_log2": 2.500641,
-    "MSLE_ln": 1.201441,
-    "RMSLE_log2": 1.581342,
-    "MAE_count": 85.9578,
-    "RMSE_count": 670.3677,
-    "MedAE_count": 12.6454,
-    "R2_log2": 0.526478,
-    "PCC_log2": 0.72914,
-    "MAPE_log2": 0.246043
+    "MSLE_log2": 2.499703,
+    "MSLE_ln": 1.20099,
+    "RMSLE_log2": 1.581045,
+    "MAE_count": 86.3386,
+    "RMSE_count": 668.7115,
+    "MedAE_count": 13.6925,
+    "R2_log2": 0.526655,
+    "PCC_log2": 0.731798,
+    "MAPE_log2": 0.250805
   },
   "hyperparams": {
     "epochs": 30,
