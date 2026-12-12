@@ -71,6 +71,22 @@
       "mean_wall_time_seconds": 1380.6200000000001,
       "total_wall_time_seconds": 4141.860000000001,
       "trainable_params": 387620
+    },
+    {
+      "dataset": "aps",
+      "window": 1825,
+      "seeds_completed": [
+        42
+      ],
+      "msle_log2_mean": 1.278351,
+      "msle_log2_std": 0.0,
+      "msle_ln_mean": 0.614188,
+      "r2_log2_mean": 0.383443,
+      "pcc_log2_mean": 0.645472,
+      "mae_count_mean": 17.1637,
+      "mean_wall_time_seconds": 1956.85,
+      "total_wall_time_seconds": 1956.85,
+      "trainable_params": 387620
     }
   ]
 }
