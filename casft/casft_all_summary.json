@@ -40,16 +40,17 @@
       "dataset": "weibo",
       "window": 7200,
       "seeds_completed": [
-        42
+        42,
+        43
       ],
-      "msle_log2_mean": 2.280514,
-      "msle_log2_std": 0.0,
-      "msle_ln_mean": 1.09568,
-      "r2_log2_mean": 0.544346,
-      "pcc_log2_mean": 0.738855,
-      "mae_count_mean": 54.2223,
-      "mean_wall_time_seconds": 3308.22,
-      "total_wall_time_seconds": 3308.22,
+      "msle_log2_mean": 2.379604,
+      "msle_log2_std": 0.0990899999999999,
+      "msle_ln_mean": 1.143288,
+      "r2_log2_mean": 0.5245474999999999,
+      "pcc_log2_mean": 0.734246,
+      "mae_count_mean": 55.7505,
+      "mean_wall_time_seconds": 3282.575,
+      "total_wall_time_seconds": 6565.15,
       "trainable_params": 387620
     }
   ]
