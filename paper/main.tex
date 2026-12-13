@@ -365,6 +365,70 @@ Because the output layer is zero-initialized and $\sigma(-4.0) \approx 0.018$, t
 \paragraph{Parameter footprint.}
 The core attentive BiGRU comprises 30 parameters in LayerNorm, 31,104 in the bidirectional GRU, 8,321 in the additive attention scorer, and 10,369 in the regression head (49,824 parameters total). Adding the gated parent prior brings the full architecture to exactly \textbf{49,906 trainable parameters}, independent of the number of users or papers in the network.
 
+\section{Experimental Setup}
+
+We evaluate CasMotif across four real-world cascade datasets from distinct domains under a unified chronological, zero-leakage protocol.
+
+\begin{table*}[t]
+\centering
+\caption{Statistics of the four real-world cascade benchmarks under the unified chronological 70/15/15 split ($10 \le N(T_o) \le 1{,}000$).}
+\label{tab:datasets}
+\footnotesize
+\begin{tabular}{@{}lllrrrrl@{}}
+\toprule
+Dataset & Domain & Obs.\ Window $T_o$ & Horizon $T_p$ & Train & Val & Test & Target / Filter Notes \\
+\midrule
+\multirow{3}{*}{Sina Weibo} & \multirow{3}{*}{Microblog}
+  & 15 min (900s) & 24 h & 16,509 & 3,538 & 3,538 & DeepHawkes filters (08:00--18:59 CST) \\
+& & 1 h (3,600s) & 24 h & 29,530 & 6,328 & 6,328 & Mean 61.7 events/cascade \\
+& & 2 h (7,200s) & 24 h & 35,402 & 7,586 & 7,587 & Mean 67.5 events/cascade \\
+\midrule
+\multirow{2}{*}{Twitter} & \multirow{2}{*}{Microblog}
+  & 1 d (86,400s) & 15 d & 13,759 & 2,948 & 2,949 & 88,440 raw cascades, 12.5M events \\
+& & 2 d (172,800s) & 15 d & 17,218 & 3,690 & 3,690 & Heavy chronological shift on test \\
+\midrule
+\multirow{2}{*}{APS} & \multirow{2}{*}{Citations}
+  & 3 y (1,095 d) & 20 y & 18,590 & 3,984 & 3,984 & Pre-1997 filter (616k papers, 7.95M cites) \\
+& & 5 y (1,825 d) & 20 y & 32,102 & 6,880 & 6,880 & Un-truncated 20-year citation horizon \\
+\midrule
+\multirow{3}{*}{Reddit} & \multirow{3}{*}{Discussion}
+  & 15 min (900s) & 24 h & 23,485 & 5,032 & 5,034 & 4,050 subreddits, 1.2M posts scanned \\
+& & 1 h (3,600s) & 24 h & 172,362 & 36,934 & 36,936 & 246,232 cascades; 200-comment cap \\
+& & 2 h (7,200s) & 24 h & 354,713 & 76,009 & 76,011 & 506,733 cascades; 200-comment cap \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Datasets and Zero-Leakage Protocol}
+
+Table~\ref{tab:datasets} summarizes all four datasets. Every dataset is sorted strictly by root publication time $t_0$ and split chronologically into 70\% train, 15\% validation, and 15\% test sets so that every test cascade originates after all training cascades and no cascade ever crosses splits. All feature scalers, user vocabularies, parent priors, and global graph structures are fitted exclusively on the training split.
+
+\begin{itemize}
+  \item \textbf{Sina Weibo~\cite{cao2017deephawkes}:} Contains 119,313 microblog cascades posted on June 1, 2016 with timestamped retweet paths. Following the released DeepHawkes preprocessing, we retain posts published between 08:00 and 18:59 Beijing time, drop malformed node IDs ($-1$), keep cascades with $10 \le N(T_o) \le 1{,}000$, and predict the 24-hour increment at $T_o \in \{1\text{h}, 2\text{h}\}$ as well as an ultra-early $T_o = 15\text{ min}$ window.
+  \item \textbf{Twitter~\cite{weng2013virality}:} Comprises 88,440 retweet/hashtag cascades and 12.5M interaction events. Using the same size filter ($10 \le N(T_o) \le 1{,}000$), we evaluate $T_o \in \{1\text{d}, 2\text{d}\}$ with a 15-day prediction horizon ($T_p = 15\text{d}$).
+  \item \textbf{APS Citations:} Built from the American Physical Society citation corpus (616,316 papers, 7.95M directed citations). We filter to papers published before 1997 so every paper has an un-truncated 20-year horizon ($T_p = 20\text{y}$) and evaluate observation windows $T_o \in \{3\text{y}, 5\text{y}\}$.
+  \item \textbf{Multi-Subreddit Reddit:} A large-scale comment-cascade benchmark collected from 1,200,698 submissions spanning 4,050 subreddits across 13 topical categories, filtering out deleted/bot accounts and keeping threads with $10 \le N(T_o) \le 1{,}000$ for $T_p = 24\text{h}$ at $T_o \in \{15\text{m}, 1\text{h}, 2\text{h}\}$. Because scraped threads are capped at roughly 200 comments ($\max \Delta P = 191$), target variance is smaller than on Sina Weibo; every baseline faces the exact same cap and splits.
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+
+Our primary metric is base-2 MSLE (Eq.~\ref{eq:msle}), matching the training loss and the standard convention used in DeepCas~\cite{li2017deepcas} and CasSubTS~\cite{wang2025cassubts}. Note that natural-log MSLE values are smaller by a constant factor $(\ln 2)^2 \approx 0.4805$, so we always specify the logarithm base explicitly. Alongside $\text{MSLE}_{\log_2}$, we report $\text{RMSLE}_{\log_2}$, $\text{MSLE}_{\ln}$, coefficient of determination ($R^2_{\log_2}$), Pearson correlation ($\text{PCC}_{\log_2}$), and raw-count mean and median absolute errors (MAE, MedAE). All main benchmarks and ablations are averaged across three fixed random seeds ($42, 43, 44$) and reported as mean $\pm$ sample standard deviation, with paired two-sided $t$-tests and Wilcoxon signed-rank tests computed over identical test cascades.
+
+\subsection{Baselines}
+
+We compare CasMotif against a non-learned \textbf{Mean Baseline} (predicting the training-set mean of $y$) and five widely cited deep cascade predictors re-trained from scratch on the exact same chronological splits, targets, and three seeds:
+\begin{itemize}
+  \item \textbf{DeepCas~\cite{li2017deepcas}:} Random-walk path sampling over cascade graphs encoded via a bidirectional GRU and learned path/node attention (44.3M--92.2M parameters on Reddit).
+  \item \textbf{DeepHawkes~\cite{cao2017deephawkes}:} Path-level RNN retaining user influence embeddings, self-excitation, and nonparametric time-decay kernels (3.7M--44.3M total parameters depending on vocabulary size).
+  \item \textbf{CasCN~\cite{chen2019cascn}:} Temporal graph convolution over sequences of sub-cascade snapshots followed by an LSTM (35,623 parameters).
+  \item \textbf{CasFlow~\cite{xu2021casflow}:} Hierarchical global-local cascade representation using SVD/spectral graph embeddings and normalizing flows (353,621 parameters).
+  \item \textbf{CasSubTS~\cite{wang2025cassubts}:} Recent graph-based predictor fusing dynamic subgraph sampling, multi-head graph attention, and a bidirectional GRU (153,970 parameters).
+\end{itemize}
+
+\subsection{Training and Implementation Details}
+
+All models are implemented in PyTorch and trained under an identical training setup on a single NVIDIA GeForce RTX 4070 Laptop GPU (8GB VRAM, 16GB system RAM, Intel Core i7): AdamW~\cite{loshchilov2019adamw} with learning rate $10^{-3}$, weight decay $10^{-4}$, batch size 64, gradient-norm clipping at 1.0, \texttt{ReduceLROnPlateau} (halving the learning rate after 3 epochs without validation improvement), maximum 60 epochs, and early stopping with patience 8, restoring the checkpoint with lowest validation $\text{MSLE}_{\log_2}$. To minimize padding waste, CasMotif uses a length-grouped batch sampler and packed recurrent sequences.
+
 
 \bibliographystyle{abbrv}
 \bibliography{references}
