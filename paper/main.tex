@@ -429,6 +429,123 @@ We compare CasMotif against a non-learned \textbf{Mean Baseline} (predicting the
 
 All models are implemented in PyTorch and trained under an identical training setup on a single NVIDIA GeForce RTX 4070 Laptop GPU (8GB VRAM, 16GB system RAM, Intel Core i7): AdamW~\cite{loshchilov2019adamw} with learning rate $10^{-3}$, weight decay $10^{-4}$, batch size 64, gradient-norm clipping at 1.0, \texttt{ReduceLROnPlateau} (halving the learning rate after 3 epochs without validation improvement), maximum 60 epochs, and early stopping with patience 8, restoring the checkpoint with lowest validation $\text{MSLE}_{\log_2}$. To minimize padding waste, CasMotif uses a length-grouped batch sampler and packed recurrent sequences.
 
+\section{Experimental Results}
+
+\subsection{Overall Cross-Dataset Performance}
+
+Table~\ref{tab:master} presents the primary $\text{MSLE}_{\log_2}$ results for all six models across all four datasets and eight standard observation windows (mean $\pm$ std over seeds 42, 43, and 44).
+
+% Master Cross-Dataset Table (matching DeepCas Table 2 prominence)
+\begin{table*}[t]
+\centering
+\caption{Master cross-dataset benchmark measured by $\text{MSLE}_{\log_2}$ (lower is better; mean $\pm$ std over 3 seeds: 42, 43, 44) under strictly chronological 70/15/15 splits with zero leakage. Bold marks the best learned model per track; underline marks second best.}
+\label{tab:master}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{2}{c}{Sina Weibo} & \multicolumn{2}{c}{Twitter} & \multicolumn{2}{c}{APS Citations} & \multicolumn{2}{c}{Reddit} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & 1h (3,600s) & 2h (7,200s) & 1d (86.4ks) & 2d (172.8ks) & 3y (1,095d) & 5y (1,825d) & 1h (3,600s) & 2h (7,200s) \\
+\midrule
+Mean Baseline & 5.2825 & 5.0051 & 2.3610 & 1.9120 & 2.4251 & 2.4484 & 0.8342 & 1.1424 \\
+\midrule
+DeepCas~\cite{li2017deepcas} & 2.9785$\pm$0.046 & 2.7287$\pm$0.042 & 6.8688$\pm$0.396 & 7.6951$\pm$0.316 & 1.8725$\pm$0.248 & 1.6324$\pm$0.308 & 1.5489$\pm$0.300 & 2.2287$\pm$0.320 \\
+DeepHawkes~\cite{cao2017deephawkes} & 2.6167$\pm$0.078 & 2.2707$\pm$0.049 & 4.5190$\pm$0.067 & 3.6550$\pm$0.055 & 2.0279$\pm$0.018 & 1.4651$\pm$0.010 & \underline{0.7149$\pm$0.010} & \underline{0.8630$\pm$0.024} \\
+CasCN~\cite{chen2019cascn} & 2.5682$\pm$0.074 & 2.4769$\pm$0.060 & 3.6905$\pm$0.175 & 3.2301$\pm$0.461 & 1.4456$\pm$0.055 & 1.3204$\pm$0.015 & 0.7485$\pm$0.024 & 0.9408$\pm$0.079 \\
+CasFlow~\cite{xu2021casflow} & 2.3054$\pm$0.059 & 2.2496$\pm$0.031 & \underline{3.2265$\pm$0.340} & 2.9835$\pm$0.091 & \textbf{1.2527$\pm$0.017} & 1.2122$\pm$0.009 & 0.8389$\pm$0.076 & 1.0492$\pm$0.028 \\
+CasSubTS~\cite{wang2025cassubts} & \underline{1.9864$\pm$0.021} & \underline{1.8614$\pm$0.020} & 3.3076$\pm$0.157 & \underline{2.8869$\pm$0.124} & \underline{1.2766$\pm$0.037} & \textbf{1.1895$\pm$0.011} & 0.7711$\pm$0.023 & 0.8696$\pm$0.027 \\
+\midrule
+\textbf{CasMotif (ours)} & \textbf{1.9446$\pm$0.007} & \textbf{1.8086$\pm$0.026} & \textbf{3.0450$\pm$0.071} & \textbf{2.6150$\pm$0.201} & 1.2773$\pm$0.026 & \underline{1.1963$\pm$0.002} & \textbf{0.6224$\pm$0.006} & \textbf{0.7136$\pm$0.005} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Four findings stand out across the eight evaluation tracks:
+
+\begin{enumerate}
+  \item \textbf{Consistent lead across all three social platforms:} The base 49,824-parameter CasMotif achieves the lowest error among all learned models on all six social tracks: Sina Weibo 1h ($1.9446$ vs.\ $1.9864$ for CasSubTS and $2.6167$ for DeepHawkes, a 25.7\% reduction over DeepHawkes), Sina Weibo 2h ($1.8086$ vs.\ $1.8614$), Twitter 1d ($3.0450$ vs.\ $3.2265$ for CasFlow and $4.5190$ for DeepHawkes; paired $t=-13.74$, $p=1.08\times 10^{-41}$ vs.\ DeepHawkes), Twitter 2d ($2.6150$ vs.\ $2.8869$), Reddit 1h ($0.6224$ vs.\ $0.7149$, a 12.9\% reduction over the runner-up), and Reddit 2h ($0.7136$ vs.\ $0.8630$, a 17.3\% reduction).
+  \item \textbf{Why node-ID models collapse under chronological splits:} DeepCas and DeepHawkes tie capacity to per-node lookup tables. On Reddit 1h, DeepHawkes builds an 885,488-user vocabulary (44.30M parameters), yet only \textbf{26.9\%} of test-set user tokens were ever seen during training (compared with 94.3\% in train). DeepCas (44.3M--92.2M parameters) fails to generalize across chronological splits on Reddit ($R^2 < 0$) and Twitter ($6.87$--$7.70$ MSLE). On APS citations, DeepHawkes allocates 3.74M--6.13M parameters to paper embeddings and suffers heavy-tail count explosions ($\text{MAE} > 10^4$), whereas CasMotif stays bounded ($\text{MedAE} = 6.3$--$11.1$ citations).
+  \item \textbf{Strong parity on scientific citations, improved further by the gated prior:} On APS 3y and 5y, the identity-free base CasMotif sits within $0.0068$ of CasSubTS at 5y ($1.1963$ vs.\ $1.1895$) and within $0.0246$ of CasFlow at 3y ($1.2773$ vs.\ $1.2527$) using $3.1\times$ to $7.1\times$ fewer parameters. Moreover, as Section~\ref{sec:ablations} shows, adding the 82-parameter gated training-only parent prior (49,906 parameters total) lowers APS 3y MSLE to \textbf{$1.1912 \pm 0.0053$}, surpassing every baseline in Table~\ref{tab:master}, and further improves Twitter 1d to \textbf{$2.8711 \pm 0.1581$}.
+  \item \textbf{Note on Twitter chronological shift:} On Twitter, every neural model sits above the static Mean Baseline on raw test MSLE ($2.361$ at 1d, $1.912$ at 2d) because later chronological cascades exhibit a downward shift in post-window retweet volume relative to earlier training cascades. Even under that distribution shift, CasMotif suffers far less degradation than every competing deep architecture and cuts error by 32.6\% (1d) and 28.5\% (2d) relative to DeepHawkes.
+\end{enumerate}
+
+\subsection{Computational Efficiency and Runtime Analysis}
+
+Beyond accuracy, deployment in live social streams depends heavily on training cost and memory footprint. Table~\ref{tab:reddit_full} reports full multi-metric accuracy alongside wall-clock GPU training times across all six runs (3 seeds $\times$ 2 windows) on the largest benchmark, Reddit (246k cascades at 1h; 507k cascades at 2h), executed on identical hardware (NVIDIA RTX 4070 Laptop GPU). Figure~\ref{fig:runtime} visualizes the total GPU runtime gap.
+
+\begin{table*}[t]
+\centering
+\caption{Complete evaluation metrics and wall-clock GPU training time on the Reddit benchmark (36,936 test cascades at 1h; 76,011 at 2h; identical RTX 4070 GPU, AdamW, batch size 64, 3 seeds).}
+\label{tab:reddit_full}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+Window & Model & Params & $\text{MSLE}_{\log_2}\!\downarrow$ & $\text{RMSLE}_{\log_2}\!\downarrow$ & $\text{MSLE}_{\ln}\!\downarrow$ & $R^2_{\log_2}\!\uparrow$ & $\text{PCC}_{\log_2}\!\uparrow$ & MedAE$\downarrow$ & MAE$\downarrow$ & GPU Time (3 seeds) \\
+\midrule
+\multirow{6}{*}{1h (3,600s)}
+ & \textbf{CasMotif (ours)} & \textbf{49,824} & \textbf{0.6224$\pm$0.006} & \textbf{0.7889} & \textbf{0.2990} & \textbf{+0.2536} & \textbf{+0.5096} & \textbf{32.72} & \textbf{36.77} & \textbf{17.5 min} \\
+ & DeepHawkes & 44.3M & 0.7149$\pm$0.010 & 0.8455 & 0.3435 & +0.1427 & +0.4251 & 34.15 & 38.14 & 45.4 min \\
+ & CasCN & 35,623 & 0.7485$\pm$0.024 & 0.8650 & 0.3596 & +0.1024 & +0.3549 & 38.37 & 43.27 & 64.3 min \\
+ & CasSubTS & 153,970 & 0.7711$\pm$0.023 & 0.8780 & 0.3705 & +0.0752 & +0.3589 & 36.98 & 43.02 & 56.8 min \\
+ & CasFlow & 353,621 & 0.8389$\pm$0.076 & 0.9150 & 0.4031 & $-$0.0061 & +0.3467 & 38.19 & 43.84 & 78.0 min \\
+ & DeepCas & 44.3M--92.2M & 1.5489$\pm$0.300 & 1.2385 & 0.7442 & $-$0.8575 & $-$0.0328 & 53.74 & 57.13 & 57.1 min \\
+\midrule
+\multirow{6}{*}{2h (7,200s)}
+ & \textbf{CasMotif (ours)} & \textbf{49,824} & \textbf{0.7136$\pm$0.005} & \textbf{0.8448} & \textbf{0.3429} & \textbf{+0.3753} & \textbf{+0.6176} & \textbf{24.03} & \textbf{30.27} & \textbf{29.9 min} \\
+ & DeepHawkes & 44.3M+ & 0.8630$\pm$0.024 & 0.9289 & 0.4147 & +0.2446 & +0.5400 & 27.47 & 32.48 & 189.2 min \\
+ & CasSubTS & 153,970 & 0.8696$\pm$0.027 & 0.9324 & 0.4178 & +0.2388 & +0.5095 & 26.35 & 33.53 & 160.3 min \\
+ & CasCN & 35,623 & 0.9408$\pm$0.079 & 0.9690 & 0.4520 & +0.1765 & +0.5027 & 27.74 & 41.11 & 240.5 min \\
+ & CasFlow & 353,621 & 1.0492$\pm$0.028 & 1.0242 & 0.5041 & +0.0816 & +0.4869 & 24.70 & 35.30 & 177.0 min \\
+ & DeepCas & 44.3M--92.2M & 2.2287$\pm$0.320 & 1.4889 & 1.0708 & $-$0.9508 & $-$0.0677 & 48.11 & 51.71 & 120.4 min \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+CasMotif completes all six Reddit runs in just \textbf{47.4 minutes} combined (17.5 min at 1h; 29.9 min at 2h). Competing architectures require between \textbf{2h 57m} (DeepCas, $3.74\times$ slower) and \textbf{5h 05m} (CasCN, $6.43\times$ slower), with CasSubTS taking 3h 37m ($4.58\times$ slower), DeepHawkes 3h 54m ($4.95\times$ slower), and CasFlow 4h 15m ($5.38\times$ slower). Even though CasCN has slightly fewer trainable weights (35,623), running spectral graph convolutions over sequences of sparse sub-cascade snapshots dominates wall-clock runtime. Decoupling causal motif extraction onto CPU once during preprocessing eliminates this GPU graph-sampling bottleneck completely.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  bar shift=0pt,
+  width=0.96\columnwidth,
+  height=4.7cm,
+  bar width=9pt,
+  xlabel={Total GPU Training Time across 6 Reddit Runs (minutes)},
+  xlabel style={font=\scriptsize},
+  symbolic y coords={CasCN,CasFlow,DeepHawkes,CasSubTS,DeepCas,CasMotif},
+  ytick=data,
+  yticklabel style={font=\scriptsize\bfseries},
+  xticklabel style={font=\scriptsize},
+  xmin=0, xmax=355,
+  nodes near coords,
+  nodes near coords style={font=\scriptsize},
+  point meta=explicit symbolic,
+  grid=major,
+  xmajorgrids=true,
+  ymajorgrids=false,
+  axis lines*=left,
+  enlarge y limits=0.14
+]
+\addplot[fill=casblue!75, draw=casblue] coordinates {
+  (304.8,CasCN) [304.8m (6.4$\times$)]
+  (255.0,CasFlow) [255.0m (5.4$\times$)]
+  (234.6,DeepHawkes) [234.6m (5.0$\times$)]
+  (217.1,CasSubTS) [217.1m (4.6$\times$)]
+  (177.5,DeepCas) [177.5m (3.7$\times$)]
+};
+\addplot[fill=casteal!85, draw=casteal] coordinates {
+  (47.4,CasMotif) [47.4m (1.0$\times$)]
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Total wall-clock GPU training time on Reddit (sum of 3 seeds at 1h and 3 seeds at 2h on an RTX 4070). CasMotif trains $3.7\times$ to $6.4\times$ faster while achieving the best error across all metrics.}
+\label{fig:runtime}
+\end{figure}
+
 
 \bibliographystyle{abbrv}
 \bibliography{references}
