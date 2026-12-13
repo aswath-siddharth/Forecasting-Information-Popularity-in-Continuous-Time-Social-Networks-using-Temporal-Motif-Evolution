@@ -131,16 +131,17 @@
       "window": 3600,
       "seeds_completed": [
         42,
-        43
+        43,
+        44
       ],
-      "msle_log2_mean": 0.6283270000000001,
-      "msle_log2_std": 0.004435000000000022,
-      "msle_ln_mean": 0.3018815,
-      "r2_log2_mean": 0.2463785,
-      "pcc_log2_mean": 0.5071475000000001,
-      "mae_count_mean": 35.6939,
-      "mean_wall_time_seconds": 15430.105,
-      "total_wall_time_seconds": 30860.21,
+      "msle_log2_mean": 0.6257673333333335,
+      "msle_log2_std": 0.005120215186450257,
+      "msle_ln_mean": 0.3006516666666667,
+      "r2_log2_mean": 0.24944833333333336,
+      "pcc_log2_mean": 0.5076916666666668,
+      "mae_count_mean": 35.69193333333333,
+      "mean_wall_time_seconds": 15064.383333333333,
+      "total_wall_time_seconds": 45193.15,
       "trainable_params": 387620
     }
   ]
