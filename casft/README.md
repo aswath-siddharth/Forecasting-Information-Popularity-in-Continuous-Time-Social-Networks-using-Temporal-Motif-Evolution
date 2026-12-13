@@ -17,10 +17,10 @@ Pure-PyTorch 2.5 port of **CasFT** (*Spatio-Temporal Diffusion & Neural ODEs for
 python run_all_casft.py
 ```
 
-By default, every completed `(dataset, window, seed)` run is automatically committed locally to `casft-all-benchmarks` and updates its per-dataset local branch (`casft-weibo`, `casft-aps`, `casft-twitter`, `casft-reddit`) **without pushing to GitHub**. You can push everything later whenever you want:
+By default, every completed `(dataset, window, seed)` run is automatically committed locally to **`casft-all-benchmarks`** **without pushing to GitHub**. You can push everything on that single branch whenever you want:
 
 ```bash
-git push -u origin casft-all-benchmarks casft-weibo casft-aps casft-twitter casft-reddit
+git push -u origin casft-all-benchmarks
 ```
 
 ### Useful Options

@@ -146,14 +146,14 @@ def main() -> None:
     p.add_argument("--max-cascades", type=int, default=0)
     p.add_argument("--force", action="store_true")
     p.add_argument("--no-local-commit", action="store_true", help="Disable automatic per-run local git commits.")
-    p.add_argument("--no-dataset-branches", action="store_true", help="Do not update per-dataset local branches (casft-<dataset>).")
-    p.add_argument("--push", action="store_true", help="Push local branches to origin after all runs finish (off by default).")
+    p.add_argument("--dataset-branches", action="store_true", help="Also create/update per-dataset local branches (casft-<dataset>).")
+    p.add_argument("--push", action="store_true", help="Push branch to origin after all runs finish (off by default).")
     p.add_argument("--branch", default="casft-all-benchmarks")
     args = p.parse_args()
 
     root = Path(args.root).resolve()
     local_commit = not args.no_local_commit
-    update_ds_branches = not args.no_dataset_branches
+    update_ds_branches = bool(args.dataset_branches)
 
     # Ensure we are on args.branch if local commits are enabled
     if local_commit:
