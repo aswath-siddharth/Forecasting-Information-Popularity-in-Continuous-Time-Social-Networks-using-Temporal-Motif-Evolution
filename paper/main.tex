@@ -291,6 +291,80 @@ Algorithm~\ref{alg:causal} summarizes the causal extraction pass for one cascade
 \end{algorithmic}
 \end{algorithm}
 
+\subsection{Event-Level Structural, Temporal, and Dormancy Features}
+
+Table~\ref{tab:features} lists all 15 event-level descriptors. Beyond the five Milo motif flags (columns 0--4), each event captures three complementary views of cascade growth:
+\begin{itemize}
+  \item \textbf{Structural position (cols.\ 5, 6, 7, 11, 13):} depth $d_i$ of adopter $v_i$, parent out-degree $|\mathcal{N}^+(u_i)|$, current unique node count $|V|$, running descendant count in the sub-cascade rooted at $u_i$, and cumulative prior event index.
+  \item \textbf{Temporal pacing and parent response delay (cols.\ 8, 12, 14):} elapsed time from root $t_i$, inter-arrival gap $t_i - t_{i-1}$, and parent activation delay $\Delta t_{\text{parent},i} = t_i - \min \mathcal{H}(u_i)$, measuring how quickly parent $u_i$ generated this adoption after first entering the cascade.
+  \item \textbf{User dormancy and reactivation (cols.\ 9, 10):} for an actor $v_i$ with earlier appearances $\mathcal{H}(v_i)$ in the cascade, idle time is $T_{\text{idle},i} = t_i - \max\{t \in \mathcal{H}(v_i) : t < t_i\}$ and the reactivation flag is $I_{\text{react},i} = \mathbf{1}[T_{\text{idle},i} > 300\,\text{s}]$; first-time participants receive $T_{\text{idle},i} = t_i$ and $I_{\text{react},i} = 0$.
+\end{itemize}
+
+All nine unbounded numeric columns (5--8, 10--14) undergo $\log(1 + \max(0, x))$ compression followed by z-score standardization whose mean and variance are fitted \emph{exclusively} on the training split to prevent any test leakage.
+
+\begin{table}[t]
+\centering
+\caption{Fifteen causal event-level features computed from $G_{i^-}$ per interaction. Scaled numeric columns use $\log(1+x)$ plus train-only z-score standardization.}
+\label{tab:features}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}clXc@{}}
+\toprule
+\# & Feature & Definition & Scaled \\
+\midrule
+0--4 & Milo-5 motifs & Broadcast, Convergence, Seq./FF, 4-Node Co-Adopt., Mutual (Eq.~\ref{eq:motifs}) & no \\
+5 & Tree depth & Propagation depth $d_i$ of node $v_i$ & yes \\
+6 & Parent out-deg. & Outgoing degree $|\mathcal{N}^+(u_i)|$ in $G_{i^-}$ & yes \\
+7 & Node count & Unique cascade nodes $|V|$ after insert & yes \\
+8 & Time from root & Elapsed time $t_i$ since $t_0$ & yes \\
+9 & Reactivation & Dormancy flag $I_{\text{react},i} = \mathbf{1}[T_{\text{idle},i} > 300\text{s}]$ & no \\
+10 & Idle time & Time since $v_i$'s last appearance $T_{\text{idle},i}$ & yes \\
+11 & Descendants & Edges in sub-cascade rooted at $u_i$ & yes \\
+12 & Parent delay & $\Delta t_{\text{parent},i} = t_i - \min\mathcal{H}(u_i)$ & yes \\
+13 & Cumul.\ prior & Number of observed entries before $e_i$ & yes \\
+14 & Inter-arrival & Gap $t_i - t_{i-1}$ from previous event & yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Attentive Recurrent Encoder and Gated Parent Prior}
+
+Given the scaled event sequence $X = [\mathbf{x}_1, \dots, \mathbf{x}_K]^\top \in \mathbb{R}^{K \times 15}$ for a cascade, CasMotif first applies Layer Normalization~\cite{ba2016layer}, $\tilde{\mathbf{x}}_i = \mathrm{LN}(\mathbf{x}_i)$, and passes the packed variable-length sequence through a single-layer bidirectional GRU~\cite{cho2014gru} with hidden dimension $D = 64$ in each direction:
+\begin{equation}
+  \mathbf{h}_i = \big[\,\overrightarrow{\mathrm{GRU}}(\tilde{\mathbf{x}}_{1:i})\,;\,\overleftarrow{\mathrm{GRU}}(\tilde{\mathbf{x}}_{i:K})\,\big] \in \mathbb{R}^{128}.
+  \label{eq:bigru}
+\end{equation}
+Because every event in $X$ lies strictly inside $[0, T_o)$, the backward pass only reads events already observed at forecast time, letting early events be contextualized by whether later activity accelerated or died down.
+
+Rather than taking only the final hidden state or paying $O(K^2)$ cost for full self-attention, we aggregate $\{\mathbf{h}_i\}_{i=1}^{K}$ using linear-time additive attention pooling~\cite{bahdanau2015neural}:
+\begin{equation}
+  s_i = \mathbf{w}_2^\top \tanh(\mathbf{W}_1 \mathbf{h}_i + \mathbf{b}_1) + b_2, \quad
+  \alpha_i = \frac{\exp(s_i)}{\sum_{k=1}^{K}\exp(s_k)},
+  \label{eq:attn}
+\end{equation}
+with $\mathbf{W}_1 \in \mathbb{R}^{64 \times 128}$ and padded positions masked to $-10^4$ before softmax. The cascade context vector $\mathbf{c} = \sum_{i=1}^{K}\alpha_i \mathbf{h}_i \in \mathbb{R}^{128}$ passes through a 3-layer bottleneck MLP ($128 \to 64 \to 32 \to 1$, ReLU activations, dropout $0.3$):
+\begin{equation}
+  \hat{y}_{\text{seq}} = \mathbf{w}_5^\top \mathrm{ReLU}\!\big(\mathbf{W}_4\,\mathrm{Dropout}(\mathrm{ReLU}(\mathbf{W}_3 \mathbf{c} + \mathbf{b}_3)) + \mathbf{b}_4\big) + b_5.
+  \label{eq:head}
+\end{equation}
+We initialize the output bias $b_5$ to the training-set mean of $y$, so early optimization focuses immediately on residual variance rather than target scale.
+
+\paragraph{Gated training-only parent prior.}
+Purely identity-free models avoid cold-start collapse, yet in domains like scientific citations, knowing whether early citing venues or parent authors have historically appeared often in the training corpus adds useful macroscopic context. To capture this signal without massive per-user embedding tables, we count each parent's historical frequency $c_{\text{train}}(u)$ strictly over the training split and summarize every cascade's parent list $\mathcal{P}_m$ by a 3-dimensional vector:
+\begin{equation}
+  \mathbf{z}_{\text{prior},m} = \Big[\,\overline{\log(1\!+\!c_{\text{train}}(u))},\ \max_{u\in\mathcal{P}_m}\log(1\!+\!c_{\text{train}}(u)),\ \rho_{\text{seen}}\,\Big]^\top,
+  \label{eq:zprior}
+\end{equation}
+where $\rho_{\text{seen}}$ is the fraction of parents observed in training. The first two entries are standardized using training statistics. A tiny 2-layer residual branch $\mathrm{MLP}_{\text{prior}}$ ($3 \to 16 \to 1$, GELU, dropout $0.5$, zero-initialized output layer) modulates the sequence prediction via a scalar learnable gate $g_{\text{prior}}$ initialized to $-4.0$:
+\begin{equation}
+  \hat{y}_m = \hat{y}_{\text{seq},m} + \sigma(g_{\text{prior}}) \cdot \mathrm{MLP}_{\text{prior}}(\mathbf{z}_{\text{prior},m}).
+  \label{eq:prior}
+\end{equation}
+Because the output layer is zero-initialized and $\sigma(-4.0) \approx 0.018$, the prior branch activates only when validation gradients confirm genuine predictive value and costs just 82 extra parameters.
+
+\paragraph{Parameter footprint.}
+The core attentive BiGRU comprises 30 parameters in LayerNorm, 31,104 in the bidirectional GRU, 8,321 in the additive attention scorer, and 10,369 in the regression head (49,824 parameters total). Adding the gated parent prior brings the full architecture to exactly \textbf{49,906 trainable parameters}, independent of the number of users or papers in the network.
+
 
 \bibliographystyle{abbrv}
 \bibliography{references}
