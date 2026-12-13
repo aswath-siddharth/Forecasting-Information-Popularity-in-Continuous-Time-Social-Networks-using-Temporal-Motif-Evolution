@@ -622,7 +622,17 @@ Several clear insights emerge from the ablations:
   \item \textbf{Domain-specific motif sensitivity:} On Twitter 1d, removing all five motifs hurts ($+0.0535$) and dropping the Mutual motif hurts ($+0.0351$, $p = 0.011$), whereas pruning sparser individual cues (such as 4-node co-adoption or idle time) slightly reduces variance under Twitter's heavy chronological distribution shift. This highlights an encouraging property of CasMotif's explicit design: practitioners can inspect and prune individual structural cues per platform rather than treating the graph encoder as a black box.
 \end{itemize}
 
+\section{Discussion and Conclusion}
 
+We presented CasMotif, a compact end-to-end sequence architecture that predicts information cascade growth from streaming causal temporal motifs. By checking five generalized directed Milo motif groups strictly on the pre-insertion graph state $G_{i^-}$ and pairing them with structural position, parent response delay, inter-event gaps, and user dormancy, CasMotif converts a growing cascade graph into an interpretable 15-dimensional event stream with zero look-ahead. A single-layer bidirectional GRU with linear-time additive attention pooling and a tiny gated residual over a training-only parent prior predicts the log popularity increment with fewer than 50,000 parameters and no graph convolutions or user-ID embedding tables.
+
+Across four real-world datasets spanning microblogs, discussion threads, and scientific citations under strict chronological splits, CasMotif beats or matches five strong deep baselines (DeepCas, DeepHawkes, CasCN, CasFlow, and CasSubTS) while training 3.7 to 6.4 times faster on controlled GPU runtime benchmarks and retaining strong accuracy even at a 15-minute ultra-early observation window.
+
+Our study also carries two broader implications for cascade research. First, separating explicit local motif tracking from neural sequence modeling avoids the heavy computational tax and cold-start fragility of dynamic GNNs and large user-embedding tables. Much of the predictive signal that multi-layer graph attention networks try to recover implicitly is already captured by watching five directed motif families unfold in continuous time. Second, honest cross-domain evaluation exposes failure modes hidden by single-dataset random splits: chronological distribution shift on Twitter and low known-user overlap on Reddit (26.9\%) severely hurt identity-bound predictors, whereas identity-invariant causal motifs paired with a lightly gated training-only prior remain stable.
+
+Several limitations point directly to future work. First, our Reddit benchmark carries a 200-comment scraping cap that compresses upper-tail popularity variance relative to Sina Weibo; testing on uncapped long-tail discussion forums is an important next step. Second, none of our four benchmarks incorporates post text, media, or cross-cascade user histories; combining CasMotif's lightweight causal motif stream with compact text encoders or cross-cascade context could further improve early forecasts. Finally, exploring adaptive motif selection across platforms, where sparse motifs under strong temporal shift are automatically down-weighted, remains an appealing direction for making causal motif models even more general.
+
+\balance
 \bibliographystyle{abbrv}
 \bibliography{references}
 
