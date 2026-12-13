@@ -92,6 +92,205 @@ At the same time, two methodological findings warn against relying on static mot
 
 Separately, continuous-time dynamic graph networks such as DyRep~\cite{trivedi2019dyrep}, JODIE~\cite{kumar2019jodie}, TGAT~\cite{xu2020tgat}, and TGN~\cite{rossi2020tgn} update latent node memories or compute time-encoded neighborhood attention as edges arrive~\cite{kazemi2020representation}. Those frameworks excel at link prediction and node classification, yet applying full dynamic node-memory message passing across hundreds of thousands of independent cascades is computationally costly. CasMotif borrows the event-by-event view of continuous-time graphs and the structural precision of directed motifs, turning each incoming edge into a transparent, strictly causal feature vector that a lightweight sequence model can process at linear cost.
 
+% Full-width pipeline figure at top of Section 3 (matching DeepCas Fig. 1)
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.55cm,
+  box/.style={rectangle, draw=casblue, thick, rounded corners=3pt, fill=casbluelight, align=center, minimum height=1.25cm, font=\footnotesize},
+  stage2/.style={rectangle, draw=casteal, thick, rounded corners=3pt, fill=casteallight, align=center, minimum height=1.25cm, font=\footnotesize},
+  priorbox/.style={rectangle, draw=casamber, thick, rounded corners=3pt, fill=casamberlight, align=center, minimum height=0.95cm, font=\footnotesize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=casgray}
+]
+  % Stage 1 nodes
+  \node[box, minimum width=2.4cm] (stream) {\textbf{Reshare / Reply}\\ \textbf{Stream}\\[2pt] $\{(u_i \!\to\! v_i, t_i)\}_{t_i < T_o}$};
+  \node[box, right=0.55cm of stream, minimum width=3.1cm] (engine) {\textbf{Causal Graph \&}\\ \textbf{Milo-5 Motif Engine}\\[2pt] Eval on $G_{i^-}$ before insert};
+  \node[box, right=0.55cm of engine, minimum width=2.5cm] (seq) {\textbf{Causal Event}\\ \textbf{Sequence}\\[2pt] $X \in \mathbb{R}^{K \times 15}$};
+
+  % Stage 2 nodes
+  \node[stage2, right=0.65cm of seq, minimum width=2.5cm] (bigru) {\textbf{LayerNorm +}\\ \textbf{BiGRU ($D\!=\!64$)}\\[2pt] $H \in \mathbb{R}^{K \times 128}$};
+  \node[stage2, right=0.55cm of bigru, minimum width=2.5cm] (attn) {\textbf{Additive Attn}\\ \textbf{Pooling ($O(K)$)}\\[2pt] $\mathbf{c} = \sum_{i=1}^{K}\alpha_i \mathbf{h}_i$};
+  \node[stage2, right=0.55cm of attn, minimum width=2.4cm] (mlp) {\textbf{Bottleneck MLP}\\[2pt] $128\!\to\!64\!\to\!32\!\to\!1$};
+
+  % Gated prior branch underneath
+  \node[priorbox, below=0.55cm of bigru, xshift=1.55cm, minimum width=4.4cm] (prior) {\textbf{Train-Only Parent Prior} $\mathbf{z}_{\text{prior}} \in \mathbb{R}^3$\\ $\sigma(g_{\text{prior}}) \cdot \mathrm{MLP}_{\text{prior}}(\mathbf{z}_{\text{prior}})$};
+
+  % Sum and output
+  \node[circle, draw=casteal, thick, fill=white, right=0.45cm of mlp, inner sep=1.8pt, font=\normalsize\bfseries] (plus) {$+$};
+  \node[rectangle, draw=black, thick, rounded corners=3pt, fill=white, right=0.45cm of plus, minimum height=1.1cm, minimum width=2.1cm, align=center, font=\footnotesize] (out) {\textbf{Prediction}\\[2pt] $\hat{y} \approx \log_2(\Delta P + 1)$};
+
+  % Arrows
+  \draw[arr] (stream) -- (engine);
+  \draw[arr] (engine) -- (seq);
+  \draw[arr] (seq) -- (bigru);
+  \draw[arr] (bigru) -- (attn);
+  \draw[arr] (attn) -- (mlp);
+  \draw[arr] (mlp) -- (plus);
+  \draw[arr] (plus) -- (out);
+  \draw[arr] (engine.south) |- (prior.west);
+  \draw[arr] (prior.east) -| (plus.south);
+
+  % Stage background boxes
+  \begin{scope}[on background layer]
+    \node[draw=casblue!50, dashed, rounded corners=4pt, inner sep=7pt, fit=(stream)(engine)(seq), label={[font=\scriptsize\bfseries, text=casblue]above:Stage 1: Streaming CPU Causal Graph Extraction (Zero Look-Ahead)}] {};
+    \node[draw=casteal!50, dashed, rounded corners=4pt, inner sep=7pt, fit=(bigru)(attn)(mlp)(prior)(plus)(out), label={[font=\scriptsize\bfseries, text=casteal]above:Stage 2: Compact Attentive Sequence Model + Gated Prior (49,906 Params)}] {};
+  \end{scope}
+\end{tikzpicture}
+}
+\caption{End-to-end architecture of CasMotif. Stage~1 processes observed interactions in strict chronological order on the pre-insertion graph state $G_{i^-}$ to construct a 15-dimensional causal event sequence alongside a training-only cascade parent prior $\mathbf{z}_{\text{prior}}$. Stage~2 encodes the sequence with a single-layer bidirectional GRU, aggregates hidden states via linear-time additive attention pooling, and adds a learned sigmoid-gated prior residual to predict $\log_2(\Delta P + 1)$.}
+\label{fig:architecture}
+\end{figure*}
+
+\section{Method}
+
+In real social and citation platforms, we observe interactions arriving as a continuous timestamped stream over an initial window, and we want to predict how much more the cascade will grow by a future horizon. Below we formalize the task, describe our causal motif extraction engine, and detail the attentive sequence architecture.
+
+\subsection{Problem Definition}
+
+Let an item $m$ (such as a microblog post, forum submission, or scientific paper) be published by root actor $u_0$ at time $t_0$. Its information cascade is the time-ordered sequence of propagation events
+\begin{equation}
+  C_m = \{(p_j, t_j)\}_{j=0}^{N_m},
+\end{equation}
+where $t_j \ge 0$ is the elapsed time since $t_0$, $j=0$ denotes the root publication, and each propagation path $p_j = (u_0, u_1, \dots, u_{k_j})$ records the chain of actors leading to adopting user $u_{k_j}$. Every reshare, reply, or citation with $k_j \ge 1$ defines a directed edge $e_i = (u_i \to v_i, t_i)$ from immediate parent $u_i = u_{k_j - 1}$ to adopter $v_i = u_{k_j}$.
+
+Let $T_o$ be the observation window and $T_p > T_o$ be the prediction horizon. Within $[0, T_o)$, the cascade contains $n_m(T_o) = |\{j : t_j < T_o\}|$ observed entries (root included) and $K$ directed interaction edges sorted by timestamp. For the $i$-th observed edge $e_i = (u_i \to v_i, t_i)$, let $G_{i^-} = (V_{i^-}, E_{i^-})$ denote the directed cascade graph containing strictly all edges inserted \emph{before} $e_i$. We call $G_{i^-}$ the \emph{causal state} at step $i$.
+
+Following the standard incremental popularity formulation~\cite{li2017deepcas,cao2017deephawkes,wang2025cassubts}, let $N_m(T_p) = |\{j : t_j < T_p\}|$ be the total cascade size by horizon $T_p$. The target is the future popularity increment $\Delta P_m = N_m(T_p) - n_m(T_o)$, scaled logarithmically as $y_m = \log_2(\Delta P_m + 1)$. Given only events inside $[0, T_o)$, we seek a mapping $f$ that minimizes the base-2 mean squared logarithmic error (MSLE):
+\begin{equation}
+  \mathcal{L} = \frac{1}{M} \sum_{m=1}^{M} \Big(\hat{y}_m - \log_2(\Delta P_m + 1)\Big)^2,
+  \label{eq:msle}
+\end{equation}
+where $\hat{y}_m = f(\{(p_j, t_j) : t_j < T_o\})$ is the predicted log increment.
+
+\subsection{CasMotif: The End-to-End Pipeline}
+
+Figure~\ref{fig:architecture} illustrates the two-stage design of CasMotif. Instead of coupling expensive graph convolutions or node-ID embedding lookups directly inside the GPU training loop, CasMotif decouples structural tracking from sequence modeling:
+\begin{enumerate}
+  \item \textbf{Causal streaming motif engine (Stage 1):} A single-pass CPU parser maintains the growing directed graph $G_{i^-}$ using lightweight adjacency sets, an edge hash table, node histories, depths, and running descendant counts. Before inserting each incoming edge $e_i$, it computes a 15-dimensional feature vector describing local Milo motif completions, structural position, temporal dynamics, and user dormancy.
+  \item \textbf{Attentive sequence model with gated prior (Stage 2):} A LayerNorm-stabilized bidirectional GRU encodes the variable-length event stream, linear-time additive attention pooling selects the most informative diffusion moments, and a 3-layer bottleneck MLP predicts $\hat{y}_m$ with a small sigmoid-gated residual over a strictly training-only parent activity prior $\mathbf{z}_{\text{prior}}$.
+\end{enumerate}
+
+\subsection{Causal Streaming Graph and Generalized Milo Motifs}
+
+A key question in cascade modeling is which local topological cues distinguish viral spread from stalled chatter without leaking future edges. Classic network motif theory~\cite{milo2002network,milo2004superfamilies,stone2019origins} categorizes directed 3-node and 4-node subgraphs into canonical roles: broadcast stars (\texttt{021D}), converging in-stars (\texttt{021U}), sequential and feed-forward paths (\texttt{021C}/\texttt{030T}) that filter transient noise from persistent activation~\cite{alon2007network}, four-node bi-parallel and bi-fan co-adoption patterns capturing multi-source reinforcement~\cite{alon2007network,saracco2015randomizing}, and mutual/reciprocal structures linked to sustained coactivation~\cite{messe2018coactivation}. Rather than enumerating static counts after $T_o$ or computing biased edge-switching Z-scores~\cite{ansariola2018indecut}, CasMotif evaluates these five generalized directed motif groups incrementally on $G_{i^-}$ immediately prior to inserting $e_i = (u \to v, t_i)$.
+
+Let $\mathcal{N}^+(x)$ and $\mathcal{N}^-(x)$ denote the outgoing and incoming neighbor sets of node $x$ in $G_{i^-}$, and define the excluded neighbor sets $\widetilde{\mathcal{N}}^+(u) = \mathcal{N}^+(u)\setminus\{v\}$, $\widetilde{\mathcal{N}}^-(u) = \mathcal{N}^-(u)\setminus\{v\}$, $\widetilde{\mathcal{N}}^+(v) = \mathcal{N}^+(v)\setminus\{u\}$, and $\widetilde{\mathcal{N}}^-(v) = \mathcal{N}^-(v)\setminus\{u\}$. For each arriving edge $e_i = (u \to v, t_i)$, CasMotif computes a 5-bit multi-hot motif block $\mathbf{m}_i \in \{0,1\}^5$:
+{\small
+\begin{align}
+  m^{(0)}_i &= \mathbf{1}\!\left[\,|\widetilde{\mathcal{N}}^+(u)| \ge 1\,\right] \quad \text{(Broadcast / 021D)}, \nonumber \\
+  m^{(1)}_i &= \mathbf{1}\!\left[\,|\widetilde{\mathcal{N}}^-(v)| \ge 1\,\right] \quad \text{(Convergence / 021U)}, \nonumber \\
+  m^{(2)}_i &= \mathbf{1}\!\Big[\,(\widetilde{\mathcal{N}}^-(u)\!\setminus\!\mathcal{N}^+(v)) \cup (\widetilde{\mathcal{N}}^+(v)\!\setminus\!\mathcal{N}^-(u)) \nonumber \\
+            &\quad \cup (\widetilde{\mathcal{N}}^+(u)\!\cap\!\widetilde{\mathcal{N}}^-(v)) \neq \emptyset\,\Big] \;\; \text{(Seq.\ / FF)}, \nonumber \\
+  m^{(3)}_i &= \mathbf{1}\!\left[\,\mathrm{BiPar}(u,v) \vee \mathrm{BiFan}(u,v)\,\right] \;\; \text{(Co-Adopt.)}, \nonumber \\
+  m^{(4)}_i &= \mathbf{1}\!\Big[\,(v \!\to\! u)\!\in\! E_{i^-} \vee (\mathcal{N}^+(u)\!\cap\!\mathcal{N}^-(u) \neq \emptyset) \nonumber \\
+            &\quad \vee (\mathcal{N}^+(v)\!\cap\!\mathcal{N}^-(v) \neq \emptyset)\,\Big] \;\; \text{(Mutual)}.
+  \label{eq:motifs}
+\end{align}
+}%
+Here the four-node co-adoption predicates test whether $(u \to v)$ closes a directed bi-parallel diamond or a bi-fan motif in $G_{i^-}$:
+{\small
+\begin{align*}
+  \mathrm{BiPar}(u,v) &\iff \exists u_2 \!\in\! \widetilde{\mathcal{N}}^-(v) : \widetilde{\mathcal{N}}^-(u) \!\cap\! \mathcal{N}^-(u_2) \neq \emptyset \\
+  &\quad \vee \exists c \!\in\! \widetilde{\mathcal{N}}^+(u) : \widetilde{\mathcal{N}}^+(v) \!\cap\! \mathcal{N}^+(c) \neq \emptyset, \\
+  \mathrm{BiFan}(u,v) &\iff \exists v_2 \!\in\! \widetilde{\mathcal{N}}^+(u) : \widetilde{\mathcal{N}}^-(v) \!\cap\! \mathcal{N}^-(v_2) \neq \emptyset.
+\end{align*}
+}%
+
+Figure~\ref{fig:motifs} depicts these five directed motif families visually. Because a single incoming edge can participate in multiple local structures simultaneously (for instance, extending a sequential chain while branching from an already-active parent), the five indicators form a multi-hot vector rather than a mutually exclusive class label.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  v/.style={circle, draw=black, fill=white, inner sep=1.4pt, font=\scriptsize\bfseries, minimum size=15pt},
+  old/.style={-{Stealth[length=1.8mm]}, semithick, black},
+  new/.style={-{Stealth[length=2.0mm]}, very thick, dashed, casred},
+  lbl/.style={font=\scriptsize\bfseries, align=center}
+]
+  % (a) Broadcast 021D
+  \begin{scope}[xshift=0cm]
+    \node[v] (u1) at (0,0.85) {$u$};
+    \node[v] (w1) at (-0.55,0) {$w$};
+    \node[v] (v1) at (0.55,0) {$v$};
+    \draw[old] (u1) -- (w1);
+    \draw[new] (u1) -- (v1);
+    \node[lbl] at (0,-0.55) {(a) Broadcast\\(021D)};
+  \end{scope}
+
+  % (b) Convergence 021U
+  \begin{scope}[xshift=2.2cm]
+    \node[v] (w2) at (-0.55,0.85) {$w$};
+    \node[v] (u2) at (0.55,0.85) {$u$};
+    \node[v] (v2) at (0,0) {$v$};
+    \draw[old] (w2) -- (v2);
+    \draw[new] (u2) -- (v2);
+    \node[lbl] at (0,-0.55) {(b) Converge\\(021U)};
+  \end{scope}
+
+  % (c) Seq / Feed-Forward
+  \begin{scope}[xshift=4.4cm]
+    \node[v] (u3) at (-0.55,0.85) {$u$};
+    \node[v] (w3) at (0.55,0.85) {$w$};
+    \node[v] (v3) at (0,0) {$v$};
+    \draw[old] (u3) -- (w3);
+    \draw[old] (w3) -- (v3);
+    \draw[new] (u3) -- (v3);
+    \node[lbl] at (0,-0.55) {(c) Seq./FF\\(021C/030T)};
+  \end{scope}
+
+  % (d) 4-Node Co-Adoption
+  \begin{scope}[xshift=6.7cm]
+    \node[v] (w4) at (0,1.05) {$w$};
+    \node[v] (u4) at (-0.55,0.5) {$u$};
+    \node[v] (u4b) at (0.55,0.5) {$u'$};
+    \node[v] (v4) at (0,-0.05) {$v$};
+    \draw[old] (w4) -- (u4);
+    \draw[old] (w4) -- (u4b);
+    \draw[old] (u4b) -- (v4);
+    \draw[new] (u4) -- (v4);
+    \node[lbl] at (0,-0.55) {(d) 4-Node\\Co-Adopt.};
+  \end{scope}
+
+  % (e) Mutual / Reciprocal
+  \begin{scope}[xshift=8.85cm]
+    \node[v] (u5) at (-0.5,0.45) {$u$};
+    \node[v] (v5) at (0.5,0.45) {$v$};
+    \draw[old, bend left=25] (v5) to (u5);
+    \draw[new, bend left=25] (u5) to (v5);
+    \node[lbl] at (0,-0.55) {(e) Mutual\\(Recip.)};
+  \end{scope}
+\end{tikzpicture}
+}
+\caption{The five generalized directed Milo motif groups checked causally on $G_{i^-}$. Solid black arrows denote edges already present in $G_{i^-}$; dashed red arrows indicate the newly arriving edge $(u \to v)$.}
+\label{fig:motifs}
+\end{figure}
+
+Algorithm~\ref{alg:causal} summarizes the causal extraction pass for one cascade. Every feature for event $i$ is evaluated strictly \emph{before} inserting $(u_i \to v_i)$ and updating node histories or ancestor descendant counts. Broadcast and convergence checks take $O(1)$ time via set cardinalities; sequential/feed-forward and mutual checks run in $O(\deg(u)+\deg(v))$; four-node co-adoption scans at most one extra hop over excluded neighbors, which remains tiny on sparse early cascade graphs ($K \le 1{,}000$). Updating descendant counts walks upward along the parent tree in $O(d_i)$ time with a cycle guard. Memory is linear in the number of observed nodes and edges.
+
+\begin{algorithm}[t]
+\caption{Causal Streaming Event Extraction for One Cascade}
+\label{alg:causal}
+\begin{algorithmic}[1]
+\Require Observed entries $\{(p_j, t_j) : t_j < T_o\}$ sorted by $t_j$
+\Ensure Event matrix $X \in \mathbb{R}^{K \times 15}$ and parent list $\mathcal{P}$
+\State Initialize empty graph state $G$; $t_{\text{prev}} \gets 0$; $X \gets [\ ]$; $\mathcal{P} \gets [\ ]$
+\For{$j = 0, 1, \dots$ in chronological order}
+  \If{$|p_j| < 2$} \Comment{Root publication}
+    \State Register root $u_0$ at depth $0$ with history $[t_j]$; $t_{\text{prev}} \gets t_j$
+    \State \textbf{continue}
+  \EndIf
+  \State $u \gets p_j[-2]$; $v \gets p_j[-1]$; $d \gets |p_j| - 1$
+  \State $\mathbf{m} \gets \textsc{DetectMilo5}(G, u, v)$ \Comment{Eq.~(\ref{eq:motifs}) on $G_{i^-}$}
+  \State Compute $\Delta t_{\text{parent}}, T_{\text{idle}}, I_{\text{react}}, |\mathcal{N}^+(u)|, \mathrm{desc}(u)$ on $G_{i^-}$
+  \State Insert $(u \to v, t_j)$ into $G$; update histories, depths, and ancestor counts
+  \State Form $\mathbf{x}_i \gets [\mathbf{m}, d, |\mathcal{N}^+(u)|, |V|, t_j, I_{\text{react}}, T_{\text{idle}}, \mathrm{desc}(u), \Delta t_{\text{parent}}, j, t_j\!-\!t_{\text{prev}}]$
+  \State Append $\mathbf{x}_i$ to $X$; append $u$ to $\mathcal{P}$; $t_{\text{prev}} \gets t_j$
+\EndFor
+\State \Return $X, \mathcal{P}$
+\end{algorithmic}
+\end{algorithm}
+
 
 \bibliographystyle{abbrv}
 \bibliography{references}
