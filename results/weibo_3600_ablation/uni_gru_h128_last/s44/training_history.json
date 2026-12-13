@@ -1,0 +1,247 @@
+[
+  {
+    "model": "uni_gru_last",
+    "epoch": 1,
+    "train_msle": 2.639902338063046,
+    "val_msle": 2.302914721797211,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 2,
+    "train_msle": 2.1810705234736076,
+    "val_msle": 2.216133234476802,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 3,
+    "train_msle": 2.110668104964417,
+    "val_msle": 2.1830762937815504,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 4,
+    "train_msle": 2.1147700612679188,
+    "val_msle": 2.2944320265692895,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 5,
+    "train_msle": 2.086051150317832,
+    "val_msle": 2.1940656599372326,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 6,
+    "train_msle": 2.068919460236768,
+    "val_msle": 2.2175165812174478,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 7,
+    "train_msle": 2.071706852871618,
+    "val_msle": 2.0838438266455523,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 8,
+    "train_msle": 2.0528841957901465,
+    "val_msle": 2.110322881828655,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 9,
+    "train_msle": 2.0232016510003574,
+    "val_msle": 2.1459882795208634,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 10,
+    "train_msle": 2.021817952007442,
+    "val_msle": 2.1286643851887095,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 11,
+    "train_msle": 2.0087746695264594,
+    "val_msle": 2.0997571565888147,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 12,
+    "train_msle": 1.9668054189774897,
+    "val_msle": 2.055371714360786,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 13,
+    "train_msle": 1.9543517794443932,
+    "val_msle": 1.998721095648679,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 14,
+    "train_msle": 1.9537791355605765,
+    "val_msle": 2.0183605100169326,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 15,
+    "train_msle": 1.9375085624265465,
+    "val_msle": 2.103427003730427,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 16,
+    "train_msle": 1.935789236000606,
+    "val_msle": 2.1221155831308076,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 17,
+    "train_msle": 1.9259862093440383,
+    "val_msle": 2.04611294137107,
+    "lr": 0.00025
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 18,
+    "train_msle": 1.8958385103579722,
+    "val_msle": 2.058827239455599,
+    "lr": 0.00025
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 19,
+    "train_msle": 1.9004602068430418,
+    "val_msle": 1.9895143809944693,
+    "lr": 0.00025
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 20,
+    "train_msle": 1.888434460410824,
+    "val_msle": 1.9914102488093905,
+    "lr": 0.00025
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 21,
+    "train_msle": 1.882403743086439,
+    "val_msle": 2.035162572306816,
+    "lr": 0.00025
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 22,
+    "train_msle": 1.8792772291800677,
+    "val_msle": 2.016914671719676,
+    "lr": 0.00025
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 23,
+    "train_msle": 1.873261427595502,
+    "val_msle": 2.032527556925109,
+    "lr": 0.000125
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 24,
+    "train_msle": 1.8588033776520652,
+    "val_msle": 2.0089170728066956,
+    "lr": 0.000125
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 25,
+    "train_msle": 1.855886292793018,
+    "val_msle": 1.9997957138100055,
+    "lr": 0.000125
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 26,
+    "train_msle": 1.8542924834278238,
+    "val_msle": 2.0147491609207306,
+    "lr": 0.000125
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 27,
+    "train_msle": 1.8523693737529574,
+    "val_msle": 1.9758591188324823,
+    "lr": 0.000125
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 28,
+    "train_msle": 1.8421715535384753,
+    "val_msle": 1.9951152976113136,
+    "lr": 0.000125
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 29,
+    "train_msle": 1.8443612155718205,
+    "val_msle": 2.00450030360559,
+    "lr": 0.000125
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 30,
+    "train_msle": 1.839993416617959,
+    "val_msle": 2.00890196513648,
+    "lr": 0.000125
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 31,
+    "train_msle": 1.8422966669132184,
+    "val_msle": 2.001516286170844,
+    "lr": 6.25e-05
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 32,
+    "train_msle": 1.833735725580356,
+    "val_msle": 2.0119004863681216,
+    "lr": 6.25e-05
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 33,
+    "train_msle": 1.825541395258594,
+    "val_msle": 1.9970702456705498,
+    "lr": 6.25e-05
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 34,
+    "train_msle": 1.8330362215960696,
+    "val_msle": 2.0011192975622234,
+    "lr": 6.25e-05
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 35,
+    "train_msle": 1.8259600687336612,
+    "val_msle": 2.011542701359951,
+    "lr": 3.125e-05
+  }
+]

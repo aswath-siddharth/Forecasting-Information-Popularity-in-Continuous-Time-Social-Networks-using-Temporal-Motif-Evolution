@@ -1,0 +1,59 @@
+{
+  "setting": {
+    "dataset": "Sina Weibo (released with DeepHawkes, Cao et al., CIKM 2017)",
+    "observation_window_seconds": 900,
+    "prediction_horizon_hours": 24,
+    "target": "increment retweets (DeepHawkes target = increment after the window)",
+    "loss": "MSE on log2(y+1), i.e. MSLE in log2 units",
+    "split": "chronological by publish time, 70/15/15 (DeepHawkes protocol)",
+    "feature_dim": 15,
+    "note": "DeepHawkes and CasCN report results at 1h/2h/3h observation windows. This run uses a 15-minute window, which is a strictly harder early-prediction setting and is NOT directly comparable to their published numbers."
+  },
+  "data": {
+    "train_cascades": 29530,
+    "val_cascades": 6328,
+    "test_cascades": 6328,
+    "mean_events_per_cascade": 61.73000338638673
+  },
+  "results": {
+    "mean_baseline": {
+      "metrics": {
+        "MSLE_log2": 5.2825473592797625,
+        "MSLE_ln": 2.5380157999315975,
+        "RMSLE_log2": 2.298379289690838,
+        "MAE_count": 105.31847164602894,
+        "RMSE_count": 688.0102416188231,
+        "MedAE_count": 21.49562763528598,
+        "R2_log2": -0.0003174486439341262,
+        "PCC_log2": NaN,
+        "n_samples": 6328
+      }
+    },
+    "attention_gru": {
+      "metrics": {
+        "MSLE_log2": 1.9693601477252582,
+        "MSLE_ln": 0.9461850184649946,
+        "RMSLE_log2": 1.4033389283153441,
+        "MAE_count": 75.01936509520051,
+        "RMSE_count": 660.4146357581569,
+        "MedAE_count": 11.360544364910279,
+        "R2_log2": 0.627076638513627,
+        "PCC_log2": 0.7920036927923712,
+        "n_samples": 6328,
+        "best_val_MSLE_log2": 2.0102783887073246
+      },
+      "classification": {
+        "cutoff_count": 405.0,
+        "decision_threshold_log2": 8.169494981252969,
+        "val_f1_at_threshold": 0.649390243902439,
+        "positive_rate": 0.04725031605562579,
+        "accuracy": 0.9612831858407079,
+        "precision": 0.6038461538461538,
+        "recall": 0.5250836120401338,
+        "f1": 0.5617173524150268,
+        "roc_auc": 0.8765925673625417,
+        "pr_auc": 0.5841856640308474
+      }
+    }
+  }
+}

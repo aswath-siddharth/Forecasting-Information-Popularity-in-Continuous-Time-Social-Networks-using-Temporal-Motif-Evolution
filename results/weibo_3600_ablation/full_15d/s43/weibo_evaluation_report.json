@@ -1,0 +1,87 @@
+{
+  "setting": {
+    "dataset": "Sina Weibo (released with DeepHawkes, Cao et al., CIKM 2017)",
+    "observation_window_seconds": 900,
+    "prediction_horizon_hours": 24,
+    "target": "increment retweets (DeepHawkes target = increment after the window)",
+    "loss": "MSE on log2(y+1), i.e. MSLE in log2 units",
+    "split": "chronological by publish time, 70/15/15 (DeepHawkes protocol)",
+    "feature_dim": 15,
+    "note": "DeepHawkes and CasCN report results at 1h/2h/3h observation windows. This run uses a 15-minute window, which is a strictly harder early-prediction setting and is NOT directly comparable to their published numbers."
+  },
+  "data": {
+    "train_cascades": 29530,
+    "val_cascades": 6328,
+    "test_cascades": 6328,
+    "mean_events_per_cascade": 61.73000338638673
+  },
+  "results": {
+    "mean_baseline": {
+      "metrics": {
+        "MSLE_log2": 5.2825473592797625,
+        "MSLE_ln": 2.5380157999315975,
+        "RMSLE_log2": 2.298379289690838,
+        "MAE_count": 105.31847164602894,
+        "RMSE_count": 688.0102416188231,
+        "MedAE_count": 21.49562763528598,
+        "R2_log2": -0.0003174486439341262,
+        "PCC_log2": NaN,
+        "n_samples": 6328
+      }
+    },
+    "attention_gru": {
+      "metrics": {
+        "MSLE_log2": 1.963647952708401,
+        "MSLE_ln": 0.9434405771530571,
+        "RMSLE_log2": 1.4013022346047983,
+        "MAE_count": 74.7188165447517,
+        "RMSE_count": 660.5144511906897,
+        "MedAE_count": 11.63471712995185,
+        "R2_log2": 0.6281583152042074,
+        "PCC_log2": 0.7936708729779008,
+        "n_samples": 6328,
+        "best_val_MSLE_log2": 1.9716521537665166
+      },
+      "classification": {
+        "cutoff_count": 405.0,
+        "decision_threshold_log2": 8.065037722578001,
+        "val_f1_at_threshold": 0.6482558139534884,
+        "positive_rate": 0.04725031605562579,
+        "accuracy": 0.956700379266751,
+        "precision": 0.5401929260450161,
+        "recall": 0.5618729096989966,
+        "f1": 0.5508196721311476,
+        "roc_auc": 0.8751130960668919,
+        "pr_auc": 0.5850917886007814
+      }
+    },
+    "mean_pool": {
+      "metrics": {
+        "MSLE_log2": 2.089169027664159,
+        "MSLE_ln": 1.0037475559258036,
+        "RMSLE_log2": 1.4453958031155891,
+        "MAE_count": 76.27435223690432,
+        "RMSE_count": 662.7327660347796,
+        "MedAE_count": 11.52041655468411,
+        "R2_log2": 0.6043893051204232,
+        "PCC_log2": 0.777777559548462,
+        "n_samples": 6328,
+        "best_val_MSLE_log2": 2.2035958255180206
+      }
+    },
+    "max_pool": {
+      "metrics": {
+        "MSLE_log2": 2.2411319159390284,
+        "MSLE_ln": 1.0767585836011793,
+        "RMSLE_log2": 1.4970410535249288,
+        "MAE_count": 81.66552889724784,
+        "RMSE_count": 672.1806328197445,
+        "MedAE_count": 11.706690793577383,
+        "R2_log2": 0.575613201784474,
+        "PCC_log2": 0.7604294272290361,
+        "n_samples": 6328,
+        "best_val_MSLE_log2": 2.3646280055094246
+      }
+    }
+  }
+}

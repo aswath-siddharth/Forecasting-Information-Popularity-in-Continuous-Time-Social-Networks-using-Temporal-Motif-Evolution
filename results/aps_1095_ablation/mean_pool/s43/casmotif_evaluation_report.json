@@ -27,9 +27,9 @@
     "prior_gate": null
   },
   "timing": {
-    "train_wall_seconds": 86.41117787361145,
-    "test_inference_seconds": 0.6033725738525391,
-    "avg_seconds_per_epoch": 3.461225618015636,
+    "train_wall_seconds": 44.03681540489197,
+    "test_inference_seconds": 0.406604528427124,
+    "avg_seconds_per_epoch": 1.6426282904364846,
     "total_epochs_trained": 22
   }
 }

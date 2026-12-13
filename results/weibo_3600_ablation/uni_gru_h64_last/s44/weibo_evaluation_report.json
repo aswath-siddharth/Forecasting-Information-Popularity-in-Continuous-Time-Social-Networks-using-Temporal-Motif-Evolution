@@ -1,0 +1,47 @@
+{
+  "setting": {
+    "dataset": "Sina Weibo (released with DeepHawkes, Cao et al., CIKM 2017)",
+    "observation_window_seconds": 900,
+    "prediction_horizon_hours": 24,
+    "target": "increment retweets (DeepHawkes target = increment after the window)",
+    "loss": "MSE on log2(y+1), i.e. MSLE in log2 units",
+    "split": "chronological by publish time, 70/15/15 (DeepHawkes protocol)",
+    "feature_dim": 15,
+    "note": "DeepHawkes and CasCN report results at 1h/2h/3h observation windows. This run uses a 15-minute window, which is a strictly harder early-prediction setting and is NOT directly comparable to their published numbers."
+  },
+  "data": {
+    "train_cascades": 29530,
+    "val_cascades": 6328,
+    "test_cascades": 6328,
+    "mean_events_per_cascade": 61.73000338638673
+  },
+  "results": {
+    "mean_baseline": {
+      "metrics": {
+        "MSLE_log2": 5.2825473592797625,
+        "MSLE_ln": 2.5380157999315975,
+        "RMSLE_log2": 2.298379289690838,
+        "MAE_count": 105.31847164602894,
+        "RMSE_count": 688.0102416188231,
+        "MedAE_count": 21.49562763528598,
+        "R2_log2": -0.0003174486439341262,
+        "PCC_log2": NaN,
+        "n_samples": 6328
+      }
+    },
+    "uni_gru_last": {
+      "metrics": {
+        "MSLE_log2": 1.9580368516222586,
+        "MSLE_ln": 0.9407447067248202,
+        "RMSLE_log2": 1.399298699928739,
+        "MAE_count": 74.5009577283116,
+        "RMSE_count": 658.922545597406,
+        "MedAE_count": 11.714128881501212,
+        "R2_log2": 0.629220848474773,
+        "PCC_log2": 0.7943850737265143,
+        "n_samples": 6328,
+        "best_val_MSLE_log2": 1.985885688150772
+      }
+    }
+  }
+}

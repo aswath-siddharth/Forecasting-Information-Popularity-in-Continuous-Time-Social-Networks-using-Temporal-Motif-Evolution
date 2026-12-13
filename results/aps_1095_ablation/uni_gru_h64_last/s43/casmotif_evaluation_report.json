@@ -11,25 +11,25 @@
   "seed": 43,
   "observation_time_days": 1095,
   "best_epoch": 15,
-  "best_val_msle": 1.1323330402374268,
+  "best_val_msle": 1.1315304040908813,
   "metrics": {
-    "MSLE_log2": 1.2172037363052368,
-    "MSLE_ln": 0.5848092036603467,
-    "RMSLE_log2": 1.103269566472871,
-    "R2_log2": 0.3497007124498972,
-    "PCC_log2": 0.609661029505956,
-    "MAPE_log2": 0.2100575864315033,
-    "MAE_count": 28.09465980529785,
-    "MedAE_count": 10.994073867797852,
-    "RMSE_count": 156.16513061523438,
-    "MAPE_count": 0.7364845871925354,
+    "MSLE_log2": 1.2143253087997437,
+    "MSLE_ln": 0.5834262544899874,
+    "RMSLE_log2": 1.101964295610227,
+    "R2_log2": 0.3512385317156913,
+    "PCC_log2": 0.6098533377501655,
+    "MAPE_log2": 0.21030887961387634,
+    "MAE_count": 28.11421012878418,
+    "MedAE_count": 10.98296070098877,
+    "RMSE_count": 155.74574279785156,
+    "MAPE_count": 0.7417104840278625,
     "n_samples": 3984,
-    "prior_gate": 0.036608319729566574
+    "prior_gate": 0.0367235466837883
   },
   "timing": {
-    "train_wall_seconds": 141.91639399528503,
-    "test_inference_seconds": 0.9745197296142578,
-    "avg_seconds_per_epoch": 5.28863585513571,
+    "train_wall_seconds": 80.77394509315491,
+    "test_inference_seconds": 0.5932531356811523,
+    "avg_seconds_per_epoch": 2.991540224655815,
     "total_epochs_trained": 23
   }
 }

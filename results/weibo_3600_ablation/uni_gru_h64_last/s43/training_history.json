@@ -1,0 +1,114 @@
+[
+  {
+    "model": "uni_gru_last",
+    "epoch": 1,
+    "train_msle": 2.680902414249651,
+    "val_msle": 2.2938641183304065,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 2,
+    "train_msle": 2.188592671186893,
+    "val_msle": 2.216588571216121,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 3,
+    "train_msle": 2.117602336716342,
+    "val_msle": 2.198514015987666,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 4,
+    "train_msle": 2.093576943332499,
+    "val_msle": 2.1674561699231467,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 5,
+    "train_msle": 2.071726418547816,
+    "val_msle": 2.1251085081485788,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 6,
+    "train_msle": 2.053577408130035,
+    "val_msle": 2.168836636374695,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 7,
+    "train_msle": 2.0336834812835183,
+    "val_msle": 2.163443644841512,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 8,
+    "train_msle": 2.017563098694855,
+    "val_msle": 2.042878603694415,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 9,
+    "train_msle": 2.0283993571609646,
+    "val_msle": 2.3219761673850243,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 10,
+    "train_msle": 2.019447071340693,
+    "val_msle": 2.1199546149282744,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 11,
+    "train_msle": 1.9969827198620997,
+    "val_msle": 2.294118490484026,
+    "lr": 0.001
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 12,
+    "train_msle": 1.9861100534081975,
+    "val_msle": 2.1314516934481533,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 13,
+    "train_msle": 1.9425300222970707,
+    "val_msle": 2.1098975063574437,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 14,
+    "train_msle": 1.9456661521614371,
+    "val_msle": 2.1089124450779924,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 15,
+    "train_msle": 1.926380179403148,
+    "val_msle": 2.1828516872242245,
+    "lr": 0.0005
+  },
+  {
+    "model": "uni_gru_last",
+    "epoch": 16,
+    "train_msle": 1.9225509427326581,
+    "val_msle": 2.0897353195180797,
+    "lr": 0.00025
+  }
+]
