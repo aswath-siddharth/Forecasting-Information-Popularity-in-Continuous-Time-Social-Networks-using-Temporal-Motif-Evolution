@@ -143,6 +143,22 @@
       "mean_wall_time_seconds": 15064.383333333333,
       "total_wall_time_seconds": 45193.15,
       "trainable_params": 387620
+    },
+    {
+      "dataset": "reddit",
+      "window": 7200,
+      "seeds_completed": [
+        42
+      ],
+      "msle_log2_mean": 0.73225,
+      "msle_log2_std": 0.0,
+      "msle_ln_mean": 0.351812,
+      "r2_log2_mean": 0.359028,
+      "pcc_log2_mean": 0.614053,
+      "mae_count_mean": 28.7872,
+      "mean_wall_time_seconds": 32107.7,
+      "total_wall_time_seconds": 32107.7,
+      "trainable_params": 387620
     }
   ]
 }
