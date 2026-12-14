@@ -1,20 +1,163 @@
 {
   "benchmarks": [
     {
-      "dataset": "reddit",
-      "window": 3600,
+      "dataset": "weibo",
+      "window": 900,
       "seeds_completed": [
+        42,
         43,
         44
       ],
-      "msle_log2_mean": 0.6267050000000001,
-      "msle_log2_std": 0.006057000000000035,
-      "msle_ln_mean": 0.301102,
-      "r2_log2_mean": 0.24832349999999997,
-      "pcc_log2_mean": 0.5066335,
-      "mae_count_mean": 35.829750000000004,
-      "mean_wall_time_seconds": 13606.715,
-      "total_wall_time_seconds": 27213.43,
+      "msle_log2_mean": 3.156643666666666,
+      "msle_log2_std": 0.28565035463462835,
+      "msle_ln_mean": 1.5166190000000002,
+      "r2_log2_mean": 0.45132433333333327,
+      "pcc_log2_mean": 0.6902903333333333,
+      "mae_count_mean": 232.78486666666666,
+      "mean_wall_time_seconds": 2039.3366666666664,
+      "total_wall_time_seconds": 6118.009999999999,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "weibo",
+      "window": 3600,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 2.594072666666667,
+      "msle_log2_std": 0.0854340905818957,
+      "msle_ln_mean": 1.2463299999999997,
+      "r2_log2_mean": 0.5087853333333333,
+      "pcc_log2_mean": 0.7283933333333333,
+      "mae_count_mean": 89.8882,
+      "mean_wall_time_seconds": 3695.4799999999996,
+      "total_wall_time_seconds": 11086.439999999999,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "weibo",
+      "window": 7200,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 2.332321,
+      "msle_log2_std": 0.10496308674005349,
+      "msle_ln_mean": 1.1205706666666668,
+      "r2_log2_mean": 0.533995,
+      "pcc_log2_mean": 0.738935,
+      "mae_count_mean": 55.45636666666667,
+      "mean_wall_time_seconds": 3463.683333333333,
+      "total_wall_time_seconds": 10391.05,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "aps",
+      "window": 1095,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 1.2400056666666666,
+      "msle_log2_std": 0.011935468970910081,
+      "msle_ln_mean": 0.5957646666666667,
+      "r2_log2_mean": 0.3375186666666667,
+      "pcc_log2_mean": 0.5963763333333333,
+      "mae_count_mean": 28.386133333333333,
+      "mean_wall_time_seconds": 1380.6200000000001,
+      "total_wall_time_seconds": 4141.860000000001,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "aps",
+      "window": 1825,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 1.2316526666666667,
+      "msle_log2_std": 0.03324347035968954,
+      "msle_ln_mean": 0.5917513333333333,
+      "r2_log2_mean": 0.405966,
+      "pcc_log2_mean": 0.6503553333333333,
+      "mae_count_mean": 17.0319,
+      "mean_wall_time_seconds": 2289.8433333333337,
+      "total_wall_time_seconds": 6869.530000000001,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "twitter",
+      "window": 86400,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 3.213724333333333,
+      "msle_log2_std": 0.24068303976991987,
+      "msle_ln_mean": 1.5440436666666668,
+      "r2_log2_mean": -0.36187433333333335,
+      "pcc_log2_mean": 0.4320553333333333,
+      "mae_count_mean": 7.591966666666667,
+      "mean_wall_time_seconds": 1148.0600000000002,
+      "total_wall_time_seconds": 3444.1800000000003,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "twitter",
+      "window": 172800,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 3.526595,
+      "msle_log2_std": 0.45117619677977994,
+      "msle_ln_mean": 1.6943633333333334,
+      "r2_log2_mean": -0.8446693333333334,
+      "pcc_log2_mean": 0.46562400000000004,
+      "mae_count_mean": 7.9868999999999994,
+      "mean_wall_time_seconds": 1010.1300000000001,
+      "total_wall_time_seconds": 3030.3900000000003,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "reddit",
+      "window": 3600,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 0.6257673333333335,
+      "msle_log2_std": 0.005120215186450257,
+      "msle_ln_mean": 0.3006516666666667,
+      "r2_log2_mean": 0.24944833333333336,
+      "pcc_log2_mean": 0.5076916666666668,
+      "mae_count_mean": 35.69193333333333,
+      "mean_wall_time_seconds": 15064.383333333333,
+      "total_wall_time_seconds": 45193.15,
+      "trainable_params": 387620
+    },
+    {
+      "dataset": "reddit",
+      "window": 7200,
+      "seeds_completed": [
+        42
+      ],
+      "msle_log2_mean": 0.73225,
+      "msle_log2_std": 0.0,
+      "msle_ln_mean": 0.351812,
+      "r2_log2_mean": 0.359028,
+      "pcc_log2_mean": 0.614053,
+      "mae_count_mean": 28.7872,
+      "mean_wall_time_seconds": 32107.7,
+      "total_wall_time_seconds": 32107.7,
       "trainable_params": 387620
     }
   ]
