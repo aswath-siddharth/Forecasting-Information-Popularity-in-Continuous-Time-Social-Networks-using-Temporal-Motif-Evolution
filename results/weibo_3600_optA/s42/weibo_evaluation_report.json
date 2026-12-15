@@ -1,0 +1,60 @@
+{
+  "setting": {
+    "dataset": "Sina Weibo (released with DeepHawkes, Cao et al., CIKM 2017)",
+    "observation_window_seconds": 3600,
+    "prediction_horizon_hours": 24,
+    "target": "increment retweets (DeepHawkes target = increment after the window)",
+    "loss": "MSE on log2(y+1), i.e. MSLE in log2 units",
+    "split": "chronological by publish time, 70/15/15 (DeepHawkes protocol)",
+    "feature_dim": 15,
+    "note": "Evaluation on 3600s observation window with 24h prediction horizon."
+  },
+  "data": {
+    "train_cascades": 29530,
+    "val_cascades": 6328,
+    "test_cascades": 6328,
+    "mean_events_per_cascade": 61.73000338638673
+  },
+  "results": {
+    "mean_baseline": {
+      "metrics": {
+        "MSLE_log2": 5.2825473592797625,
+        "MSLE_ln": 2.5380157999315975,
+        "RMSLE_log2": 2.298379289690838,
+        "MAE_count": 105.31847164602894,
+        "RMSE_count": 688.0102416188231,
+        "MedAE_count": 21.49562763528598,
+        "R2_log2": -0.0003174486439341262,
+        "PCC_log2": NaN,
+        "n_samples": 6328
+      }
+    },
+    "attention_gru": {
+      "metrics": {
+        "MSLE_log2": 1.931528884429219,
+        "MSLE_ln": 0.9280088739940796,
+        "RMSLE_log2": 1.3897945475606166,
+        "MAE_count": 73.93606035565041,
+        "RMSE_count": 652.9297812695359,
+        "MedAE_count": 11.220648022790208,
+        "R2_log2": 0.6342404688033436,
+        "PCC_log2": 0.7969722857306802,
+        "n_samples": 6328,
+        "best_val_MSLE_log2": 1.9910265851502467,
+        "prior_gate": 0.03868890553712845
+      },
+      "classification": {
+        "cutoff_count": 405.0,
+        "decision_threshold_log2": 8.346518461342436,
+        "val_f1_at_threshold": 0.6528,
+        "positive_rate": 0.04725031605562579,
+        "accuracy": 0.9628634639696586,
+        "precision": 0.6322314049586777,
+        "recall": 0.5117056856187291,
+        "f1": 0.5656192236598891,
+        "roc_auc": 0.8775117589399287,
+        "pr_auc": 0.5951894131055423
+      }
+    }
+  }
+}
