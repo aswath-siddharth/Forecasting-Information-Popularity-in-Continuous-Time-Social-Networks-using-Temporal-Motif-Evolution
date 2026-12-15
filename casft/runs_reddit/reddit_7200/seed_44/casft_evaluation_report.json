@@ -1,0 +1,55 @@
+{
+  "model": "CasFT",
+  "dataset": "reddit",
+  "window": 7200,
+  "seed": 44,
+  "device": "cuda",
+  "trainable_params": 387620,
+  "best_epoch": 12,
+  "wall_time_seconds": 44468.01,
+  "meta": {
+    "n_total": 506781,
+    "n_train": 354746,
+    "n_val": 76017,
+    "n_test": 76018,
+    "graph_stats": {
+      "nodes": 2866168,
+      "edges": 6901193
+    },
+    "prep_seconds": 957.81
+  },
+  "val_metrics": {
+    "MSLE_log2": 0.74611,
+    "MSLE_ln": 0.358471,
+    "RMSLE_log2": 0.863777,
+    "MAE_count": 32.1296,
+    "RMSE_count": 43.4195,
+    "MedAE_count": 23.1776,
+    "R2_log2": 0.337683,
+    "PCC_log2": 0.591951,
+    "MAPE_log2": 0.111856
+  },
+  "test_metrics": {
+    "MSLE_log2": 0.738474,
+    "MSLE_ln": 0.354802,
+    "RMSLE_log2": 0.859345,
+    "MAE_count": 29.3718,
+    "RMSE_count": 39.0918,
+    "MedAE_count": 22.1176,
+    "R2_log2": 0.35358,
+    "PCC_log2": 0.603888,
+    "MAPE_log2": 0.117368
+  },
+  "hyperparams": {
+    "epochs": 30,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ode_solver": "rk4",
+    "ode_style": "gru",
+    "interval_num": 10,
+    "diffusion_steps": 100,
+    "sampling_timesteps": 20,
+    "max_seq": 100
+  }
+}
