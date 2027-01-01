@@ -6,6 +6,7 @@ import argparse
 import json
 import math
 import os
+import shutil
 import time
 from pathlib import Path
 
@@ -183,6 +184,9 @@ def predict(model: CTCP, stream: Stream, ev: Targets, table):
 
 
 def _save(path: Path, obj):
+    if shutil.disk_usage(path.parent).free < 3 * 2 ** 30:
+        print(f"[warn] under 3 GB free on {path.parent.drive or path.parent}, checkpoint not written", flush=True)
+        return
     tmp = path.with_suffix(".tmp")
     torch.save(obj, tmp)
     os.replace(tmp, path)
@@ -193,11 +197,12 @@ def run(a):
     torch.backends.cuda.matmul.allow_tf32 = False
     root = Path(__file__).resolve().parent
     name = f"{a.dataset}_{a.window}"
+    cache = Path(a.cache) if a.cache else root / "cache"
     out = root / f"runs_{a.dataset}" / name
     if all((out / f"seed_{s}" / "ctcp_evaluation_report.json").exists() for s in a.seeds) and not a.force:
         print(f"[skip] {name}", flush=True)
         return
-    stream = Stream(build(a.dataset, a.window, Path(a.root), root / "cache"), device)
+    stream = Stream(build(a.dataset, a.window, Path(a.root), cache), device)
     meta = stream.meta
     if tuple(meta["split"]) != tuple(meta["expected"]):
         print(f"[warn] split {meta['split']} differs from specification {meta['expected']}", flush=True)
@@ -215,7 +220,7 @@ def run(a):
     done, seconds = [0] * S, [0.0] * S
     history = [[] for _ in range(S)]
     start = 1
-    ck = root / "cache" / f"{name}_resume.pt"
+    ck = cache / f"{name}_resume.pt"
     if ck.exists() and not a.force:
         c = torch.load(ck, map_location=device, weights_only=False)
         if c["seeds"] == a.seeds and c["epochs"] == a.epochs:
@@ -293,6 +298,7 @@ def parser():
     p.add_argument("--window", type=int, required=True)
     p.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     p.add_argument("--root", default="cascades")
+    p.add_argument("--cache", help="folder for index tables and resume checkpoints (default ctcp/cache)")
     p.add_argument("--epochs", type=int, default=50)
     p.add_argument("--patience", type=int, default=15)
     p.add_argument("--lr", type=float, default=1e-4)

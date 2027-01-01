@@ -7,7 +7,8 @@ from ctcp.train import Stream
 
 dev = torch.device("cuda")
 st = Stream(Path(sys.argv[1]), dev); tr = st.pack([1]); ev = st.pack([2, 3])
-m = CTCP([42, 43, 44], st.meta, dev); tab = m.static_init(st.meta["users"])
+seeds = [int(x) for x in sys.argv[2:]] or [42, 43, 44]
+m = CTCP(seeds, st.meta, dev); tab = m.static_init(st.meta["users"])
 lz = LazyAdam(tab, st.meta["train_users"], 100000, 1e-4)
 opt = torch.optim.Adam(list(m.p.values()), lr=1e-4, fused=True)
 def run(b, train, pack):
@@ -33,5 +34,5 @@ tb, eb = sorted(tr.by_batch), sorted(ev.by_batch)
 a, f, d = clock(tb[2000:2540], 1, tr), clock(range(540), 0, None), clock(eb[:340], 0, ev)
 nb = st.meta["batches"]
 ep = (len(tb) * a + (tr.last_batch - len(tb)) * f + len(eb) * d + (nb - len(eb)) * f) / 1e3
-print(f"{sys.argv[1]}: train {a:.1f} ms, encode {f:.1f} ms, encode+decode {d:.1f} ms; train-target batches {len(tb)}/{nb}; "
+print(f"{sys.argv[1]} seeds {seeds}: train {a:.1f} ms, encode {f:.1f} ms, encode+decode {d:.1f} ms; train-target batches {len(tb)}/{nb}; "
       f"epoch ~{ep:.0f}s; vram peak {torch.cuda.max_memory_allocated()/2**30:.2f} GB")

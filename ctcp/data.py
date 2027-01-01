@@ -54,8 +54,26 @@ def _publication(dataset: str, published: list[str]) -> tuple[np.ndarray, np.nda
     return pub, np.ones(len(pub), dtype=bool)
 
 
+def load_reddit(window: int, root: Path) -> dict:
+    """Cohort from ``reddit_events.npz`` (see ``ctcp/reddit.py``), same rules and keys as ``load_cohort``."""
+    z = np.load(root / "reddit_events.npz")
+    counts, ids, pub = z["counts"], z["cascade_id"], z["pub"].astype(np.int64)
+    seen = counts[:, {3600: 1, 7200: 3}[window]]  # events with dt <= window
+    ok = np.flatnonzero((seen >= MIN_OBS) & (seen <= MAX_OBS))
+    ok = ok[np.lexsort((ids[ok], pub[ok]))]
+    start = np.concatenate([[0], np.cumsum(z["lens"])])[ok]
+    n = np.minimum(seen[ok], MAX_SEQ).astype(np.int64)  # stored time-sorted, so the window is a prefix
+    take = np.repeat(start - np.concatenate([[0], np.cumsum(n)[:-1]]), n) + np.arange(n.sum())
+    tim = z["time"][take]
+    assert tim.max() <= window
+    return {"cascade_id": ids[ok], "pub": pub[ok], "label": (counts[ok, 5] - seen[ok]).astype(np.float32),
+            "count": n, "src": z["src"][take], "dst": z["dst"][take], "time": tim.astype(np.int64)}
+
+
 def load_cohort(dataset: str, window: int, root: Path) -> dict:
     """Stream the parquet file and keep the first MAX_SEQ observed interactions per eligible cascade."""
+    if dataset == "reddit":
+        return load_reddit(window, root)
     horizon = CONFIGS[dataset]["horizon"]
     ids, pubs, labels, counts = [], [], [], []
     srcs, dsts, times = [], [], []
@@ -147,7 +165,7 @@ def _build_graphs(off, src, dst, tim, n_out, e_out):
 @nb.njit(cache=True)
 def _user_time_gaps(src, dst, tim, n_users, bs):
     """Time since each user's last interaction, with the clock advanced once per batch (as upstream)."""
-    clock = np.zeros(n_users, np.float32)
+    clock = np.zeros(n_users, np.float64)
     gap = np.zeros((2, len(tim)), np.float32)
     for lo in range(0, len(tim), bs):
         hi = min(lo + bs, len(tim))
@@ -236,7 +254,10 @@ def build(dataset: str, window: int, root: Path, cache: Path, force: bool = Fals
     padded = lambda x, v: np.concatenate([x, np.full(pad, v, x.dtype)]).reshape(nb_, BATCH)
 
     s_pub = ((co["pub"] - pub0) / unit).astype(np.float32)[s_cas]
-    gaps = [*_user_time_gaps(s_src, s_dst, s_abs, U, BATCH), s_abs - s_pub]
+    # Gaps are taken in double precision: Reddit spans 14 years, where float32 hours are only good to
+    # 28 s. Upstream subtracts float32 times; on the other datasets the difference is negligible.
+    exact = abs_int[order] / unit
+    gaps = [*_user_time_gaps(s_src, s_dst, exact, U, BATCH), (co["time"][order] / unit).astype(np.float32)]
     pos = np.flatnonzero(is_last[order])  # stream position at which each cascade is predicted
     data = dict(
         read=np.stack([padded(r, scratch) for r in roles], 1).astype(np.int32),
