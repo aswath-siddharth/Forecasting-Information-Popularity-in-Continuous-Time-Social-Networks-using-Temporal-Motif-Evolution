@@ -1,0 +1,197 @@
+{
+  "model": "CTCP",
+  "dataset": "reddit",
+  "window": 3600,
+  "seed": 43,
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "trainable_params": 131462394,
+  "best_epoch": 1,
+  "epochs_run": 16,
+  "stopped_early": true,
+  "lockstep_seeds": [
+    43
+  ],
+  "lockstep_wall_seconds": 19288.0,
+  "peak_vram_gb": 2.74,
+  "meta": {
+    "dataset": "reddit",
+    "window": 3600,
+    "unit": 3600.0,
+    "users": 2047707,
+    "train_users": 1513262,
+    "cascades": 246340,
+    "interactions": 5757515,
+    "batches": 115151,
+    "state_rows": 3215281,
+    "zero_row": 3215279,
+    "split": [
+      172438,
+      36951,
+      36951
+    ],
+    "expected": [
+      172438,
+      36951,
+      36951
+    ],
+    "observe": 1.0,
+    "max_global_time": 126343.82416666667,
+    "mean_seq": 23.372229438986768,
+    "max_depth": 13,
+    "median_label": 121.0
+  },
+  "val_metrics": {
+    "MSLE_log2": 0.627748,
+    "MSLE_ln": 0.301604,
+    "RMSLE_log2": 0.792306,
+    "MAE_count": 37.198047,
+    "RMSE_count": 45.614266,
+    "MedAE_count": 32.735772,
+    "MAE_log2": 0.572713,
+    "R2_log2": 0.230776,
+    "PCC_log2": 0.485785,
+    "MAPE_log2": 0.098585
+  },
+  "test_metrics": {
+    "MSLE_log2": 0.629735,
+    "MSLE_ln": 0.302558,
+    "RMSLE_log2": 0.793559,
+    "MAE_count": 36.106537,
+    "RMSE_count": 44.049747,
+    "MedAE_count": 32.17033,
+    "MAE_log2": 0.578647,
+    "R2_log2": 0.244689,
+    "PCC_log2": 0.507495,
+    "MAPE_log2": 0.101695
+  },
+  "hyperparams": {
+    "epochs": 50,
+    "patience": 15,
+    "batch_size": 50,
+    "lr": 0.0001,
+    "weight_decay": 0,
+    "optimizer": "Adam",
+    "node_dim": 64,
+    "time_dim": 16,
+    "n_t": 20,
+    "global_time_num": 20,
+    "dropout": 0.6,
+    "tree_dropout": 0.1,
+    "lam": 0.1,
+    "max_seq": 100
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8765488862991333,
+      "val_MSLE_log2": 0.6277483436533462,
+      "train_s": 870.6,
+      "eval_s": 135.6
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7501318454742432,
+      "val_MSLE_log2": 0.6281818191227453,
+      "train_s": 877.9,
+      "eval_s": 133.2
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.7342546582221985,
+      "val_MSLE_log2": 0.636856044269427,
+      "train_s": 874.3,
+      "eval_s": 133.6
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7095756530761719,
+      "val_MSLE_log2": 0.6457454091740585,
+      "train_s": 874.5,
+      "eval_s": 133.1
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.673002302646637,
+      "val_MSLE_log2": 0.6867715519248511,
+      "train_s": 878.6,
+      "eval_s": 132.9
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.6300541758537292,
+      "val_MSLE_log2": 0.6715287175369283,
+      "train_s": 879.4,
+      "eval_s": 133.4
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5842666625976562,
+      "val_MSLE_log2": 0.7349381468770569,
+      "train_s": 2298.1,
+      "eval_s": 501.2
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.542931854724884,
+      "val_MSLE_log2": 0.6814809392659414,
+      "train_s": 2261.7,
+      "eval_s": 135.4
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5016146302223206,
+      "val_MSLE_log2": 0.7003638554459561,
+      "train_s": 868.9,
+      "eval_s": 133.3
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.46285247802734375,
+      "val_MSLE_log2": 0.7017540606009088,
+      "train_s": 870.0,
+      "eval_s": 135.1
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.4282293915748596,
+      "val_MSLE_log2": 0.6977944163197843,
+      "train_s": 867.9,
+      "eval_s": 132.8
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.39715051651000977,
+      "val_MSLE_log2": 0.7113670657727498,
+      "train_s": 875.6,
+      "eval_s": 134.0
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.36767590045928955,
+      "val_MSLE_log2": 0.7093393070864442,
+      "train_s": 872.1,
+      "eval_s": 133.0
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.34059107303619385,
+      "val_MSLE_log2": 0.700239917426084,
+      "train_s": 871.1,
+      "eval_s": 133.9
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.31857481598854065,
+      "val_MSLE_log2": 0.7009369895167186,
+      "train_s": 868.2,
+      "eval_s": 131.5
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.2977224588394165,
+      "val_MSLE_log2": 0.7075929542786494,
+      "train_s": 873.5,
+      "eval_s": 133.6
+    }
+  ]
+}
