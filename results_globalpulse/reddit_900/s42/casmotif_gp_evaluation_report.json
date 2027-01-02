@@ -1,0 +1,81 @@
+{
+  "model": "CasMotif (OptA + GlobalPulse)",
+  "dataset": "reddit",
+  "window": 900,
+  "seed": 42,
+  "device": "cuda",
+  "trainable_params": 50004,
+  "has_z_prior": false,
+  "use_global_pulse": true,
+  "prior_gate": null,
+  "global_gate": 0.131391,
+  "best_epoch": 3,
+  "best_val_MSLE_log2": 0.431196,
+  "wall_time_seconds": 36.08,
+  "split_counts": {
+    "train": 23485,
+    "val": 5032,
+    "test": 5034
+  },
+  "global_pulse_stats": {
+    "feature_names": [
+      "log1p_recent_cascades",
+      "log1p_recent_events",
+      "log1p_recent_mean_obs",
+      "log_rate_ratio"
+    ],
+    "recent_window": 900.0,
+    "train_mean": [
+      0.8116204142570496,
+      3.345236301422119,
+      3.157586097717285,
+      0.044019732624292374
+    ],
+    "train_scale": [
+      0.24748565256595612,
+      0.8533157110214233,
+      0.6875280737876892,
+      0.053383972495794296
+    ]
+  },
+  "val_metrics": {
+    "MSLE_log2": 0.431423,
+    "MSLE_ln": 0.207278,
+    "RMSLE_log2": 0.656828,
+    "R2_log2": 0.158076,
+    "PCC_log2": 0.398984,
+    "MAPE_log2": 0.075552,
+    "MAE_count": 36.578,
+    "RMSE_count": 44.0784,
+    "MedAE_count": 34.3426,
+    "Bias_log2": 0.019441,
+    "Bias2_log2": 0.000378,
+    "n_samples": 5032
+  },
+  "test_metrics": {
+    "MSLE_log2": 0.577305,
+    "MSLE_ln": 0.277368,
+    "RMSLE_log2": 0.759806,
+    "R2_log2": 0.090319,
+    "PCC_log2": 0.312135,
+    "MAPE_log2": 0.08748,
+    "MAE_count": 38.8564,
+    "RMSE_count": 46.7088,
+    "MedAE_count": 36.2415,
+    "Bias_log2": 0.066953,
+    "Bias2_log2": 0.004483,
+    "n_samples": 5034
+  },
+  "hyperparams": {
+    "hidden_size": 64,
+    "num_layers": 1,
+    "attention_dim": 64,
+    "dropout": 0.3,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "early_stop": 8,
+    "epochs": 60
+  }
+}
