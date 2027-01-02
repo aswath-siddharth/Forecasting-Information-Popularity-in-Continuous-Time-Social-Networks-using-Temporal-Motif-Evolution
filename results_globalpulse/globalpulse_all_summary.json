@@ -47,6 +47,30 @@
         "val": 6328,
         "test": 6328
       }
+    },
+    {
+      "dataset": "weibo",
+      "window": 7200,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 1.855529,
+      "msle_log2_std": 0.029136839030112157,
+      "pcc_mean": 0.8000603333333333,
+      "r2_mean": 0.6292673333333334,
+      "bias2_mean": 0.048308333333333335,
+      "prior_gate_mean": 0.034636,
+      "global_gate_mean": 0.15647433333333335,
+      "mean_wall_seconds": 166.08333333333334,
+      "total_wall_seconds": 498.25,
+      "trainable_params": 50004,
+      "split_counts": {
+        "train": 35402,
+        "val": 7586,
+        "test": 7587
+      }
     }
   ]
 }
