@@ -314,13 +314,13 @@ def parse_twitter_dataset(
 
     print(f"• Filtering complete: kept {len(parsed_cascades):,} cascades from {total_scanned:,} ({time.time()-t0:.1f}s)", flush=True)
 
-    # Strictly chronological sort by publish time t_0
-    parsed_cascades.sort(key=lambda c: c.publish_time)
+    # Strictly chronological sort by (publish_time, cascade_id) matching CTCP / CasFT
+    parsed_cascades.sort(key=lambda c: (c.publish_time, c.cascade_id))
 
     # 70% Train / 15% Val / 15% Test
     n = len(parsed_cascades)
-    n_train = int(round(n * 0.70))
-    n_val = int(round(n * 0.15))
+    n_train = int(n * 0.70)
+    n_val = int(n * 0.15)
     n_test = n - n_train - n_val
 
     train_cascades = parsed_cascades[:n_train]

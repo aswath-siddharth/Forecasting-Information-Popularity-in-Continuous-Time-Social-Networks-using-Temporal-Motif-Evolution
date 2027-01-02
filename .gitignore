@@ -89,4 +89,7 @@ twitter_benchmark/runs_*/
 reddit_benchmark/runs_*/
 aps_benchmark/runs_*/
 documents/
+casmotif_gp_cache/
+results_globalpulse/**/best_*.pt
+
 

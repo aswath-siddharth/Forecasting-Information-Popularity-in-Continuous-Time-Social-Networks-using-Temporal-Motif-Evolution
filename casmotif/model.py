@@ -12,6 +12,8 @@ import torch
 from torch import nn
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
+from .global_pulse import GLOBAL_FEATURE_DIM, GlobalPulseGate
+
 
 class LearnedAttentionPooling(nn.Module):
     """Additive attention pooling over packed sequence states (self-contained in casmotif)."""
@@ -58,6 +60,8 @@ class CascadeAttentionGRURegressor(nn.Module):
         num_layers: int = 1,
         attention_dim: int = 64,
         dropout: float = 0.3,
+        use_global_pulse: bool = False,
+        global_dim: int = GLOBAL_FEATURE_DIM,
     ) -> None:
         super().__init__()
         self.input_norm = nn.LayerNorm(input_dim)
@@ -81,6 +85,8 @@ class CascadeAttentionGRURegressor(nn.Module):
         nn.init.zeros_(self.prior_mlp[-1].weight)
         nn.init.zeros_(self.prior_mlp[-1].bias)
         self.prior_gate = nn.Parameter(torch.tensor(-4.0))
+        self.use_global_pulse = use_global_pulse
+        self.global_pulse = GlobalPulseGate(in_dim=global_dim) if use_global_pulse else None
 
     def init_target_bias(self, mean_log_target: float) -> None:
         """Start the head predicting the training mean, so early epochs spend their
@@ -94,6 +100,7 @@ class CascadeAttentionGRURegressor(nn.Module):
         x: torch.Tensor,
         padding_mask: torch.Tensor,
         z_prior: torch.Tensor | None = None,
+        z_global: torch.Tensor | None = None,
     ) -> torch.Tensor:
         x = self.input_norm(x)
         lengths = (~padding_mask).sum(dim=1).clamp_min(1).detach().cpu()
@@ -104,6 +111,8 @@ class CascadeAttentionGRURegressor(nn.Module):
         out = self.head(context)
         if z_prior is not None:
             out = out + torch.sigmoid(self.prior_gate) * self.prior_mlp(z_prior)
+        if self.global_pulse is not None and z_global is not None:
+            out = out + self.global_pulse(z_global)
         return out
 
     @torch.no_grad()
@@ -163,10 +172,26 @@ class MeanPredictor:
         return torch.full((n, 1), self.mean_log_target, dtype=torch.float32)
 
 
-def build_model(name: str, input_dim: int, hidden_size: int, num_layers: int,
-                attention_dim: int, dropout: float) -> nn.Module:
+def build_model(
+    name: str,
+    input_dim: int,
+    hidden_size: int,
+    num_layers: int,
+    attention_dim: int,
+    dropout: float,
+    use_global_pulse: bool = False,
+    global_dim: int = GLOBAL_FEATURE_DIM,
+) -> nn.Module:
     if name == "attention_gru":
-        return CascadeAttentionGRURegressor(input_dim, hidden_size, num_layers, attention_dim, dropout)
+        return CascadeAttentionGRURegressor(
+            input_dim,
+            hidden_size,
+            num_layers,
+            attention_dim,
+            dropout,
+            use_global_pulse=use_global_pulse,
+            global_dim=global_dim,
+        )
     if name == "mean_pool":
         return PoolingRegressor("mean", input_dim, dropout)
     if name == "max_pool":
