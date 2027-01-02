@@ -119,6 +119,30 @@
         "val": 6879,
         "test": 6880
       }
+    },
+    {
+      "dataset": "twitter",
+      "window": 86400,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 1.8160316666666667,
+      "msle_log2_std": 0.0426944170771256,
+      "pcc_mean": 0.5242093333333333,
+      "r2_mean": 0.23042366666666667,
+      "bias2_mean": 0.05944533333333333,
+      "prior_gate_mean": 0.020406999999999998,
+      "global_gate_mean": 0.22532233333333332,
+      "mean_wall_seconds": 48.22666666666667,
+      "total_wall_seconds": 144.68,
+      "trainable_params": 50004,
+      "split_counts": {
+        "train": 13765,
+        "val": 2949,
+        "test": 2951
+      }
     }
   ]
 }
