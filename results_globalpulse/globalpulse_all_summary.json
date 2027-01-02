@@ -215,6 +215,30 @@
         "val": 36934,
         "test": 36936
       }
+    },
+    {
+      "dataset": "reddit",
+      "window": 7200,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 0.7219636666666666,
+      "msle_log2_std": 0.013483652950476361,
+      "pcc_mean": 0.614811,
+      "r2_mean": 0.3680313333333333,
+      "bias2_mean": 0.008328,
+      "prior_gate_mean": null,
+      "global_gate_mean": 0.14146699999999998,
+      "mean_wall_seconds": 561.5433333333334,
+      "total_wall_seconds": 1684.63,
+      "trainable_params": 50004,
+      "split_counts": {
+        "train": 354713,
+        "val": 76009,
+        "test": 76011
+      }
     }
   ]
 }
