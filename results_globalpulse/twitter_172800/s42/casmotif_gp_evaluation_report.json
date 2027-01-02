@@ -1,0 +1,81 @@
+{
+  "model": "CasMotif (OptA + GlobalPulse)",
+  "dataset": "twitter",
+  "window": 172800,
+  "seed": 42,
+  "device": "cuda",
+  "trainable_params": 50004,
+  "has_z_prior": true,
+  "use_global_pulse": true,
+  "prior_gate": 0.019675,
+  "global_gate": 0.204169,
+  "best_epoch": 12,
+  "best_val_MSLE_log2": 1.98501,
+  "wall_time_seconds": 56.7,
+  "split_counts": {
+    "train": 17217,
+    "val": 3689,
+    "test": 3690
+  },
+  "global_pulse_stats": {
+    "feature_names": [
+      "log1p_recent_cascades",
+      "log1p_recent_events",
+      "log1p_recent_mean_obs",
+      "log_rate_ratio"
+    ],
+    "recent_window": 172800.0,
+    "train_mean": [
+      7.637629508972168,
+      11.602262496948242,
+      3.9852750301361084,
+      -0.1716429442167282
+    ],
+    "train_scale": [
+      0.8601086139678955,
+      0.8255558609962463,
+      0.3405025005340576,
+      0.20201247930526733
+    ]
+  },
+  "val_metrics": {
+    "MSLE_log2": 1.986248,
+    "MSLE_ln": 0.954299,
+    "RMSLE_log2": 1.409343,
+    "R2_log2": 0.340624,
+    "PCC_log2": 0.615202,
+    "MAPE_log2": 0.468564,
+    "MAE_count": 12.9096,
+    "RMSE_count": 323.4792,
+    "MedAE_count": 1.0105,
+    "Bias_log2": 0.336549,
+    "Bias2_log2": 0.113265,
+    "n_samples": 3689
+  },
+  "test_metrics": {
+    "MSLE_log2": 1.551294,
+    "MSLE_ln": 0.745324,
+    "RMSLE_log2": 1.245509,
+    "R2_log2": 0.188559,
+    "PCC_log2": 0.570352,
+    "MAPE_log2": 0.51834,
+    "MAE_count": 4.1527,
+    "RMSE_count": 24.9132,
+    "MedAE_count": 0.6631,
+    "Bias_log2": 0.466546,
+    "Bias2_log2": 0.217665,
+    "n_samples": 3690
+  },
+  "hyperparams": {
+    "hidden_size": 64,
+    "num_layers": 1,
+    "attention_dim": 64,
+    "dropout": 0.3,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "early_stop": 8,
+    "epochs": 60
+  }
+}
