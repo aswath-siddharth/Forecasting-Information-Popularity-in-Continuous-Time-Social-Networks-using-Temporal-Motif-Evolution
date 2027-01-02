@@ -1,0 +1,28 @@
+{
+  "benchmarks": [
+    {
+      "dataset": "weibo",
+      "window": 900,
+      "seeds_completed": [
+        42,
+        43,
+        44
+      ],
+      "msle_log2_mean": 2.3961853333333334,
+      "msle_log2_std": 0.0418055369246175,
+      "pcc_mean": 0.765076,
+      "r2_mean": 0.5835586666666667,
+      "bias2_mean": 0.006373333333333332,
+      "prior_gate_mean": 0.036318,
+      "global_gate_mean": 0.14693599999999998,
+      "mean_wall_seconds": 78.69666666666667,
+      "total_wall_seconds": 236.09,
+      "trainable_params": 50004,
+      "split_counts": {
+        "train": 16509,
+        "val": 3538,
+        "test": 3538
+      }
+    }
+  ]
+}
