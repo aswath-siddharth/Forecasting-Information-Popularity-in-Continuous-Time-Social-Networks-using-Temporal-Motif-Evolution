@@ -1,10 +1,11 @@
 """Print the report's tables from the saved runs and the existing baseline files.
 
-    python -m ctcp.build_report_tables
+    python -m ctcp.build_report_tables --reddit-cache <folder with reddit_3600.npz>
 
 Every CTCP score is recomputed from predictions.npz and must agree with the
 stored evaluation report. Baselines are read from the repo, not typed in.
 """
+import argparse
 import json
 import re
 import subprocess
@@ -13,10 +14,12 @@ import numpy as np
 
 WINDOWS = [("weibo", 900, "Weibo 15m"), ("weibo", 3600, "Weibo 1h"), ("weibo", 7200, "Weibo 2h"),
            ("aps", 1095, "APS 3y"), ("aps", 1825, "APS 5y"),
-           ("twitter", 86400, "Twitter 1d"), ("twitter", 172800, "Twitter 2d")]
+           ("twitter", 86400, "Twitter 1d"), ("twitter", 172800, "Twitter 2d"),
+           ("reddit", 3600, "Reddit 1h")]
 KEYS = {"Weibo 1h": "Sina Weibo 1h (3600s)", "Weibo 2h": "Sina Weibo 2h (7200s)",
         "APS 3y": "APS 3y (1095d)", "APS 5y": "APS 5y (1825d)",
-        "Twitter 1d": "Twitter 1d (86400s)", "Twitter 2d": "Twitter 2d (172800s)"}
+        "Twitter 1d": "Twitter 1d (86400s)", "Twitter 2d": "Twitter 2d (172800s)",
+        "Reddit 1h": "Reddit 1h (3600s)"}
 
 
 def show(ref):
@@ -24,7 +27,16 @@ def show(ref):
                           encoding="utf-8", check=True).stdout
 
 
-def load_ctcp():
+def hours(reps):
+    """Wall time for all seeds; seeds trained in lock-step share one clock."""
+    clocks = {}
+    for x in reps:  # a seed's report is written when it stops, so the longest clock covers the group
+        k = tuple(x["lockstep_seeds"])
+        clocks[k] = max(clocks.get(k, 0), x["lockstep_wall_seconds"])
+    return sum(clocks.values()) / 3600
+
+
+def load_ctcp(reddit_cache):
     out = {}
     for ds, w, name in WINDOWS:
         reps, scores = [], []
@@ -38,7 +50,7 @@ def load_ctcp():
             assert rep["meta"]["split"] == rep["meta"]["expected"]
             reps.append(rep)
             scores.append(mse)
-        c = np.load(f"ctcp/cache/{ds}_{w}.npz", allow_pickle=True)
+        c = np.load(f"{reddit_cache if ds == 'reddit' else 'ctcp/cache'}/{ds}_{w}.npz", allow_pickle=True)
         lab, split = c["label"].astype(float), c["split"]  # split codes: 1 train, 2 val, 3 test
         assert set(np.unique(split)) == {1, 2, 3}
         raw = np.allclose(np.sort(lab[split == 3]), np.sort(z["y_true"].astype(float)), rtol=1e-3)
@@ -75,7 +87,9 @@ def fmt(v):
 
 
 def main():
-    ctcp, table = load_ctcp(), load_baselines()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reddit-cache", default="ctcp/cache")
+    ctcp, table = load_ctcp(ap.parse_args().reddit_cache), load_baselines()
     names = [n for _, _, n in WINDOWS]
     for n in names:
         s = ctcp[n]["scores"]
@@ -98,7 +112,7 @@ def main():
         r = ctcp[n]["reps"]
         g = lambda k, p: "{:.{p}f} ± {:.{p}f}".format(np.mean([x["test_metrics"][k] for x in r]), np.std([x["test_metrics"][k] for x in r], ddof=1), p=p)
         print(f"| {n} | {' / '.join(f'{x:.3f}' for x in ctcp[n]['scores'])} | {g('MSLE_log2', 3)} | {g('MSLE_ln', 3)} | {g('R2_log2', 3)} | {g('PCC_log2', 3)} | {g('MAE_count', 2)} | "
-              f"{' / '.join(str(x['best_epoch']) for x in r)} | {' / '.join(str(x['epochs_run']) for x in r)} | {max(x['lockstep_wall_seconds'] for x in r) / 3600:.1f} |")
+              f"{' / '.join(str(x['best_epoch']) for x in r)} | {' / '.join(str(x['epochs_run']) for x in r)} | {hours(r):.1f} |")
     print("\n| Window | Predict train mean | Predict test mean | Published mean baseline | Mean log2 label train / val / test |\n|---|---|---|---|---|")
     for n in names:
         c = ctcp[n]
